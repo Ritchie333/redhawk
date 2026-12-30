@@ -310,4 +310,4 @@ def emit_ctl_for_table(start_addr, end_addr, table_label):
 emit_ctl_for_table(0x8711, 0xAA5E, "Table 0C - Logic for rooms")
 emit_ctl_for_table(0xAA5E, 0xADF1, "Table 0D - Logic for objects")
 emit_ctl_for_table(0xADF1, 0xB5FF, "Table 0E - Logic for characters")
-emit_ctl_for_table(0xB5FF, 0xB700, "Table 0F - Room specific responses")
+emit_ctl_for_table(0xB5FF, 0xBD80, "Table 0F - Room specific responses")

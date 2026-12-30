@@ -1934,1681 +1934,5173 @@ b$8445 DEFM $0D,"Vgo,walk,run"
  $8703 DEFM $0B,"Vquit game"
  $870E DEFB $03,$48,$56
 
-; Data table 0C - Logic for rooms
+; Location (Room) block header
 b$8711 DEFM $02,"L"
- $8713 DEFM $02,"T"
- $8715 DEFM $0B,"*",$B3,$82,$00,$00,"-",$B3,$82,$84,"."
-; Blocking message : "What!"
- $8720 DEFM $07,$96,"What!"
- $8727 DEFM $08,"*+",$B3,"@Vh",$E4
- $872F DEFM $06,$9B,"@X",$00,$01
- $8735 DEFM $06,$AA,"h",$E4,"@X"
- $873B DEFM $0B,"T",$02,$BE,$BF,$C0,$C1,$C2,$C3,$C4,$C5
- $8746 DEFM $1A,"*",$B3,$81,$00,$00,$B3,$83,$00,$00,$B3,$84,$00,$00,"..",$B3,$81,"P",$8D,"/",$B8,$BC,$82,"-."
- $8760 DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$0B,$FE,$0C
- $876B DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$0B,$FE,$0D
- $8776 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$0B,$FE,$0E
- $8781 DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$0B,$FE,$0F
- $878C DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$0B,$FE,$10
- $8797 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$0B,$FE,$11
- $87A2 DEFM $0B,$94,$2A,$B3,$82,$C4,",",$FE,$0B,$FE,$12
- $87AD DEFM $0B,$94,$2A,$B3,$82,$C5,",",$FE,$0B,$FE,$13
- $87B8 DEFM $11,$94,"@but ",$FE,$07,"find one"
- $87C9 DEFM $0F,$94,$2A,$B3,$85,"X",$CE,$B3,$85,"X",$CF,"/,",$FE,$16
- $87D8 DEFM $14,"*",$B3,$81,$00,$00,$B3,$83,$00,$00,$B3,$84,$00,$00,$B8,$BC,$82,"..."
- $87EC DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$09,$FE,$0C
- $87F7 DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$09,$FE,$0D
- $8802 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$09,$FE,$0E
- $880D DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$09,$FE,$0F
- $8818 DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$09,$FE,$10
- $8823 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$09,$FE,$11
- $882E DEFM $0B,$94,$2A,$B3,$82,$C4,",",$FE,$09,$FE,$12
- $8839 DEFM $0B,$94,$2A,$B3,$82,$C5,",",$FE,$09,$FE,$13
- $8844 DEFM $02,$AB
- $8846 DEFM $04,$92,$86,$88
- $884A DEFM $02,$AC
- $884C DEFM $02,$9D
- $884E DEFM $04,$94,$FE,$1C
- $8852 DEFM $04,$94,$40,$90
- $8856 DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
- $885E DEFM $03,$A5,$85
- $8861 DEFM $04,"TP",$8D
- $8865 DEFM $09,"*",$B8,$BC,$82,"-",$B7,$82,"."
- $886E DEFM $11,$94,$28,$91," ",$FE,$08,"all around"
- $887F DEFM $12,$94,"@but ",$FE,$07,"see ",$FE,$03,"way"
- $8891 DEFM $0F,$94,$2A,$B3,$85,"X",$CE,$B3,$85,"X",$CF,"/,",$FE,$16
- $88A0 DEFM $03,"*+"
- $88A3 DEFM $05,$99,"@[",$88
- $88A8 DEFM $04,"TP",$8E
- $88AC DEFM $07,"*",$B3,$86,"h",$E4,"-"
- $88B3 DEFM $13,$94,$28,$91," flaps his arms"
- $88C6 DEFM $0D,$95,"Tweet tweet"
- $88D3 DEFM $0F,$94,"Wh",$FE,$17,$FE,$06,"turkey!"
- $88E2 DEFM $09,"*",$B3,$82,$C4,$B3,$82,$C5,"/"
- $88EB DEFM $05,$98,"BAM"
- $88F0 DEFM $14,$94,$91," missed ",$FE,$03,"doorway"
- $8904 DEFM $05,"*",$B5,$85,"-"
- $8909 DEFM $0D,$94,$91," takes off"
- $8916 DEFM $06,$98,"WACK"
- $891C DEFM $10,$94,")",$FE,$19,"hits ",$FE,$03,"roof"
- $892C DEFM $08,$95,"@Ouch!"
- $8934 DEFM $08,"*",$B7,$82,$B5,$82,"-."
-; Blocking message
- $893C DEFM $0F,$96,$91," ",$FE,$07,"l",$FE,$19,"there!"   
- $894B DEFM $09,"*",$B6,$82,$B8,$BC,$82,"-."
- $8954 DEFM $17,$96,"*",$B3,$82,$C3,"-,",$91," ",$FE,$07,"leave town!"
- $896B DEFM $0B,$98,"*",$B3,$82,$C3,",THUD"
- $8976 DEFM $06,"*+",$B8,$BC,$82
- $897C DEFM $06,$99,"@[",$00,$01
- $8982 DEFM $07,"*+",$B8,$BC,$82,"-"
- $8989 DEFM $06,$99,"@[",$00,$03
- $898F DEFM $05,$99,"@\\",$82
- $8994 DEFM $03,"*+"
- $8997 DEFM $06,$9B,"@X@["
- $899D DEFM $06,$AA,"h",$E4,"@X"
- $89A3 DEFM $06,"TP",$8D,"P",$8E
- $89A9 DEFM $05,"*",$B3,$82,$85
-; Blocking message
- $89AE DEFM $0B,$96,$91," is ",$FE,$17,$90,"!"  
- $89B9 DEFM $06,"*+",$B8,$BC,$82
- $89BF DEFM $05,$99,"@Z",$85
- $89C4 DEFM $02,$9D
- $89C6 DEFM $05,$99,"@\\",$85
- $89CB DEFM $05,$9C,$86,"@Z"
- $89D0 DEFM $0A,"*+",$B6,$82,$B3,$81,"P",$8D,"."
- $89DA DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$09,$FE,$0C
- $89E5 DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$09,$FE,$0D
- $89F0 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$09,$FE,$0E
- $89FB DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$09,$FE,$0F
- $8A06 DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$09,$FE,$10
- $8A11 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$09,$FE,$11
- $8A1C DEFM $0B,$94,$2A,$B3,$82,$C4,",",$FE,$09,$FE,$12
- $8A27 DEFM $0B,$94,$2A,$B3,$82,$C5,",",$FE,$09,$FE,$13
- $8A32 DEFM $0B,"*+",$B6,$82,$B3,$81,"P",$8D,"-."
- $8A3D DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$0A,$FE,$0C
- $8A48 DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$0A,$FE,$0D
- $8A53 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$0A,$FE,$0E
- $8A5E DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$0A,$FE,$0F
- $8A69 DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$0A,$FE,$10
- $8A74 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$0A,$FE,$11
- $8A7F DEFM $02,"*"
- $8A81 DEFM $10,$94,$2A,$B7,$82,",",$91," leaves ",$90
- $8A91 DEFM $02,$AB
- $8A93 DEFM $05,$92,$86,"@["
- $8A98 DEFM $02,$AC
- $8A9A DEFM $05,$9C,$86,"@\\"
- $8A9F DEFM $0A,$94,$2A,$B3,$81,"P",$8D,",",$FE,$1C
- $8AA9 DEFM $13,$94,$2A,$B3,$81,"P",$8E,",(",$91," lands at"
- $8ABC DEFM $04,$94,$40,$90
- $8AC0 DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
- $8AC8 DEFM $03,$A5,$85
- $8ACB DEFM $07,"TP",$90,$02,$60,$D5
- $8AD2 DEFM $10,"*",$B3,$85,"X",$AE,$B3,$85,"X",$AB,$B3,$85,"X",$B0,"//"
-; Blocking message
- $8AE2 DEFM $0B,$96,$91," ",$FE,$07,$8A," ",$FE,$03,$8B
- $8AED DEFM $15,"*",$B3,$85,"X",$A9,$B3,$85,"X",$B4,$B3,$85,"X",$BB,$B3,$85,"X",$C4,"///"
-; Blocking message
- $8B02 DEFM $05,$96,"No!" 
- $8B07 DEFM $09,"TP",$90,$02,"X",$CF,$03,$D2
- $8B10 DEFM $16,"*",$B3,$85,"X",$A9,$B3,$85,"X",$B4,$B3,$85,"X",$BB,$B3,$85,"X",$C4,"///-"
-; Blocking message
- $8B26 DEFM $10,$96,$91,$FE,$18,$FE,$17,$FE,$06,"station" 
- $8B36 DEFM $06,"*",$B8,$BD,$84,"-"
-; Blocking message
- $8B3C DEFM $17,$96,"A station called \"",$8D,"\"?" 
- $8B53 DEFM $03,"*+"
- $8B56 DEFM $05,$99,"@[",$88
- $8B5B DEFM $06,$99,"@Z",$00,$01
- $8B61 DEFM $05,$99,"@f",$84
- $8B66 DEFM $09,"TP",$90,$02,"X",$CE,$03,$D2
- $8B6F DEFM $05,"*",$B5,$85,"-"
-; Blocking message
- $8B74 DEFM $15,$96,$91," ",$FE,$07,"get ",$FE,$06,$8B," in here" 
- $8B89 DEFM $03,"*+"
- $8B8C DEFM $06,$99,"@[",$00,$05
- $8B92 DEFM $06,$99,"@Z",$00,$05
- $8B98 DEFM $05,$99,"@f",$84
- $8B9D DEFM $07,"*+",$B3,$84,"X",$A7
- $8BA4 DEFM $06,$99,"@fX",$A6
- $8BAA DEFM $07,"*+",$B3,$84,"X",$AB
- $8BB1 DEFM $06,$99,"@fX",$AA
- $8BB7 DEFM $07,"*+",$B3,$84,"X",$AE
- $8BBE DEFM $06,$99,"@fX",$AD
- $8BC4 DEFM $07,"*+",$B3,$84,"X",$B0
- $8BCB DEFM $06,$99,"@fX",$AF
- $8BD1 DEFM $07,"*+",$B3,$84,"X",$B3
- $8BD8 DEFM $06,$99,"@fX",$B2
- $8BDE DEFM $07,"*+",$B3,$84,"X",$B5
- $8BE5 DEFM $06,$99,"@fX",$B6
- $8BEB DEFM $07,"*+",$B3,$84,"X",$B7
- $8BF2 DEFM $06,$99,"@fX",$B8
- $8BF8 DEFM $07,"*+",$B3,$84,"X",$B9
- $8BFF DEFM $06,$99,"@fX",$BA
- $8C05 DEFM $0C,"*+",$B3,$84,"X",$BD,$B3,$84,"X",$BF,"/"
- $8C11 DEFM $06,$99,"@fX",$BE
- $8C17 DEFM $07,"*+",$B3,$84,"X",$C6
- $8C1E DEFM $06,$99,"@fX",$C7
- $8C24 DEFM $07,"*+",$B3,$84,"X",$C5
- $8C2B DEFM $06,$99,"@fX",$C4
- $8C31 DEFM $0A,"*",$B7,"@f",$B5,"@f-."
-; Blocking message
- $8C3B DEFM $14,$96,$91," ",$FE,$07,$8A," ",$FE,$06,$8B," to there" 
- $8C4F DEFM $09,"TP",$90,$02,"X",$CF,"X",$CE
- $8C58 DEFM $06,"*",$B3,$83,$D2,"-"
-; Blocking message
- $8C5E DEFM $0D,$96,$8A," ",$FE,$06,$8B," to ",$FE,$02 
- $8C6B DEFM $05,"*",$B3,$85,$84
-; Blocking message
- $8C70 DEFM $0A,$96,$91," is ",$FE,$17,$90 
- $8C7A DEFM $0C,"*",$B4,"@Z@]",$B2,$60,$D3,"-/"
- $8C86 DEFM $1A,$94,$28,$91," doesn't have ",$60,$FF,$04," fare"
- $8CA0 DEFM $08,"*+",$B3,"@Z@]"
- $8CA8 DEFM $0E,$95,"My last ",$60,$FF,$04,"!"
- $8CB6 DEFM $06,$9C,$60,$D3,"X",$A5
- $8CBC DEFM $02,"*"
- $8CBE DEFM $04,$9C,$86,$82
- $8CC2 DEFM $0C,$94,$91," ",$8A,"s ",$FE,$06,$8B,$FE,$05
- $8CCE DEFM $06,$9B,"@]@Z"
- $8CD4 DEFM $04,$A8,"h",$E6
- $8CD8 DEFM $06,$92,"h",$E6,"@["
- $8CDE DEFM $04,$A7,"h",$E6
- $8CE2 DEFM $06,$92,"@V",$00,$00
- $8CE8 DEFM $02,$AC
- $8CEA DEFM $05,$9C,$86,"@f"
- $8CEF DEFM $04,$94,$FE,$1C
- $8CF3 DEFM $04,$94,$40,$90
- $8CF7 DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
- $8CFF DEFM $03,$A5,$85
- $8D02 DEFM $07,"TP",$90,$02,$60,$D2
- $8D09 DEFM $06,"*",$B2,$60,$D0,"-"
-; Blocking message
- $8D0F DEFM $12,$96,$91," needs ",$FE,$06,"camera" 
- $8D21 DEFM $06,"*",$B2,$60,$D1,"-"
- $8D27 DEFM $0F,$95,"Rats! No film"
- $8D36 DEFM $0D,"*",$B3,"@d",$00,$00,$B3,"@e",$85,"-/"
- $8D43 DEFM $1D,$94,$28,$91," considers taking ",$FE,$06,"photo"
- $8D60 DEFM $18,$95,"No, nothing worthwhile"
- $8D78 DEFM $02,$2A
- $8D7A DEFM $08,$95,"Smile!"
- $8D82 DEFM $06,$98,"SNAP"
- $8D88 DEFM $06,$9A,"@c",$00,$14
- $8D8E DEFM $06,$99,"@d",$00,$00
- $8D94 DEFM $07,"TP",$90,$03,$C9,$CC
- $8D9B DEFM $05,$2A,$B1,$82,"-"
-; Blocking message
- $8DA0 DEFM $06,$96,$8A," ",$FE,$01 
- $8DA6 DEFM $05,$2A,$B0,$84,"-"
-; Blocking message
- $8DAB DEFM $0E,$96,$8A," ",$FE,$03,$8B," ",$8C," who?" 
- $8DB9 DEFM $02,$2A
- $8DBB DEFM $0C,$95,$FE,$03,$8B," please"
- $8DC7 DEFM $05,$92,$84,$00,$00
- $8DCC DEFM $04,$2A,$BB,$84
- $8DD0 DEFM $0A,$95,"Get off!"
- $8DDA DEFM $05,"*",$B2,$82,"-"
- $8DDF DEFM $12,$95,"I don't have ",$FE,$03,$8B
- $8DF1 DEFM $02,$2A
- $8DF3 DEFM $04,$95,"OK"
- $8DF7 DEFM $05,$9C,$82,"@V"
- $8DFC DEFM $04,"TP",$90
- $8E00 DEFM $11,$2A,$B6,$82,$B3,$82,$C2,"-.",$B6,$84,$B3,$84,$C2,"-./"
-; Blocking message
- $8E11 DEFM $06,$96,$8A," ",$FE,$01 
- $8E17 DEFM $0A,"*+",$B3,$84,$00,$00,$B6,$84,"/"
- $8E21 DEFM $05,$99,$40,$5E,$82
- $8E26 DEFM $05,"*+",$B6,$82
- $8E2B DEFM $05,$99,$40,$5E,$84
- $8E30 DEFM $04,"TP",$90
- $8E34 DEFM $05,$2A,$B2,$40,$5E
-; Blocking message
- $8E39 DEFM $0B,$96,$2A,$B3,$40,$5E,$82,",",$FE,$1E,$8B 
-; Blocking message
- $8E44 DEFM $0B,$96,$2A,$B3,$40,$5E,$84,",",$FE,$1E,$8D 
- $8E4F DEFM $06,"*",$AF,$40,$5E,"-"
-; Blocking message
- $8E55 DEFM $0B,$96,"*",$B3,$40,$5E,$82,",",$FE,$1F,$8B
-; Blocking message
- $8E60 DEFM $0B,$96,"*",$B3,$40,$5E,$84,",",$FE,$1F,$8D 
- $8E6B DEFM $05,"*",$B5,$40,$5E
- $8E70 DEFM $0D,$95,"I ",$FE,$07,"get ",$FE,$04,"!"
- $8E7D DEFM $02,"*"
- $8E7F DEFM $10,$94,$2A,$B3,$84,$00,$00,",",$91," ",$8A,"s ",$FE,$03,$8B
- $8E8F DEFM $10,$94,$2A,$B6,$82,",",$91," ",$8A,"s ",$8B," ",$FE,$03,$8D
- $8E9F DEFM $10,$94,$2A,$B6,$84,",",$91," ",$8A,"s ",$FE,$03,$8B," ",$8D
- $8EAF DEFM $05,$9C,$40,$5E,$86
- $8EB4 DEFM $0A,"TP",$91,"P",$95,"P",$92,"P",$94
- $8EBE DEFM $08,"*",$B2,$82,"-",$AF,$82,"."
-; Blocking message
- $8EC6 DEFM $17,$96,$91," must get ",$FE,$03,$8B," first!" 
- $8EDD DEFM $05,"*",$B2,$82,"-"
-; Blocking message
- $8EE2 DEFM $08,$96,$8A," ",$FE,$00,$8B,"?" 
- $8EEA DEFM $04,"TP",$92
- $8EEE DEFM $03,"*+"
- $8EF1 DEFM $10,$94,$91," tries on ",$FE,$03,$8B
- $8F01 DEFM $06,"*",$B3,$82,$60,$DA
- $8F07 DEFM $0B,$95,"Too small"
- $8F12 DEFM $06,"*",$B3,$82,$60,$D8
- $8F18 DEFM $05,$99,"@g",$86
- $8F1D DEFM $0A,$95,"Nice fit"
- $8F27 DEFM $02,"*"
- $8F29 DEFM $0F,$94,$91," is an idiot"
- $8F38 DEFM $04,"TP",$8F
- $8F3C DEFM $0B,"*",$B3,$82,$60,$D8,$B3,"@g",$86,"."
- $8F47 DEFM $0F,$94,$91," removes ",$FE,$03,$8B
- $8F56 DEFM $06,$99,"@g",$00,$00
- $8F5C DEFM $02,"*"
-; Blocking message
- $8F5E DEFM $0F,$96,$91,$FE,$18,"wearing ",$FE,$04 
- $8F6D DEFM $04,"TP",$91
- $8F71 DEFM $03,"*+"
- $8F74 DEFM $0A,$94,$91," ",$8A,"s ",$FE,$03,$8B
- $8F7E DEFM $07,"*+",$B3,$82,$60,$DC
- $8F85 DEFM $06,$98,"WAIL"
- $8F8B DEFM $16,$97,"*",$AF,$60,$D6,",Siren heard ",$FE,$17,$90
- $8FA1 DEFM $07,"*+",$B3,$82,$60,$D8
- $8FA8 DEFM $06,$99,"@g",$00,$00
- $8FAE DEFM $10,"*",$B3,$85,"X",$C0,$B3,$85,"X",$C1,$B3,$85,"X",$C2,"//"
- $8FBE DEFM $06,$98,"PLOP"
- $8FC4 DEFM $05,$9C,$82,"X",$C3
- $8FC9 DEFM $06,"*",$B3,$82,$60,$E2
- $8FCF DEFM $06,$98,"SMSH"
- $8FD5 DEFM $05,$9C,$82,"X",$A5
- $8FDA DEFM $02,"*"
- $8FDC DEFM $04,$9C,$82,$85
- $8FE0 DEFM $06,"TP",$93,"P",$95
- $8FE6 DEFM $03,"*+"
- $8FE9 DEFM $06,$99,$40,$5E,$00,$00
- $8FEF DEFM $08,"*+",$B1,$82,$B6,$84,"."
- $8FF7 DEFM $05,$99,$40,$5E,$82
- $8FFC DEFM $08,"*+",$B1,$84,$B6,$82,"."
- $9004 DEFM $05,$99,$40,$5E,$84
- $9009 DEFM $0D,"*",$B2,$40,$5E,"-",$B3,$40,$5E,$00,$00,"-."
-; Blocking message
- $9016 DEFM $13,$96,$91," doesn't have it" 
- $9029 DEFM $0C,"*+",$B3,$82,$60,$D8,$B3,$84,$60,$D8,"/"
- $9035 DEFM $06,$99,"@g",$00,$00
- $903B DEFM $08,"*",$B3,$40,$5E,$00,$00,"-"
- $9043 DEFM $0A,$94,$28,$91," ",$8A,"s ",$FE,$03
- $904D DEFM $0A,$94,$2A,$B1,$82,",@",$8B," ",$8D
- $9057 DEFM $0A,$94,$2A,$B1,$84,",@",$8D," ",$8B
- $9061 DEFM $05,$9C,$40,$5E,$85
- $9066 DEFM $08,"TP",$93,"P",$95,"P",$94
- $906E DEFM $05,"*",$AF,$84,"-"
-; Blocking message
- $9073 DEFM $0D,$96,"*",$B0,$84,"-,",$8C," ",$FE,$00,$8D,"?"
-; Blocking message
- $9080 DEFM $0C,$96,"*",$B0,$84,",",$8D,$FE,$18,$FE,$17,$90 
- $908C DEFM $09,"*",$B3,$84,$86,$B3,$82,$86,"/"
-; Blocking message
- $9095 DEFM $13,$96,$91," is cracking up!" 
- $90A8 DEFM $07,"*+",$B3,$82,$60,$D8
- $90AF DEFM $06,$99,"@g",$00,$00
- $90B5 DEFM $06,"TP",$95,$03,$D4
- $90BB DEFM $03,"*+"
- $90BE DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
- $90C9 DEFM $04,$9C,$82,$85
- $90CD DEFM $06,"*",$B3,$82,$60,$E2
- $90D3 DEFM $06,$98,"SMSH"
- $90D9 DEFM $05,$9C,$82,"X",$A5
- $90DE DEFM $05,"*",$B9,$00,$1E
- $90E3 DEFM $0D,$94,$2A,$B0,$84,",@",$FE,$19,$FE,$1D," ",$8D
- $90F0 DEFM $10,$94,$2A,$B0,$84,"-,@",$FE,$19,$FE,$1D," ",$FE,$03,$8D
- $9100 DEFM $05,"*",$B0,$84,"-"
- $9105 DEFM $09,$94,"@Boing!"
- $910E DEFM $05,"*",$B9,$00,"2"
- $9113 DEFM $11,$94,$40,$8D," ducks. It ",$FE,$1D
- $9124 DEFM $03,"*+"
- $9127 DEFM $06,$98,"THUD"
- $912D DEFM $05,$99,"@Y",$84
- $9132 DEFM $09,$94,$8D," ",$FE,$08,"mad"
- $913B DEFM $04,"TP",$93
- $913F DEFM $0D,"*",$B3,$83,$CA,$B3,$82,$C4,$B3,$82,$C5,"//"
- $914C DEFM $11,$95,"No, Silly idea!"
- $915D DEFM $08,"TP",$94,"P",$95,$03,$D2
- $9165 DEFM $03,"*+"
- $9168 DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
- $9173 DEFM $0A,"*",$B3,$81,"P",$94,$B9,$00,$1E,"."
- $917D DEFM $05,$92,$84,$00,$00
- $9182 DEFM $08,$95,"No t",$FE,$1A
- $918A DEFM $0F,$94,$40,$8D," refuses it"
- $9199 DEFM $03,"*+"
- $919C DEFM $14,$94,$2A,$B3,$81,"P",$94,",",$8D," takes it",$FE,$05
- $91B0 DEFM $16,$94,$2A,$B3,$81,"P",$95,",",$8D," catches it",$FE,$05
- $91C6 DEFM $05,"*",$B9,$00,"2"
- $91CB DEFM $05,$92,$84,$00,$00
- $91D0 DEFM $11,$95,"T",$FE,$1A,", but no t",$FE,$1A
- $91E1 DEFM $13,$94,$FE,$05,$FE,$19,"gives it back"
- $91F4 DEFM $02,"*"
- $91F6 DEFM $05,$92,$84,$00,$00
- $91FB DEFM $06,$95,"T",$FE,$1A,"!"
- $9201 DEFM $0C,$94,$8D," keeps it"
- $920D DEFM $04,$9C,$82,$84
-; Blocking message
- $9211 DEFM $06,"TP",$96,$03,$D5 
- $9217 DEFM $05,$99,"@Z",$82
- $921C DEFM $05,$9B,"@Z",$87
- $9221 DEFM $06,$94,$91," ",$8A,"s"
- $9227 DEFM $02,$AB
- $9229 DEFM $05,$92,$86,"@Z"
- $922E DEFM $02,$AC
- $9230 DEFM $0C,$94,"Wh",$FE,$17,"now ",$91,"?"
- $923C DEFM $04,"TP",$96
- $9240 DEFM $06,$94,$91," ",$8A,"s"
- $9246 DEFM $02,$AB
- $9248 DEFM $04,"TP",$99
- $924C DEFM $05,"*",$AF,$82,"-"
-; Blocking message
- $9251 DEFM $08,$96,$8A," ",$FE,$00,$8B,"?" 
- $9259 DEFM $03,"*+"
- $925C DEFM $0D,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
- $9269 DEFM $05,"*",$B5,$82,"-"
- $926E DEFM $0C,$94,$40,$FE,$00,$FE,$06,"goon!"
- $927A DEFM $02,"*"
- $927C DEFM $03,$A3,$82
- $927F DEFM $0F,"TP",$98,"P",$9A,$02,$60,$DD,$60,$DE,$60,$DF,$60,$E0
- $928E DEFM $11,"*",$B2,$60,$DD,$B2,$60,$DE,$B2,$60,$DF,$B2,$60,$E0,"///"
- $929F DEFM $1B,$95,"Funny looking credit card"
- $92BA DEFM $06,"TP",$98,"P",$9A
- $92C0 DEFM $1B,"*+",$B3,$82,$00,$00,$B3,$85,"X",$A9,$B3,$85,"X",$B4,$B3,$85,"X",$BB,$B3,$85,"X",$C4,"///."
- $92DB DEFM $0A,$94,$91," sees",$FE,$05
- $92E5 DEFM "3",$95,"Trains to City, Central, Heath, District Stations"
- $9318 DEFM $03,"*+"
- $931B DEFM $06,$99,"@[",$00,$01
- $9321 DEFM $06,"*+",$B3,$80,$C7
- $9327 DEFM $06,$99,"@[",$00,$03
- $932D DEFM $06,"TP",$98,"P",$97
- $9333 DEFM $05,"*",$AF,$82,"-"
-; Blocking message
- $9338 DEFM $0D,$96,"*",$B0,$82,"-,",$8A," ",$FE,$00,$8B,"?" 
-; Blocking message
- $9345 DEFM $0C,$96,"*",$B0,$82,",",$8B,$FE,$18,$FE,$17,$90 
- $9351 DEFM $04,"TP",$97
- $9355 DEFM $06,"*",$B3,$82,"@V"
- $935B DEFM $0E,$95,"I'm nicked!?"
- $9369 DEFM $03,"*+"
- $936C DEFM $0F,$94,$91," arrests ",$8B,$FE,$05
- $937B DEFM $05,$99,"@Y",$82
- $9380 DEFM " ",$95,"*",$B3,"@a",$00,$00,",",$8B,", You're under arrest!"
- $93A0 DEFM $12,$95,"*",$B3,"@a",$00,$01,",Gotch",$FE,$06,$8B,"!"
- $93B2 DEFM $1A,$95,"*",$B3,"@a",$00,$02,",",$8B,"! You're nicked!"
- $93CC DEFM $07,"*",$B3,"@Vh",$E3
- $93D3 DEFM $05,$92,$82,$00,$00
- $93D8 DEFM "$",$95,"Who do you think you are? Redhawk!"
- $93FC DEFM $06,$99,"@Y",$00,$00
- $9402 DEFM $06,"*",$B3,$82,"h",$E7
- $9408 DEFM $07,$95,"Sorry"
- $940F DEFM $05,"*",$B5,$82,"-"
- $9414 DEFM $03,$A8,$86
- $9417 DEFM $05,$92,$82,$00,$00
- $941C DEFM $0B,$94,$91," resists"
- $9427 DEFM $17,$95,"Get off! I'm innocent"
- $943E DEFM $05,$9C,"h",$E7,$85
- $9443 DEFM $06,$92,"h",$E7,$00,$00
- $9449 DEFM $12,$94,$28,$FE,$03,"police arrive"
- $945B DEFM $06,$99,"@Y",$00,$00
- $9461 DEFM $0E,$95,"Come with me"
- $946F DEFM $06,$9C,"h",$E7,"X",$B0
- $9475 DEFM $06,$9B,"@W",$00,$03
- $947B DEFM $02,$AB
- $947D DEFM $06,$92,"h",$E4,$00,$03
- $9483 DEFM $02,$AC
- $9485 DEFM $05,$9C,$86,"X",$B1
- $948A DEFM $0B,$94,$91," boobed!"
- $9495 DEFM $03,$A7,$86
- $9498 DEFM $05,"*",$BB,$82,"-"
- $949D DEFM $06,$99,"@Y",$00,$00
- $94A3 DEFM $06,$99,"@d",$00,$00
- $94A9 DEFM $06,$99,"@e",$00,$00
- $94AF DEFM $03,$A8,$86
- $94B2 DEFM $05,$92,$82,$00,$00
- $94B7 DEFM $0B,$94,$FE,$09,"quietly"
- $94C2 DEFM $18,$95,"*",$B3,"@b",$00,$00,",It's ",$FE,$06,"fair cop"
- $94DA DEFM $19,$95,"*",$B3,"@b",$00,$01,",Oh you're no fun"
- $94F3 DEFM $19,$95,"*",$B3,"@b",$00,$02,",I hate good guys"
- $950C DEFM $06,$9A,"@W",$00,$05
- $9512 DEFM $05,$9C,$82,"X",$A5
- $9517 DEFM $06,$9C,"h",$E4,"X",$B0
- $951D DEFM $02,$AB
- $951F DEFM $06,$92,"@V",$00,$02
- $9525 DEFM $06,$94,"At ",$90
- $952B DEFM $02,$AC
- $952D DEFM $06,$92,"h",$E7,$00,$00
- $9533 DEFM $06,"*+",$BB,$82,"-"
- $9539 DEFM $05,$9C,$86,"X",$B0
- $953E DEFM $1D,$95,"*",$B3,"@a",$00,$00,",Well done Redsparrow"
- $955B DEFM $17,$95,"*",$B3,"@a",$00,$01,",Mega! Redhorse"
- $9572 DEFM $19,$95,"*",$B3,"@a",$00,$02,",Good show Redbus"
- $958B DEFM $04,$A7,"h",$E4
- $958F DEFM $0B,"*",$B3,$40,$60,$00,$01,$BB,$82,"-."
- $959A DEFM $03,$A7,$82
- $959D DEFM $0B,"*",$B3,$40,$60,$00,$00,$BB,$82,"-."
- $95A8 DEFM $03,$A7,$82
- ; Speech - Have this radio
- $95AB DEFM $11,$95,"Have this radio"
- ; Recognition as [a ]crime fighter!
- $95BC DEFM $22,$94,$28,"Recognition as ",$FE,$06,"crime fighter!"
- $95DE DEFM $06,$99,$40,$60,$00,$01
- $95E4 DEFM $06,$9C,$60,$D6,"h",$E4
- $95EA DEFM $04,"TP",$98
- $95EE DEFM $04,$2A,$B7,$82
- $95F2 DEFM $0E,$94,$91," searches ",$90
- $9600 DEFM $02,$AB
- $9602 DEFM $05,$92,$86,$40,$5B
- $9607 DEFM $02,$AC
- $9609 DEFM $03,$A3,$85
- $960C DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
- $9614 DEFM $03,$A5,$85
- $9617 DEFM $04,"*",$B1,$82
- $961B DEFM $0A,$94,$91," ",$8A,"s ",$FE,$03,$8B
- $9625 DEFM $03,$A3,$82
- $9628 DEFM $0B,"*",$AF,"h",$E3,$B5,$82,$BB,$82,"./"
- $9633 DEFM $05,$92,$82,$00,$00
- $9638 DEFM $14,$95,"Get off you wally!"
- $964C DEFM $0C,$94,$28,$91," refuses"
- $9658 DEFM $11,$94,"@to be searched"
- $9669 DEFM $06,"*+",$B5,$82,"-"
- $966F DEFM $06,$9B,"@W",$00,$02
- $9675 DEFM $02,"*"
- $9677 DEFM $16,$94,$91," does ",$FE,$06,"body search"
- $968D DEFM $0D,$95,"*",$B3,$82,$86,",Kinky!"
- $969A DEFM $0E,$95,"*",$BA,$82,"-,Nothing"
- $96A8 DEFM $11,$94,$2A,$BA,$82,",=(",$91," finds",$FE,$05
- $96B9 DEFM $03,$A5,$82
- $96BC DEFM $04,"TP",$9A
- $96C0 DEFM $03,"*+"
- $96C3 DEFM $06,$99,"@Z",$00,$00
- $96C9 DEFM $10,"*+",$B3,$82,$00,$00,$B3,$83,$00,$00,$B3,$83,$C8,"/."
- $96D9 DEFM $0E,$94,$91," ",$FE,$08,"around",$FE,$05
- $96E7 DEFM $03,$94,$90
- $96EA DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
- $96F2 DEFM $03,$A5,$85
- $96F5 DEFM $06,$99,"@Z",$00,$01
- $96FB DEFM $0C,"*",$B3,"@Z",$00,$01,$B3,$80,$C7,"-."
- $9707 DEFM $02,$AC
- $9709 DEFM $07,"*",$B3,"@Z",$00,$01
- $9710 DEFM $02,$AB
- $9712 DEFM $05,$92,$86,"@["
- $9717 DEFM $02,$AC
- $9719 DEFM $03,$A3,$85
- $971C DEFM $09,"TP",$9A,$03,$D4,$CE,$D1,$C8
- $9725 DEFM $06,"*",$B3,$82,$00,$00
-; Blocking message
- $972B DEFM $08,$96,$8A," ",$8C," ",$FE,$01 
- $9733 DEFM $08,"*",$B7,$82,$AF,$82,"-."
-; Blocking message
- $973B DEFM $08,$96,$91,$FE,$18,$FE,$17,$8B 
- $9743 DEFM $04,"*",$B7,$82
- $9747 DEFM $0A,$94,$91," ",$8A,"s ",$8C," ",$90
- $9751 DEFM $02,$AB
- $9753 DEFM $05,$92,$86,"@["
- $9758 DEFM $02,$AC
- $975A DEFM $03,$A3,$85
- $975D DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
- $9765 DEFM $03,$A5,$85
- $9768 DEFM $05,"*",$AF,$82,"-"
-; Blocking message
- $976D DEFM $0F,$96,"*",$B0,$82,"-,",$8A," ",$8C," ",$FE,$00,$8B,"?" 
-; Blocking message
- $977C DEFM $0C,$96,"*",$B0,$82,",",$8B,$FE,$18,$FE,$17,$90 
- $9788 DEFM $02,"*"
- $978A DEFM $11,$94,$2A,$B0,$82,"-,",$91," ",$8A,"s ",$8C," ",$FE,$03,$8B
- $979B DEFM $0D,$94,$2A,$B0,$82,",",$91," ",$FE,$08,$FE,$17,$8B
- $97A8 DEFM $03,$A3,$82
- $97AB DEFM $04,"TP",$9B
- $97AF DEFM $05,"*",$BA,$86,"-"
- $97B4 DEFM $12,$94,$28,$91," ",$FE,$08,$FE,$17,"his hands"
- $97C6 DEFM $14,$94,"then on his person"
- $97DA DEFM $17,$95,"*",$B3,"@a",$00,$00,",Not a sausage!"
- $97F1 DEFM "'",$95,"*",$B3,"@a",$00,$01,",Jumping Jelly Beans - nothing!"
- $9818 DEFM "#",$95,"*",$B3,"@a",$00,$02,",Blow my socks off! Nothing"
- $983B DEFM $02,"*"
- $983D DEFM $0B,$94,"=(",$91," has",$FE,$05
- $9848 DEFM $03,$A5,$86
- $984B DEFM $04,"TP",$9D
- $984F DEFM $05,"*",$AF,$82,"-"
-; Blocking message
- $9854 DEFM $0D,$96,"*",$B0,$82,",",$8B,$FE,$18,$FE,$17,$90,"." 
-; Blocking message
- $9861 DEFM $0D,$96,"*",$B0,$82,"-,",$8A," ",$FE,$00,$8B,"?" 
- $986E DEFM $06,"*",$B3,$82,"h",$E5
- $9874 DEFM $14,$95,"I don't hit ladies"
- $9888 DEFM $05,"*",$B3,$82,$86
- $988D DEFM $05,$95,"OW!"
- $9892 DEFM $0A,"*+",$B3,$83,$00,$00,$B0,$82,"."
- $989C DEFM $05,$99,"@Y",$82
- $98A1 DEFM $08,$94,$91," ",$8A,"s ",$8B
- $98A9 DEFM $1A,$95,"*",$B3,$86,"h",$E3,",Get this stitched!"
- $98C3 DEFM $18,$95,"*",$B3,$86,"h",$E4,$B3,"@b",$00,$02,"-.,Banzai",$FE,$05,"!"
- $98DB DEFM $17,$95,"*",$B3,$86,"h",$E4,$B3,"@b",$00,$02,".,Bonsai",$FE,$05,"?"
- $98F2 DEFM $0B,$98,"*",$B9,$00,$14,",WOOP"
- $98FD DEFM $0A,$98,"*",$B9,$00,"(,BOP"
- $9907 DEFM $05,$98,"POW"
- $990C DEFM $0A,"*",$B3,$83,$00,$00,$B0,$82,"-."
- $9916 DEFM $0C,$94,$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
- $9922 DEFM $0D,$95,"Take ",$FE,$04,", ",$8B,"!"
- $992F DEFM $10,$94,")",$FE,$05,"to no avail"
- $993F DEFM $06,"TP",$9D,$03,$D3
- $9945 DEFM $05,"*",$B2,$84,"-"
-; Blocking message
- $994A DEFM $17,$96,$91," must get ",$FE,$03,$8D," first!"
- $9961 DEFM $05,"*+",$B0,$82
- $9966 DEFM $05,$99,"@Y",$82
- $996B DEFM $0B,$94,$28,$91," ",$8A,"s ",$8B,$FE,$05
- $9976 DEFM $08,$94,$40,$8C," ",$FE,$03,$8D
- $997E DEFM $0E,$95,"Take this ",$8B,"!"
- $998C DEFM $05,$98,"POW"
- $9991 DEFM $0B,$98,"*",$B9,$00,"<,WACK"
- $999C DEFM $0B,$98,"*",$B9,$00,$1E,",WANG"
- $99A7 DEFM $05,"*",$B0,$82,"-"
- $99AC DEFM $12,$94,$2A,$B0,$82,"-,(",$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
- $99BE DEFM $06,$98,"OUCH"
- $99C4 DEFM $08,$94,"Silly!"
- $99CC DEFM $04,"TP",$9C
- $99D0 DEFM $10,$94,$91," ",$FE,$08,"for help",$FE,$05
- $99E0 DEFM $11,$94,"but finds none."
- $99F1 DEFM $04,"TP",$9E
- $99F5 DEFM $06,"*",$B3,$82,$00,$00
- $99FB DEFM $03,$95,$8E
- $99FE DEFM $03,$A6,$86
- $9A01 DEFM $05,"*",$AF,$82,"-"
-; Blocking message
- $9A06 DEFM $08,$96,$8B,$FE,$18,$FE,$17,$90 
- $9A0E DEFM $02,"*"
- $9A10 DEFM $06,$95,$8B,", ",$8E
- $9A16 DEFM $03,$A6,$82
- $9A19 DEFM $04,"TP",$9F
-; Blocking message : "GAME STORED"
- $9A1D DEFM $0D,$96,"GAME STORED" 
- $9A2A DEFM $02,$9E
- $9A2C DEFM $04,"TP",$A0
- $9A30 DEFM $06,$98,"TIME"
- $9A36 DEFM $06,$98,"WARP"
- $9A3C DEFM $02,$9F
- $9A3E DEFM $0C,$95,"Try again!"
- $9A4A DEFM $04,"TP",$A1
- $9A4E DEFM $06,$98,"POOF"
- $9A54 DEFM $15,$94,"It was all ",$FE,$06,"dream!"
- $9A69 DEFM $14,$95,"Here we go again",$FE,$05
- $9A7D DEFM $05,$98,"NEW"
- $9A82 DEFM $06,$98,"GAME"
- $9A88 DEFM $02,$A0
- $9A8A DEFM $04,"TP",$A2
-; Blocking message - "[<<< Press SPACE to] Save>>>"
- $9A8E DEFM $0D,$96,$FE,$15," Save >>>"
- $9A9B DEFM $06,$98,"SAVE"
- $9AA1 DEFM $02,$A1
- $9AA3 DEFM $04,"TP",$A3
-; Blocking message - "[<<< Press SPACE to] Load>>>"
- $9AA7 DEFM $0D,$96,$FE,$15," Load >>>" 
- $9AB4 DEFM $06,$98,"LOAD"
- $9ABA DEFM $02,$A2
- $9ABC DEFM $04,"TP",$A4
- $9AC0 DEFM $02,$A4
- $9AC2 DEFM $08,"TP",$9D,"P",$97,"P",$95
- $9ACA DEFM $07,"*",$B3,"@Y",$00,$00
- $9AD1 DEFM $06,$99,"@Z",$00,$00
- $9AD7 DEFM $0C,"*+",$B3,"@Yh",$E7,$AF,"h",$E4,"."
- $9AE3 DEFM $06,$99,"@W",$00,$00
- $9AE9 DEFM $07,"*",$B3,"@Yh",$E7
- $9AF0 DEFM $06,$99,"@Y",$00,$00
- $9AF6 DEFM $10,$94,"Off to ",$FE,$03,"cells"
- $9B06 DEFM $04,$A8,"@V"
- $9B0A DEFM $02,$AB
- $9B0C DEFM $06,$92,"@V",$00,$05
- $9B12 DEFM $02,$AC
- $9B14 DEFM $03,$A7,$86
- $9B17 DEFM $05,$9C,$86,"X",$B1
- $9B1C DEFM $09,$94,"Woops",$FE,$05
- $9B25 DEFM $06,"*+",$BB,"@Y"
- $9B2B DEFM $04,$AD,"@Y"
- $9B2F DEFM $15,$94,$2A,$B3,"@a",$00,$00,",",$91," gets rough"
- $9B44 DEFM $13,$94,$2A,$B3,"@a",$00,$01,",",$91," is angry"
- $9B57 DEFM $11,$94,$2A,$B3,"@a",$00,$02,",Trouble!"
- $9B68 DEFM $02,$AE
- $9B6A DEFM $0D,$98,"*",$B3,"@b",$00,$00,",WHAM"
- $9B77 DEFM $0D,$98,"*",$B3,"@b",$00,$01,",WACK"
- $9B84 DEFM $0D,$98,"*",$B3,"@b",$00,$02,",DUFF"
- $9B91 DEFM $06,$A9,"@V@Z"
- $9B97 DEFM $06,$A9,"@Y@\\"
- $9B9D DEFM $08,"*+",$B4,"@Z@\\"
- $9BA5 DEFM $06,$99,"@[@\\"
- $9BAB DEFM $06,$9B,"@[",$00,$05
- $9BB1 DEFM $06,$AA,"@Y@["
- $9BB7 DEFM $08,"*+",$B4,"@\\@Z"
- $9BBF DEFM $06,$99,"@[@Z"
- $9BC5 DEFM $06,$9B,"@[",$00,$04
- $9BCB DEFM $06,$AA,"@V@["
- $9BD1 DEFM $08,"*+",$B3,"@Z@\\"
- $9BD9 DEFM $06,$9B,"@Z",$00,$02
- $9BDF DEFM $06,$AA,"@V@Z"
- $9BE5 DEFM $06,$9B,"@\\",$00,$03
- $9BEB DEFM $06,$AA,"@Y@\\"
- $9BF1 DEFM $08,"*+",$B3,"@Vh",$E4
- $9BF9 DEFM $06,$A9,"h",$E4,"@X"
- $9BFF DEFM $03,"*+"
- $9C02 DEFM $06,$A9,"h",$E3,"@Z"
- $9C08 DEFM $06,$A9,"@Y@["
- $9C0E DEFM $08,"*+",$B3,"@Z",$00,$00
- $9C16 DEFM $06,$92,"h",$E3,$00,$00
- $9C1C DEFM $18,$94,$91,"'s too puny for this."
- $9C34 DEFM $12,$94,"He ",$FE,$08,$FE,$06,"bit dead!"
- $9C46 DEFM $02,$A0
- $9C48 DEFM $08,"*",$B3,"@[",$00,$00,"-"
- $9C50 DEFM $06,$99,"@Y",$00,$00
- $9C56 DEFM $07,"*",$B3,"@[",$00,$00
- $9C5D DEFM $04,$A8,"@V"
- $9C61 DEFM $06,$92,"@Y",$00,$00
- $9C67 DEFM $0A,$95,"No more!"
- $9C71 DEFM $0B,$94,$91," submits"
- $9C7C DEFM $13,$95,"*",$B3,"@a",$00,$00,$AF,"h",$E4,".,",$FE,$14,"duck"
- $9C8F DEFM $16,$95,"*",$B3,"@a",$00,$01,$AF,"h",$E4,".,",$FE,$14,"buzzard"
- $9CA5 DEFM $14,$95,"*",$B3,"@a",$00,$02,$AF,"h",$E4,".,",$FE,$14,"finch"
- $9CB9 DEFM $04,$A8,"@Y"
- $9CBD DEFM $06,$99,"@Y",$00,$00
- $9CC3 DEFM $04,$A7,"@V"
- $9CC7 DEFM $02,"L"
- $9CC9 DEFM $1C,"N",$FE,$03,"hospital grounds,grounds"
- $9CE5 DEFM $04,"X",$FE,"#"
- $9CE9 DEFM $09,"W",$BC,"X",$A7,$00,$01,$BE,$C4
- $9CF2 DEFM $0A,"W",$BC,"X",$A8,$00,$02,$BF,$C0,$C1
- $9CFC DEFM $06,"SP",$90,"P",$8E
- $9D02 DEFM $02,"L"
- $9D04 DEFM $0C,"N",$FE,$03,"hospital"
- $9D10 DEFM $04,"X",$FE," "
- $9D14 DEFM $09,"W",$BC,"X",$A6,$00,$01,$BF,$C5
- $9D1D DEFM $02,"L"
- $9D1F DEFM $08,"N",$FE,$03,"park"
- $9D27 DEFM $04,"X",$FE,"#"
- $9D2B DEFM $08,"W",$BC,"X",$A6,$00,$02,$BE
- $9D33 DEFM $08,"W",$BC,"X",$A9,$00,$02,$BF
- $9D3B DEFM $08,"W",$BC,"X",$AC,$00,$02,$C1
- $9D43 DEFM $08,"W",$BC,"X",$AA,$00,$01,$C0
- $9D4B DEFM $06,"SP",$90,"P",$8E
- $9D51 DEFM $02,"L"
- $9D53 DEFM $13,"Ncity station,city"
- $9D66 DEFM $08,"W",$BC,"X",$A8,$00,$02,$BE
- $9D6E DEFM $08,"W",$BC,"X",$AF,$00,$02,$C1
- $9D76 DEFM $07,"W",$BD,"X",$B4,$00,$04
- $9D7D DEFM $07,"W",$BD,"X",$BB,$00,$07
- $9D84 DEFM $07,"W",$BD,"X",$C4,$00,$06
- $9D8B DEFM $06,"SP",$90,"P",$8E
- $9D91 DEFM $02,"L"
- $9D93 DEFM $0D,"Nfeet street"
- $9DA0 DEFM $09,"W",$BC,"X",$AB,$00,$01,$BE,$C4
- $9DA9 DEFM $08,"W",$BC,"X",$AA,$00,$01,$C0
- $9DB1 DEFM $08,"W",$BC,"X",$AA,$00,$01,$BF
- $9DB9 DEFM $08,"W",$BC,"X",$A8,$00,$01,$C1
- $9DC1 DEFM $06,"SP",$90,"P",$8E
- $9DC7 DEFM $02,"L"
- $9DC9 DEFM $1B,"N",$FE,$03,"trumpet offices,trumpet"
- $9DE4 DEFM $09,"W",$BC,"X",$AA,$00,$01,$BF,$C5
- $9DED DEFM $02,"T"
- $9DEF DEFM $12,"*",$AF,"h",$E4,$B3,"@W",$00,$00,$B6,$82,$B7,$82,"/-.."
- $9E01 DEFM $04,$AD,"h",$E6
- $9E05 DEFM $05,$9C,$86,"X",$AB
-; Speech
- $9E0A DEFM $16,$95,"No you don't! Crook!"  
- $9E20 DEFM $13,"*+",$AF,"h",$E4,$B4,"@W",$00,$00,$B6,$82,$B7,$82,"/-.."
- $9E33 DEFM $04,$AD,"h",$E6
- $9E37 DEFM $05,$9C,$86,"X",$AB
-; Speech
- $9E3C DEFM $0C,$95,"Hey Reddy!"
-; Speech
- $9E48 DEFM "3",$95,"Someone rang - There's a bomb at ",$FE,$03,"power station!" 
- $9E7B DEFM $02,$AE
- $9E7D DEFM $07,"TP",$99,$02,$60,$D5
- $9E84 DEFM $07,"*",$B3,"@_",$00,$01
- $9E8B DEFM $06,$92,"@V",$00,$00
-; Speech
- $9E91 DEFM $0E,$95,"NO VACANCIES"
- $9E9F DEFM $07,"*",$B3,"@_",$00,$00
-; Speech
- $9EA6 DEFM $1D,$95,"WANTED - CRIME PHOTOGRAPHER" 
- $9EC3 DEFM $06,$92,"h",$E6,$00,$00
- $9EC9 DEFM $06,$9C,"h",$E6,"X",$AB
- $9ECF DEFM $12,$94,$2A,$AF,"h",$E6,"-,",$91," enters",$FE,$05
-; Speech
- $9EE1 DEFM "\"",$95,$FE,$03,"job's yours! Say wh",$FE,$17,"you need?" 
- $9F03 DEFM $06,$99,"@_",$00,$01
- $9F09 DEFM $02,"L"
- $9F0B DEFM $14,"Ntown square,square"
- $9F1F DEFM $04,"X",$FE,"#"
- $9F23 DEFM $08,"W",$BC,"X",$AD,$00,$01,$BE
- $9F2B DEFM $08,"W",$BC,"X",$A8,$00,$02,$C0
- $9F33 DEFM $08,"W",$BC,"X",$AF,$00,$02,$BF
- $9F3B DEFM $08,"W",$BC,"X",$B2,$00,$01,$C1
- $9F43 DEFM $06,"SP",$90,"P",$8E
- $9F49 DEFM $02,"L"
- $9F4B DEFM $11,"N",$FE,$03,"library steps"
- $9F5C DEFM $04,"X",$FE," "
- $9F60 DEFM $09,"W",$BC,"X",$AE,$00,$01,$BE,$C4
- $9F69 DEFM $08,"W",$BC,"X",$AC,$00,$01,$BF
- $9F71 DEFM $06,"SP",$90,"P",$8E
- $9F77 DEFM $02,"L"
- $9F79 DEFM $0B,"N",$FE,$03,"library"
- $9F84 DEFM $04,"X",$FE," "
- $9F88 DEFM $09,"W",$BC,"X",$AD,$00,$01,$BF,$C5
- $9F91 DEFM $04,"TP",$9E
- $9F95 DEFM $05,"*",$AF,"h",$E3
-; Speech
- $9F9A DEFM $06,$95,"Uh",$FE,$05
- $9FA0 DEFM $06,$92,"h",$F0,$00,$00
-; Speech
- $9FA6 DEFM $07,$95,"Shhh!" 
- $9FAD DEFM $07,"*",$B3,"@W",$00,$00
- $9FB4 DEFM $06,$92,"h",$F0,$00,$00
-; Speech
- $9FBA DEFM $11,$95,"SHHH",$FE,$05," Villain!" 
- $9FCB DEFM $07,"*",$B4,"@W",$00,$00
-; Speech
- $9FD2 DEFM $03,$95,$8E 
- $9FD5 DEFM $03,$A8,$86
- $9FD8 DEFM $06,$92,"h",$F0,$00,$00
-; Speech
- $9FDE DEFM $0F,$95,"Wait ",$FE,$06,"moment" 
- $9FED DEFM $0D,$94,$91," goes away"
- $9FFA DEFM $05,$9C,$86,"X",$A5
- $9FFF DEFM $02,$AB
- $A001 DEFM $06,$92,"@V",$00,$08
- $A007 DEFM $02,$AC
- $A009 DEFM $03,$A7,$86
- $A00C DEFM $06,$9C,"h",$F0,"X",$AE
- $A012 DEFM $0C,$94,"He returns"
- $A01E DEFM $03,$A6,$86
- $A021 DEFM $07,"TP",$99,$02,$60,$D5
-; Speech
- $A028 DEFM $0E,$95,"NO RIFF RAFF" 
- $A036 DEFM $0A,"TP",$90,"P",$91,"P",$93,"P",$98
- $A040 DEFM $06,$9C,"h",$F0,"X",$AE
- $A046 DEFM $06,$92,"h",$F0,$00,$00
-; Speech
- $A04C DEFM "-",$95,"Just say who or wh",$FE,$17,"you want to know about!" 
- $A079 DEFM $02,"L"
- $A07B DEFM $0C,"Nbow street"
- $A087 DEFM $08,"W",$BC,"X",$AC,$00,$02,$BE
- $A08F DEFM $08,"W",$BC,"X",$A9,$00,$02,$C0
- $A097 DEFM $09,"W",$BC,"X",$B0,$00,$01,$BF,$C4
- $A0A0 DEFM $08,"W",$BC,"X",$AF,$00,$01,$C1
- $A0A8 DEFM $06,"SP",$90,"P",$8E
- $A0AE DEFM $02,"L"
- $A0B0 DEFM $12,"N",$FE,$03,"police station"
- $A0C2 DEFM $04,"X",$FE," "
- $A0C6 DEFM $09,"W",$BC,"X",$AF,$00,$01,$BE,$C5
- $A0CF DEFM $02,"L"
- $A0D1 DEFM $0E,"N",$FE,$03,"cells,cell"
- $A0DF DEFM $0E,"XLooks secure"
- $A0ED DEFM $04,"T",$02,$C5
- $A0F1 DEFM $06,"*",$B3,$86,"h",$E3
- $A0F7 DEFM $0C,$94,$91," ",$FE,$07,"escape"
- $A103 DEFM $06,"*",$B3,$86,"h",$E4
- $A109 DEFM $19,$94,")He contemplates escape"
-; Speech
- $A122 DEFM $16,$95,"@No! I'll do my time" 
- $A138 DEFM $04,"TP",$9E
- $A13C DEFM $03,"*+"
-; Speech
- $A13F DEFM $03,$95,$8E 
- $A142 DEFM $06,$99,"@Z@V"
- $A148 DEFM $03,$A6,$86
- $A14B DEFM $04,$A8,"h",$E7
- $A14F DEFM $06,$9C,"h",$E7,"X",$B1
- $A155 DEFM $12,$94,"A guard comes in"
- $A167 DEFM $07,"*",$B3,"@Z@V"
- $A16E DEFM $06,$92,"h",$E7,$00,$00
-; Speech
- $A174 DEFM $1A,$95,"Your cell needs padding!" 
- $A18E DEFM $06,$9C,"h",$E7,"X",$B0
- $A194 DEFM $06,$92,"@V",$00,$00
- $A19A DEFM $0B,$94,"He leaves"
- $A1A5 DEFM $04,$A7,"h",$E7
- $A1A9 DEFM $02,"*"
- $A1AB DEFM $06,$92,"h",$E7,$00,$00
-; Speech
- $A1B1 DEFM $1D,$95,"You're not ",$FE,$03,"one we jailed!" 
- $A1CE DEFM $06,$9C,"@VX",$B0
- $A1D4 DEFM $06,$9C,"h",$E7,"X",$B0
- $A1DA DEFM $06,$92,"@V",$00,$00
- $A1E0 DEFM $0C,$94,$91," is free!"
- $A1EC DEFM $04,$A7,"h",$E7
- $A1F0 DEFM $02,"L"
- $A1F2 DEFM $14,"N",$FE,$03,"gallery entrance"
- $A206 DEFM $08,"W",$BC,"X",$AC,$00,$01,$C0
- $A20E DEFM $09,"W",$BC,"X",$B3,$00,$01,$C1,$C4
- $A217 DEFM $06,"SP",$90,"P",$8E
- $A21D DEFM $02,"L"
- $A21F DEFM $0B,"N",$FE,$03,"gallery"
- $A22A DEFM $10,"XNaff Security!"
- $A23A DEFM $10,"X*",$B3,$80,$C7,",An alarm!"
- $A24A DEFM $09,"W",$BC,"X",$B2,$00,$01,$C0,$C5
- $A253 DEFM $07,"TP",$90,$02,$60,$D7
- $A25A DEFM $08,"*+",$B3,"@Vh",$E4
- $A262 DEFM $06,$99,"@W",$00,$00
- $A268 DEFM $02,"*"
- $A26A DEFM $16,$94,$91," touches ",$FE,$03,"painting"
- $A280 DEFM $06,$98,"RING"
- $A286 DEFM $03,$A8,$86
- $A289 DEFM $02,$AB
- $A28B DEFM $05,$92,$86,$00,$03
- $A290 DEFM $02,$AC
- $A292 DEFM $03,$A7,$86
- $A295 DEFM $06,$9C,"h",$E7,"X",$B3
- $A29B DEFM $19,$94,"Arrested for art theft!"
- $A2B4 DEFM $06,$9C,"h",$E7,"X",$B0
- $A2BA DEFM $05,$9C,$86,"X",$B1
- $A2BF DEFM $06,$94,"At ",$90
- $A2C5 DEFM $02,"L"
- $A2C7 DEFM $19,"Ncentral station,central"
- $A2E0 DEFM $07,"W",$BD,"X",$A9,$00,$04
- $A2E7 DEFM $07,"W",$BD,"X",$BB,$00,$06
- $A2EE DEFM $07,"W",$BD,"X",$C4,$00,$08
- $A2F5 DEFM $08,"W",$BC,"X",$B8,$00,$01,$C1
- $A2FD DEFM $06,"SP",$90,"P",$8E
- $A303 DEFM $02,"L"
- $A305 DEFM $0D,"N",$FE,$03,"jewellers"
- $A312 DEFM $04,"X",$FE," "
- $A316 DEFM $09,"W",$BC,"X",$B6,$00,$01,$C0,$C5
- $A31F DEFM $02,"L"
- $A321 DEFM $0E,"Nfront street"
- $A32F DEFM $09,"W",$BC,"X",$B5,$00,$01,$C1,$C4
- $A338 DEFM $08,"W",$BC,"X",$B8,$00,$02,$BF
- $A340 DEFM $06,"SP",$90,"P",$8E
- $A346 DEFM $02,"L"
- $A348 DEFM $08,"N",$FE,$03,"bank"
- $A350 DEFM $04,"X",$FE," "
- $A354 DEFM $09,"W",$BC,"X",$B8,$00,$01,$C0,$C5
- $A35D DEFM $02,"L"
- $A35F DEFM $0D,"Nside street"
- $A36C DEFM $08,"W",$BC,"X",$B6,$00,$02,$BE
- $A374 DEFM $08,"W",$BC,"X",$B4,$00,$01,$C0
- $A37C DEFM $08,"W",$BC,"X",$BA,$00,$02,$BF
- $A384 DEFM $09,"W",$BC,"X",$B7,$00,$01,$C1,$C4
- $A38D DEFM $06,"SP",$90,"P",$8E
- $A393 DEFM $02,"L"
- $A395 DEFM $0A,"N",$FE,$03,"museum"
- $A39F DEFM $04,"X",$FE," "
- $A3A3 DEFM $09,"W",$BC,"X",$BA,$00,$01,$C0,$C5
- $A3AC DEFM $0C,"TP",$94,$02,$60,$E2,$03,$D2,$04,"h",$EA
- $A3B8 DEFM $05,"*",$B2,$60,$E2
- $A3BD DEFM $06,$9C,$60,$E2,"X",$A5
- $A3C3 DEFM $0E,$94,$28,$91," gives ",$FE,$03,$8B
- $A3D1 DEFM $08,$94,$40,$8C," ",$FE,$03,$8D
- $A3D9 DEFM $06,$92,"h",$EA,$00,$00
-; Speech
- $A3DF DEFM $10,$95,$FE,$03,"stolen vase!"
-; Speech
- $A3EF DEFM $1B,$95,"Have this book as reward!" 
- $A40A DEFM $06,$9C,$60,$D4,"@V"
- $A410 DEFM $02,"L"
- $A412 DEFM $0D,"Nback street"
- $A41F DEFM $08,"W",$BC,"X",$B8,$00,$02,$BE
- $A427 DEFM $09,"W",$BC,"X",$B9,$00,$01,$C4,$C1
- $A430 DEFM $06,"SP",$90,"P",$8E
- $A436 DEFM $07,"T",$02,$C4,$C1,"X",$B9
- $A43D DEFM $05,"*",$B2,$60,$D0
- $A442 DEFM $05,$9C,"h",$EA,$85
- $A447 DEFM $06,$92,"h",$EA,$00,$00
-; Speech
- $A44D DEFM $12,$95,"Sorry no cameras" 
- $A45F DEFM $05,$9C,$86,"X",$B9
- $A464 DEFM $06,$92,"@V",$00,$00
- $A46A DEFM $0B,$94,"He leaves"
- $A475 DEFM $02,"L"
- $A477 DEFM $15,"Nheath station,heath"
- $A48C DEFM $07,"W",$BD,"X",$A9,$00,$07
- $A493 DEFM $07,"W",$BD,"X",$B4,$00,$06
- $A49A DEFM $07,"W",$BD,"X",$C4,$00,$05
- $A4A1 DEFM $08,"W",$BC,"X",$BC,$00,$02,$C1
- $A4A9 DEFM $08,"W",$BC,"X",$C1,$00,$02,$C3
- $A4B1 DEFM $06,"SP",$90,"P",$8E
- $A4B7 DEFM $06,"T",$02,$C3,"X",$C0
- $A4BD DEFM $06,"*",$B2,$60,$D4,"-"
- $A4C3 DEFM $15,$94,$91," ",$FE,$07,"find ",$FE,$03,"entrance"
- $A4D8 DEFM $02,"L"
- $A4DA DEFM $11,"Nblackheath lane"
- $A4EB DEFM $04,"X",$FE," "
- $A4EF DEFM $08,"W",$BC,"X",$BB,$00,$02,$C0
- $A4F7 DEFM $08,"W",$BC,"X",$BE,$00,$01,$BF
- $A4FF DEFM $06,"SP",$90,"P",$8E
- $A505 DEFM $02,"L"
- $A507 DEFM $13,"N",$FE,$03,"reactor complex"
- $A51A DEFM $04,"X",$FE," "
- $A51E DEFM $09,"W",$BC,"X",$C0,$00,$02,$C3,$C5
- $A527 DEFM $08,"TP",$9D,"P",$95,"P",$97
- $A52F DEFM $14,"*",$AF,"h",$E5,"-",$B3,$82,"h",$F1,$B3,$84,"h",$F1,"/",$AF,"h",$F1,".."
- $A543 DEFM $12,$94,"(Prof steps back"
- $A555 DEFM $06,$98,"FIZZ"
- $A55B DEFM $06,$9C,"h",$F1,"X",$A5
- $A561 DEFM $16,$94,"into an energy beam!"
- $A577 DEFM $04,$A8,"h",$F1
- $A57B DEFM $02,"T"
- $A57D DEFM $0F,"*",$AF,"h",$E5,$B4,$00,$05,"@h",$AF,"h",$F1,".."
- $A58C DEFM $06,$99,"@h",$00,$05
- $A592 DEFM $06,$92,"h",$F1,$00,$00
-; Speech
- $A598 DEFM $10,$95,"No! I'll shoot" 
- $A5A8 DEFM $09,"*",$AF,"h",$E5,$AF,"h",$F1,"."
- $A5B1 DEFM $06,$98,"BANG"
- $A5B7 DEFM $15,$94,"Prof shoots Lesley!"
- $A5CC DEFM $0F,$94,$91," hesitates",$FE,$05
- $A5DB DEFM $17,$94,"Prof detonates ",$FE,$03,"bomb"
- $A5F2 DEFM $06,$98,"BOOM"
- $A5F8 DEFM $02,$A0
- $A5FA DEFM $0D,"TP",$93,$02,$60,$DD,$60,$DE,$60,$DF,$60,$E0
- $A607 DEFM $05,"*",$B2,$82,"-"
-; Blocking message
- $A60C DEFM $08,$96,"Wh",$FE,$17,$8B,"?" 
- $A614 DEFM $05,"*",$AF,"h",$F1
- $A619 DEFM $05,$9C,$82,"h",$F1
- $A61E DEFM $11,$94,"Prof steals ",$FE,$03,$8B
- $A62F DEFM $03,"*+"
- $A632 DEFM $05,$9C,$82,"X",$A5
- $A637 DEFM $0F,$94,$91," inserts ",$FE,$03,$8B
- $A646 DEFM $06,$9A,"@h",$00,$01
- $A64C DEFM $06,$98,"CLIK"
- $A652 DEFM $07,"*",$B4,$00,$04,"@h"
- $A659 DEFM $02,$AC
- $A65B DEFM $02,"*"
- $A65D DEFM $13,$94,$91," defuses ",$FE,$03,"bomb!"
-; Speech
- $A670 DEFM $18,$95,"Shucks! It was nothing" 
- $A688 DEFM $05,$98,"THE"
- $A68D DEFM $05,$98,"END"
- $A692 DEFM $02,$A0
- $A694 DEFM $09,"TP",$9D,"P",$90,$02,$60,$E1
- $A69D DEFM $06,$98,"BANG"
- $A6A3 DEFM $02,$A0
- $A6A5 DEFM $02,"L"
- $A6A7 DEFM $11,"N",$FE,$03,"power station"
- $A6B8 DEFM $04,"X",$FE," "
- $A6BC DEFM $09,"W",$BC,"X",$BC,$00,$01,$BE,$C5
- $A6C5 DEFM $09,"W",$BC,"X",$BF,$00,$01,$C0,$C4
- $A6CE DEFM $06,"SP",$90,"P",$8E
- $A6D4 DEFM $02,"L"
- $A6D6 DEFM $0D,"N",$FE,$03,"power lab"
- $A6E3 DEFM $04,"X",$FE," "
- $A6E7 DEFM $09,"W",$BC,"X",$BE,$00,$01,$C1,$C5
- $A6F0 DEFM $09,"TP",$94,$03,$D2,$04,"h",$F1
- $A6F9 DEFM $05,"*",$B2,$82,"-"
-; Blocking message
- $A6FE DEFM $0A,$96,$8A," wh",$FE,$17,$8B,"?" 
- $A708 DEFM $02,"*"
- $A70A DEFM $0E,$94,$91," ",$8A,"s him ",$FE,$03,$8B
- $A718 DEFM $06,$92,"h",$F1,$00,$00
- $A71E DEFM $04,$9C,$82,$85
-; Speech
- $A722 DEFM $04,$95,$FE,"!" 
- $A726 DEFM $04,$A8,"@V"
- $A72A DEFM $02,$AB
- $A72C DEFM $06,$92,"@V",$00,$0A
- $A732 DEFM $02,$AC
- $A734 DEFM $06,$92,"h",$F1,$00,$00
- $A73A DEFM $03,"*+"
- $A73D DEFM $04,$A7,"@V"
- $A741 DEFM $06,$99,"@Z",$00,$00
- $A747 DEFM $0B,"*",$B3,$82,$60,$DA,"-",$B9,$00,$1E,"."
-; Speech
- $A752 DEFM $0F,$95,"Radio active!" 
- $A761 DEFM $06,$99,"@Z",$00,$01
- $A767 DEFM $0D,"*",$B3,$82,$60,$DA,"-",$B3,"@Z",$00,$00,"."
-; Speech
- $A774 DEFM $08,$95,"Just ",$8B 
- $A77C DEFM $06,"*",$B3,$82,$60,$DA
-; Speech
- $A782 DEFM $07,$95,"My ",$8B,"!" 
- $A789 DEFM $06,$9C,$60,$DA,"h",$F1
- $A78F DEFM $02,"L"
- $A791 DEFM $09,"N",$FE,$03,"sewer"
- $A79A DEFM $08,"W",$BC,"X",$C0,$00,$04,$BE
- $A7A2 DEFM $09,"W",$BC,"X",$C1,$00,$04,$C0,$C3
- $A7AB DEFM $09,"W",$BC,"X",$C2,$00,$04,$BF,$C1
- $A7B4 DEFM $08,"W",$BC,"X",$BD,$00,$02,$C2
- $A7BC DEFM $02,"L"
- $A7BE DEFM $09,"N",$FE,$03,"sewer"
- $A7C7 DEFM $08,"W",$BC,"X",$BB,$00,$02,$C2
- $A7CF DEFM $08,"W",$BC,"X",$C1,$00,$03,$C0
- $A7D7 DEFM $0A,"W",$BC,"X",$C2,$00,$03,$BE,$C3,$C1
- $A7E1 DEFM $08,"W",$BC,"X",$C3,$00,$03,$BF
- $A7E9 DEFM $02,"L"
- $A7EB DEFM $09,"N",$FE,$03,"sewer"
- $A7F4 DEFM $08,"W",$BC,"X",$C0,$00,$01,$C2
- $A7FC DEFM $0C,"W",$BC,"X",$C2,$00,$01,$BE,$C0,$C3,$BF,$C1
- $A808 DEFM $02,"L"
- $A80A DEFM $09,"N",$FE,$03,"sewer"
- $A813 DEFM $08,"W",$BC,"X",$C1,$00,$02,$BF
- $A81B DEFM $0D,"W",$BC,"X",$C3,$00,$02,$BE,$C0,$C3,$BF,$C1,$C2
- $A828 DEFM $02,"L"
- $A82A DEFM $1B,"Ndistrict station,district"
- $A845 DEFM $07,"W",$BD,"X",$A9,$00,$06
- $A84C DEFM $07,"W",$BD,"X",$B4,$00,$08
- $A853 DEFM $07,"W",$BD,"X",$BB,$00,$05
- $A85A DEFM $08,"W",$BC,"X",$C7,$00,$01,$BE
- $A862 DEFM $09,"W",$BC,"X",$C5,$00,$01,$C0,$C4
- $A86B DEFM $06,"SP",$90,"P",$8E
- $A871 DEFM $02,"L"
- $A873 DEFM $0E,"N",$FE,$03,"health lab"
- $A881 DEFM $04,"X",$FE," "
- $A885 DEFM $09,"W",$BC,"X",$C4,$00,$01,$C1,$C5
- $A88E DEFM $09,"TP",$94,$03,$D2,$04,"h",$E9
- $A897 DEFM $05,"*",$B2,$82,"-"
-; Blocking message
- $A89C DEFM $0A,$96,$8A," wh",$FE,$17,$8B,"?" 
- $A8A6 DEFM $02,"*"
- $A8A8 DEFM $0E,$94,$91," ",$8A,"s him ",$FE,$03,$8B
- $A8B6 DEFM $06,$92,"h",$E9,$00,$00
- $A8BC DEFM $04,$9C,$82,$85
-; Speech
- $A8C0 DEFM $04,$95,$FE,"!" 
- $A8C4 DEFM $04,$A8,"@V"
- $A8C8 DEFM $02,$AB
- $A8CA DEFM $06,$92,"@V",$00,$0A
- $A8D0 DEFM $02,$AC
- $A8D2 DEFM $06,$92,"h",$E9,$00,$00
- $A8D8 DEFM $03,"*+"
- $A8DB DEFM $04,$A7,"@V"
- $A8DF DEFM $07,"*",$B3,$82,$60,$DA,"-"
-; Speech
- $A8E6 DEFM $04,$95,$FE," " 
- $A8EA DEFM $06,"*",$B3,$82,$60,$DA
-; Speech
- $A8F0 DEFM $16,$95,"Traces of explosive!" 
- $A906 DEFM $02,"L"
- $A908 DEFM $0D,"N",$FE,$03,"warehouse"
- $A915 DEFM $09,"W",$BC,"X",$C7,$00,$02,$C1,$C5
- $A91E DEFM $04,"TP",$98
- $A922 DEFM $10,"*",$B3,$82,"X",$C6,$B3,$82,$00,$00,"/",$B2,$60,$E2,"-."
-; Speech
- $A932 DEFM $09,$95,"A vase!" 
- $A93B DEFM $06,$9C,$60,$E2,"X",$C6
- $A941 DEFM $02,"L"
- $A943 DEFM $0E,"N",$FE,$03,"docks,dock"
- $A951 DEFM $04,"X",$FE," "
- $A955 DEFM $09,"W",$BC,"X",$C6,$00,$02,$C0,$C4
- $A95E DEFM $08,"W",$BC,"X",$C4,$00,$02,$BF
- $A966 DEFM $06,"SP",$90,"P",$8E
- $A96C DEFM $02,"L"
- $A96E DEFM $10,"Noxford gardens"
- $A97E DEFM $09,"W",$BC,"X",$C9,$00,$01,$C4,$C1
- $A987 DEFM $06,"SP",$90,"P",$8E
- $A98D DEFM $02,"L"
- $A98F DEFM $0E,"N",$FE,$03,"director's"
- $A99D DEFM $04,"X",$FE," "
- $A9A1 DEFM $09,"W",$BC,"X",$C8,$00,$01,$C5,$C0
- $A9AA DEFM $02,"L"
- $A9AC DEFM $0D,"Nbrook court"
- $A9B9 DEFM $09,"W",$BC,"X",$CB,$00,$01,$C4,$C1
- $A9C2 DEFM $06,"SP",$90,"P",$8E
- $A9C8 DEFM $02,"L"
- $A9CA DEFM $0C,"N",$FE,$03,"editor's"
- $A9D6 DEFM $04,"X",$FE," "
- $A9DA DEFM $09,"W",$BC,"X",$CA,$00,$01,$C5,$C0
- $A9E3 DEFM $02,"L"
- $A9E5 DEFM $11,"Nsmallman street"
- $A9F6 DEFM $09,"W",$BC,"X",$CD,$00,$01,$C4,$C1
- $A9FF DEFM $06,"SP",$90,"P",$8E
- $AA05 DEFM $02,"L"
- $AA07 DEFM $0F,"N",$FE,$03,"professor's"
- $AA16 DEFM $04,"X",$FE," "
- $AA1A DEFM $09,"W",$BC,"X",$CC,$00,$01,$C5,$C0
- $AA23 DEFM $02,"L"
- $AA25 DEFM $08,"N",$FE,$03,"taxi"
- $AA2D DEFM "\"XGRAPHITTI! SIMON UN MIKE WOZ ERE"
- $AA4F DEFM $02,"L"
- $AA51 DEFM $09,"N",$FE,$03,"train"
- $AA5A DEFM $04,"X",$FE," "
 
-; Data table 0D - Logic for objects
-b$AA5E DEFM $02,"O"
- $AA60 DEFM $08,"Ncamera"
- $AA68 DEFM $16,"D*",$B2,$60,$D1,",",$FE,$06,"loaded camera"
- $AA7E DEFM $10,"D*",$B2,$60,$D1,"-,",$FE,$06,"camera"
- $AA8E DEFM $0E,"X*",$B2,$60,$D1,",Loaded!"
- $AA9C DEFM $14,"X*",$B2,$60,$D1,"-,Needs ",$FE,$06,"film"
- $AAB0 DEFM $02,"O"
- $AAB2 DEFM $06,"Nfilm"
- $AAB8 DEFM $0E,"D*",$B2,$60,$D0,"-,",$FE,$06,"film"
- $AAC6 DEFM $0B,"XJust film"
- $AAD1 DEFM $02,"O"
- $AAD3 DEFM $12,"Nphoto,photograph"
- $AAE5 DEFM $02,"O"
- $AAE7 DEFM $12,"Nmoney,coins,cash"
- $AAF9 DEFM $0A,"D",$60,$FF,$07," cash"
- $AB03 DEFM $02,"O"
- $AB05 DEFM $0C,"Nbook,books"
- $AB11 DEFM $0D,"Dan old book"
- $AB1E DEFM $04,"SP",$99
- $AB22 DEFM "?X*",$B2,$60,$D4,$B3,$81,"P",$99,".,\"Town History\"...old sewer...beneath Heath station!"
- $AB61 DEFM $16,"X*",$B2,$60,$D4,"-,\"Town History\""
- $AB77 DEFM $02,"O"
- $AB79 DEFM $0D,"Nsign,notice"
- $AB86 DEFM $08,"D",$FE,$06,"sign"
- $AB8E DEFM $06,"SP",$99,"P",$90
- $AB94 DEFM $02,"O"
- $AB96 DEFM $07,"Nradio"
- $AB9D DEFM $10,"D",$FE,$06,"police radio"
- $ABAD DEFM $0E,"XRecieve only"
- $ABBB DEFM $02,"O"
- $ABBD DEFM $14,"Npainting,paintings"
- $ABD1 DEFM $0C,"D",$FE,$06,"painting"
- $ABDD DEFM $10,"X*",$B3,$80,$00,$00,",Van Duff"
- $ABED DEFM $15,"X*",$B3,$80,$C7,",Price - ",$60,"10000"
- $AC02 DEFM $02,"O"
- $AC04 DEFM $0F,"Nwellies,boots"
- $AC13 DEFM $1A,"D*",$B3,"@g",$00,$00,",",$FE,$06,"pair of wellies"
- $AC2D DEFM $16,"D*",$B3,"@g",$86,",wellies (worn)"
- $AC43 DEFM $19,"X*",$B3,$80,$00,$00,",Just rubber boots"
- $AC5C DEFM $0D,"X*",$B3,$80,$C7,",Dirty!"
- $AC69 DEFM $02,"O"
- $AC6B DEFM $05,"Ncat"
- $AC70 DEFM $07,"D",$FE,$06,"cat"
- $AC77 DEFM $11,"XIt's agressive!"
- $AC88 DEFM $02,"O"
- $AC8A DEFM $08,"Ngloves"
- $AC92 DEFM $12,"D",$FE,$06,"pair of gloves"
- $ACA4 DEFM $0F,"X*",$B3,$80,$00,$00,",Leather"
- $ACB3 DEFM $0D,"X*",$B3,$80,$C7,",Dirty!"
- $ACC0 DEFM $02,"O"
- $ACC2 DEFM $08,"Nmagnet"
- $ACCA DEFM $0A,"D",$FE,$06,"magnet"
- $ACD4 DEFM $10,"XIt's magnetic!"
- $ACE4 DEFM $02,"O"
- $ACE6 DEFM $18,"Npink tube,tube,speaker"
- $ACFE DEFM $0D,"D",$FE,$06,"pink tube"
- $AD0B DEFM $16,"X*",$B3,$80,$00,$00,",Small ",$FE,$19,"pretty"
- $AD21 DEFM $11,"X*",$B3,$80,$C7,",A speaker!"
- $AD32 DEFM $02,"O"
- $AD34 DEFM $0A,"Nred card"
- $AD3E DEFM $0C,"D",$FE,$06,"red card"
- $AD4A DEFM $02,"O"
- $AD4C DEFM $0B,"Nblue card"
- $AD57 DEFM $0D,"D",$FE,$06,"blue card"
- $AD64 DEFM $02,"O"
- $AD66 DEFM $0C,"Ngreen card"
- $AD72 DEFM $0E,"D",$FE,$06,"green card"
- $AD80 DEFM $02,"O"
- $AD82 DEFM $0D,"Nyellow card"
- $AD8F DEFM $0F,"D",$FE,$06,"yellow card"
- $AD9E DEFM $02,"O"
- $ADA0 DEFM $11,"Nbomb,slot,slots"
- $ADB1 DEFM $0E,"D",$FE,$06,"time bomb!"
- $ADBF DEFM $13,"XFour narrow slots"
- $ADD2 DEFM $02,"O"
- $ADD4 DEFM $06,"Nvase"
- $ADDA DEFM $08,"D",$FE,$06,"vase"
- $ADE2 DEFM $0F,"Xlooks ancient"
+; ON COMMAND: ANY_COMMAND
+b$8713 DEFB $02,$54
 
-; Data table 0E - Logic for characters
+; IF NOT (EQUALS( CMD_OBJ1, 0 )) AND EQUALS( CMD_OBJ1, CMD_OBJ2 ) THEN
+b$8715 DEFB $0B,$2A,$B3,$82,$00,$00,$2D,$B3
+ $871D DEFB $82,$84,$2E
+
+; BLOCKING_POPUP( "What!" )
+b$8720 DEFM $07,$96,"What!"
+
+; IF EQUALS( TBL08_$56, REDHAWK ) THEN (continue)
+b$8727 DEFB $08,$2A,$2B,$B3,$40,$56,$68,$E4
+
+; SUB_VAR( TBL08_$58, 1 )
+b$872F DEFB $06,$9B,$40,$58,$00,$01
+
+; SET_CHAR_STAT( REDHAWK, TBL08_$58 )
+b$8735 DEFB $06,$AA,$68,$E4,$40,$58
+
+; ON COMMAND: Slot2=[THE_POWER_STATION | THE_POWER_LAB | THE_SEWER | THE_SEWER
+; | THE_SEWER | THE_SEWER | DISTRICT_STATION,DISTRICT | THE_HEALTH_LAB]
+b$873B DEFB $0B,$54,$02,$BE,$BF,$C0,$C1,$C2
+ $8743 DEFB $C3,$C4,$C5
+
+; IF EXIT_MATCH( BLACKHEATH_LANE ) AND NOT (CMD_OBJ1) THEN
+b$8746 DEFB $1A,$2A,$B3,$81,$00,$00,$B3,$83
+ $874E DEFB $00,$00,$B3,$84,$00,$00,$2E,$2E
+ $8756 DEFB $B3,$81,$50,$8D,$2F,$B8,$BC,$82
+ $875E DEFB $2D,$2E
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_STATION ) THEN PRINT_PANEL_TEXT( "({PLAYER}
+; looks for a way north" )
+b$8760 DEFB $0B,$94,$2A,$B3,$82,$BE,$2C,$FE
+ $8768 DEFB $0B,$FE,$0C
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_LAB ) THEN PRINT_PANEL_TEXT( "({PLAYER} looks
+; for a way south" )
+b$876B DEFB $0B,$94,$2A,$B3,$82,$BF,$2C,$FE
+ $8773 DEFB $0B,$FE,$0D
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "({PLAYER} looks for
+; a way east" )
+b$8776 DEFB $0B,$94,$2A,$B3,$82,$C0,$2C,$FE
+ $877E DEFB $0B,$FE,$0E
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "({PLAYER} looks for
+; a way west" )
+b$8781 DEFB $0B,$94,$2A,$B3,$82,$C1,$2C,$FE
+ $8789 DEFB $0B,$FE,$0F
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "({PLAYER} looks for
+; a way up" )
+b$878C DEFB $0B,$94,$2A,$B3,$82,$C2,$2C,$FE
+ $8794 DEFB $0B,$FE,$10
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "({PLAYER} looks for
+; a way down" )
+b$8797 DEFB $0B,$94,$2A,$B3,$82,$C3,$2C,$FE
+ $879F DEFB $0B,$FE,$11
+
+; IF EQUALS( CMD_OBJ1, DISTRICT_STATION,DISTRICT ) THEN PRINT_PANEL_TEXT(
+; "({PLAYER} looks for a way in" )
+b$87A2 DEFB $0B,$94,$2A,$B3,$82,$C4,$2C,$FE
+ $87AA DEFB $0B,$FE,$12
+
+; IF EQUALS( CMD_OBJ1, THE_HEALTH_LAB ) THEN PRINT_PANEL_TEXT( "({PLAYER} looks
+; for a way out" )
+b$87AD DEFB $0B,$94,$2A,$B3,$82,$C5,$2C,$FE
+ $87B5 DEFB $0B,$FE,$13
+
+; PRINT_PANEL_TEXT( "@but can't find one" )
+b$87B8 DEFM $11,$94,"@but ",$FE,$07,"find one"
+
+; IF (EQUALS( CUR_ROOM, THE_TAXI ) OR EQUALS( CUR_ROOM, THE_TRAIN )) THEN
+; PRINT_PANEL_TEXT( "{ROOM}'s moving. Wait!" )
+b$87C9 DEFB $0F,$94,$2A,$B3,$85,$58,$CE,$B3
+ $87D1 DEFB $85,$58,$CF,$2F,$2C,$FE,$16
+
+; IF EQUALS( CMD_PREP, 0 ) AND EQUALS( CMD_OBJ2, 0 ) AND EXIT_MATCH(
+; BLACKHEATH_LANE ) AND CMD_OBJ1 THEN
+b$87D8 DEFB $14,$2A,$B3,$81,$00,$00,$B3,$83
+ $87E0 DEFB $00,$00,$B3,$84,$00,$00,$B8,$BC
+ $87E8 DEFB $82,$2E,$2E,$2E
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_STATION ) THEN PRINT_PANEL_TEXT( "{PLAYER}
+; goes north" )
+b$87EC DEFB $0B,$94,$2A,$B3,$82,$BE,$2C,$FE
+ $87F4 DEFB $09,$FE,$0C
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_LAB ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes
+; south" )
+b$87F7 DEFB $0B,$94,$2A,$B3,$82,$BF,$2C,$FE
+ $87FF DEFB $09,$FE,$0D
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes east"
+; )
+b$8802 DEFB $0B,$94,$2A,$B3,$82,$C0,$2C,$FE
+ $880A DEFB $09,$FE,$0E
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes west"
+; )
+b$880D DEFB $0B,$94,$2A,$B3,$82,$C1,$2C,$FE
+ $8815 DEFB $09,$FE,$0F
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes up" )
+b$8818 DEFB $0B,$94,$2A,$B3,$82,$C2,$2C,$FE
+ $8820 DEFB $09,$FE,$10
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes down"
+; )
+b$8823 DEFB $0B,$94,$2A,$B3,$82,$C3,$2C,$FE
+ $882B DEFB $09,$FE,$11
+
+; IF EQUALS( CMD_OBJ1, DISTRICT_STATION,DISTRICT ) THEN PRINT_PANEL_TEXT(
+; "{PLAYER} goes in" )
+b$882E DEFB $0B,$94,$2A,$B3,$82,$C4,$2C,$FE
+ $8836 DEFB $09,$FE,$12
+
+; IF EQUALS( CMD_OBJ1, THE_HEALTH_LAB ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes
+; out" )
+b$8839 DEFB $0B,$94,$2A,$B3,$82,$C5,$2C,$FE
+ $8841 DEFB $09,$FE,$13
+
+; SET_FAST_TIME(  )
+b$8844 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, SYS_88 )
+b$8846 DEFB $04,$92,$86,$88
+
+; SET_NORMAL_TIME(  )
+b$884A DEFB $02,$AC
+
+; TELEPORT_PLAYER_HOME(  )
+b$884C DEFB $02,$9D
+
+; PRINT_PANEL_TEXT( "({PLAYER} arrives at" )
+b$884E DEFM $04,$94,$FE,$1C
+
+; PRINT_PANEL_TEXT( "@{ROOM}" )
+b$8852 DEFM $04,$94,"@",$90
+
+; IF TEST_FLAG( CUR_ROOM ) THEN PRINT_PANEL_TEXT( "=({PLAYER} sees..." )
+b$8856 DEFB $08,$94,$2A,$BA,$85,$2C,$FE,$22
+
+; LIST_CONTENTS( CUR_ROOM )
+b$885E DEFB $03,$A5,$85
+
+; ON COMMAND: Slot1=[TBL0B_$8D]
+b$8861 DEFB $04,$54,$50,$8D
+
+; IF NOT (CMD_OBJ1) AND IS_ROOM( CMD_OBJ1 ) THEN
+b$8865 DEFB $09,$2A,$B8,$BC,$82,$2D,$B7,$82
+ $886D DEFB $2E
+
+; PRINT_PANEL_TEXT( "({PLAYER} looks all around" )
+b$886E DEFM $11,$94,"(",$91," ",$FE,$08,"all around"
+
+; PRINT_PANEL_TEXT( "@but can't see the way" )
+b$887F DEFM $12,$94,"@but ",$FE,$07,"see ",$FE,$03,"way"
+
+; IF (EQUALS( CUR_ROOM, THE_TAXI ) OR EQUALS( CUR_ROOM, THE_TRAIN )) THEN
+; PRINT_PANEL_TEXT( "{ROOM}'s moving. Wait!" )
+b$8891 DEFB $0F,$94,$2A,$B3,$85,$58,$CE,$B3
+ $8899 DEFB $85,$58,$CF,$2F,$2C,$FE,$16
+
+; IF ALWAYS THEN (continue)
+b$88A0 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$5B, SYS_88 )
+b$88A3 DEFB $05,$99,$40,$5B,$88
+
+; ON COMMAND: Slot1=[TBL0B_$8E]
+b$88A8 DEFB $04,$54,$50,$8E
+
+; IF NOT (EQUALS( CUR_PLAYER, REDHAWK )) THEN
+b$88AC DEFB $07,$2A,$B3,$86,$68,$E4,$2D
+
+; PRINT_PANEL_TEXT( "({PLAYER} flaps his arms" )
+b$88B3 DEFM $13,$94,"(",$91," flaps his arms"
+
+; PRINT_DIALOGUE( "Tweet tweet" )
+b$88C6 DEFM $0D,$95,"Tweet tweet"
+
+; PRINT_PANEL_TEXT( "What a turkey!" )
+b$88D3 DEFM $0F,$94,"Wh",$FE,$17,$FE,$06,"turkey!"
+
+; IF (EQUALS( CMD_OBJ1, DISTRICT_STATION,DISTRICT ) OR EQUALS( CMD_OBJ1,
+; THE_HEALTH_LAB )) THEN
+b$88E2 DEFB $09,$2A,$B3,$82,$C4,$B3,$82,$C5
+ $88EA DEFB $2F
+
+; PRINT_BIG_PANEL( "BAM" )
+b$88EB DEFM $05,$98,"BAM"
+
+; PRINT_PANEL_TEXT( "{PLAYER} missed the doorway" )
+b$88F0 DEFM $14,$94,$91," missed ",$FE,$03,"doorway"
+
+; IF NOT (HAS_STATUS_S( CUR_ROOM )) THEN
+b$8904 DEFB $05,$2A,$B5,$85,$2D
+
+; PRINT_PANEL_TEXT( "{PLAYER} takes off" )
+b$8909 DEFM $0D,$94,$91," takes off"
+
+; PRINT_BIG_PANEL( "WACK" )
+b$8916 DEFM $06,$98,"WACK"
+
+; PRINT_PANEL_TEXT( ")and hits the roof" )
+b$891C DEFM $10,$94,")",$FE,$19,"hits ",$FE,$03,"roof"
+
+; PRINT_DIALOGUE( "@Ouch!" )
+b$892C DEFM $08,$95,"@Ouch!"
+
+; IF IS_ROOM( CMD_OBJ1 ) AND NOT (HAS_STATUS_S( CMD_OBJ1 )) THEN
+b$8934 DEFB $08,$2A,$B7,$82,$B5,$82,$2D,$2E
+
+; BLOCKING_POPUP( "{PLAYER} can't land there!" )
+b$893C DEFM $0F,$96,$91," ",$FE,$07,"l",$FE,$19,"there!"
+
+; IF EXIT_MATCH( BLACKHEATH_LANE ) AND NOT (CMD_OBJ1) THEN
+b$894B DEFB $09,$2A,$B6,$82,$B8,$BC,$82,$2D
+ $8953 DEFB $2E
+
+; IF NOT (EQUALS( CMD_OBJ1, THE_SEWER )) THEN BLOCKING_POPUP( "{PLAYER} can't
+; leave town!" )
+b$8954 DEFB $17,$96,$2A,$B3,$82,$C3,$2D,$2C
+ $895C DEFB $91,$20,$FE,$07,$6C,$65,$61,$76
+ $8964 DEFB $65,$20,$74,$6F,$77,$6E,$21
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_BIG_PANEL( "THUD" )
+b$896B DEFB $0B,$98,$2A,$B3,$82,$C3,$2C,$54
+ $8973 DEFB $48,$55,$44
+
+; IF CMD_OBJ1 THEN (continue)
+b$8976 DEFB $06,$2A,$2B,$B8,$BC,$82
+
+; SET_VAR( TBL08_$5B, 1 )
+b$897C DEFB $06,$99,$40,$5B,$00,$01
+
+; IF NOT (CMD_OBJ1) THEN (continue)
+b$8982 DEFB $07,$2A,$2B,$B8,$BC,$82,$2D
+
+; SET_VAR( TBL08_$5B, 3 )
+b$8989 DEFB $06,$99,$40,$5B,$00,$03
+
+; SET_VAR( TBL08_$5C, CMD_OBJ1 )
+b$898F DEFB $05,$99,$40,$5C,$82
+
+; IF ALWAYS THEN (continue)
+b$8994 DEFB $03,$2A,$2B
+
+; SUB_VAR( TBL08_$58, TBL08_$5B )
+b$8997 DEFB $06,$9B,$40,$58,$40,$5B
+
+; SET_CHAR_STAT( REDHAWK, TBL08_$58 )
+b$899D DEFB $06,$AA,$68,$E4,$40,$58
+
+; ON COMMAND: Slot1=[TBL0B_$8D | TBL0B_$8E]
+b$89A3 DEFB $06,$54,$50,$8D,$50,$8E
+
+; IF EQUALS( CMD_OBJ1, CUR_ROOM ) THEN
+b$89A9 DEFB $05,$2A,$B3,$82,$85
+
+; BLOCKING_POPUP( "{PLAYER} is at {ROOM}!" )
+b$89AE DEFM $0B,$96,$91," is ",$FE,$17,$90,"!"
+
+; IF CMD_OBJ1 THEN (continue)
+b$89B9 DEFB $06,$2A,$2B,$B8,$BC,$82
+
+; SET_VAR( TBL08_$5A, CUR_ROOM )
+b$89BF DEFB $05,$99,$40,$5A,$85
+
+; TELEPORT_PLAYER_HOME(  )
+b$89C4 DEFB $02,$9D
+
+; SET_VAR( TBL08_$5C, CUR_ROOM )
+b$89C6 DEFB $05,$99,$40,$5C,$85
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$5A )
+b$89CB DEFB $05,$9C,$86,$40,$5A
+
+; IF IS_DIRECTION( CMD_OBJ1 ) AND EQUALS( CMD_VERB, TBL0B_$8D ) THEN (continue)
+b$89D0 DEFB $0A,$2A,$2B,$B6,$82,$B3,$81,$50
+ $89D8 DEFB $8D,$2E
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_STATION ) THEN PRINT_PANEL_TEXT( "{PLAYER}
+; goes north" )
+b$89DA DEFB $0B,$94,$2A,$B3,$82,$BE,$2C,$FE
+ $89E2 DEFB $09,$FE,$0C
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_LAB ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes
+; south" )
+b$89E5 DEFB $0B,$94,$2A,$B3,$82,$BF,$2C,$FE
+ $89ED DEFB $09,$FE,$0D
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes east"
+; )
+b$89F0 DEFB $0B,$94,$2A,$B3,$82,$C0,$2C,$FE
+ $89F8 DEFB $09,$FE,$0E
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes west"
+; )
+b$89FB DEFB $0B,$94,$2A,$B3,$82,$C1,$2C,$FE
+ $8A03 DEFB $09,$FE,$0F
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes up" )
+b$8A06 DEFB $0B,$94,$2A,$B3,$82,$C2,$2C,$FE
+ $8A0E DEFB $09,$FE,$10
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes down"
+; )
+b$8A11 DEFB $0B,$94,$2A,$B3,$82,$C3,$2C,$FE
+ $8A19 DEFB $09,$FE,$11
+
+; IF EQUALS( CMD_OBJ1, DISTRICT_STATION,DISTRICT ) THEN PRINT_PANEL_TEXT(
+; "{PLAYER} goes in" )
+b$8A1C DEFB $0B,$94,$2A,$B3,$82,$C4,$2C,$FE
+ $8A24 DEFB $09,$FE,$12
+
+; IF EQUALS( CMD_OBJ1, THE_HEALTH_LAB ) THEN PRINT_PANEL_TEXT( "{PLAYER} goes
+; out" )
+b$8A27 DEFB $0B,$94,$2A,$B3,$82,$C5,$2C,$FE
+ $8A2F DEFB $09,$FE,$13
+
+; IF IS_DIRECTION( CMD_OBJ1 ) AND NOT (EQUALS( CMD_VERB, TBL0B_$8D )) THEN
+; (continue)
+b$8A32 DEFB $0B,$2A,$2B,$B6,$82,$B3,$81,$50
+ $8A3A DEFB $8D,$2D,$2E
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_STATION ) THEN PRINT_PANEL_TEXT( "{PLAYER}
+; flies north" )
+b$8A3D DEFB $0B,$94,$2A,$B3,$82,$BE,$2C,$FE
+ $8A45 DEFB $0A,$FE,$0C
+
+; IF EQUALS( CMD_OBJ1, THE_POWER_LAB ) THEN PRINT_PANEL_TEXT( "{PLAYER} flies
+; south" )
+b$8A48 DEFB $0B,$94,$2A,$B3,$82,$BF,$2C,$FE
+ $8A50 DEFB $0A,$FE,$0D
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} flies east"
+; )
+b$8A53 DEFB $0B,$94,$2A,$B3,$82,$C0,$2C,$FE
+ $8A5B DEFB $0A,$FE,$0E
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} flies west"
+; )
+b$8A5E DEFB $0B,$94,$2A,$B3,$82,$C1,$2C,$FE
+ $8A66 DEFB $0A,$FE,$0F
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} flies up" )
+b$8A69 DEFB $0B,$94,$2A,$B3,$82,$C2,$2C,$FE
+ $8A71 DEFB $0A,$FE,$10
+
+; IF EQUALS( CMD_OBJ1, THE_SEWER ) THEN PRINT_PANEL_TEXT( "{PLAYER} flies down"
+; )
+b$8A74 DEFB $0B,$94,$2A,$B3,$82,$C3,$2C,$FE
+ $8A7C DEFB $0A,$FE,$11
+
+; IF ALWAYS THEN
+b$8A7F DEFB $02,$2A
+
+; IF IS_ROOM( CMD_OBJ1 ) THEN PRINT_PANEL_TEXT( "{PLAYER} leaves {ROOM}" )
+b$8A81 DEFB $10,$94,$2A,$B7,$82,$2C,$91,$20
+ $8A89 DEFB $6C,$65,$61,$76,$65,$73,$20,$90
+
+; SET_FAST_TIME(  )
+b$8A91 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, TBL08_$5B )
+b$8A93 DEFB $05,$92,$86,$40,$5B
+
+; SET_NORMAL_TIME(  )
+b$8A98 DEFB $02,$AC
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$5C )
+b$8A9A DEFB $05,$9C,$86,$40,$5C
+
+; IF EQUALS( CMD_VERB, TBL0B_$8D ) THEN PRINT_PANEL_TEXT( "({PLAYER} arrives
+; at" )
+b$8A9F DEFB $0A,$94,$2A,$B3,$81,$50,$8D,$2C
+ $8AA7 DEFB $FE,$1C
+
+; IF EQUALS( CMD_VERB, TBL0B_$8E ) THEN PRINT_PANEL_TEXT( "({PLAYER} lands at"
+; )
+b$8AA9 DEFB $13,$94,$2A,$B3,$81,$50,$8E,$2C
+ $8AB1 DEFB $28,$91,$20,$6C,$61,$6E,$64,$73
+ $8AB9 DEFB $20,$61,$74
+
+; PRINT_PANEL_TEXT( "@{ROOM}" )
+b$8ABC DEFM $04,$94,"@",$90
+
+; IF TEST_FLAG( CUR_ROOM ) THEN PRINT_PANEL_TEXT( "=({PLAYER} sees..." )
+b$8AC0 DEFB $08,$94,$2A,$BA,$85,$2C,$FE,$22
+
+; LIST_CONTENTS( CUR_ROOM )
+b$8AC8 DEFB $03,$A5,$85
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot2=[A_SIGN]
+b$8ACB DEFB $07,$54,$50,$90,$02,$60,$D5
+
+; IF (EQUALS( CUR_ROOM, THE_LIBRARY ) OR (EQUALS( CUR_ROOM,
+; THE_TRUMPET_OFFICES,TRUMPET ) OR EQUALS( CUR_ROOM, THE_POLICE_STATION )))
+; THEN
+b$8AD2 DEFB $10,$2A,$B3,$85,$58,$AE,$B3,$85
+ $8ADA DEFB $58,$AB,$B3,$85,$58,$B0,$2F,$2F
+
+; BLOCKING_POPUP( "{PLAYER} can't {WORD1} the {WORD2}" )
+b$8AE2 DEFM $0B,$96,$91," ",$FE,$07,$8A," ",$FE,$03,$8B
+
+; IF (EQUALS( CUR_ROOM, CITY_STATION,CITY ) OR (EQUALS( CUR_ROOM,
+; CENTRAL_STATION,CENTRAL ) OR (EQUALS( CUR_ROOM, HEATH_STATION,HEATH ) OR
+; EQUALS( CUR_ROOM, DISTRICT_STATION,DISTRICT )))) THEN
+b$8AED DEFB $15,$2A,$B3,$85,$58,$A9,$B3,$85
+ $8AF5 DEFB $58,$B4,$B3,$85,$58,$BB,$B3,$85
+ $8AFD DEFB $58,$C4,$2F,$2F,$2F
+
+; BLOCKING_POPUP( "No!" )
+b$8B02 DEFM $05,$96,"No!"
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot2=[THE_TRAIN] + Slot3=[PHOTO,PHOTOGRAPH]
+b$8B07 DEFB $09,$54,$50,$90,$02,$58,$CF,$03
+ $8B0F DEFB $D2
+
+; IF NOT ((EQUALS( CUR_ROOM, CITY_STATION,CITY ) OR (EQUALS( CUR_ROOM,
+; CENTRAL_STATION,CENTRAL ) OR (EQUALS( CUR_ROOM, HEATH_STATION,HEATH ) OR
+; EQUALS( CUR_ROOM, DISTRICT_STATION,DISTRICT ))))) THEN
+b$8B10 DEFB $16,$2A,$B3,$85,$58,$A9,$B3,$85
+ $8B18 DEFB $58,$B4,$B3,$85,$58,$BB,$B3,$85
+ $8B20 DEFB $58,$C4,$2F,$2F,$2F,$2D
+
+; BLOCKING_POPUP( "{PLAYER} isn't at a station" )
+b$8B26 DEFM $10,$96,$91,$FE,$18,$FE,$17,$FE,$06,"station"
+
+; IF NOT (CMD_OBJ2) THEN
+b$8B36 DEFB $06,$2A,$B8,$BD,$84,$2D
+
+; BLOCKING_POPUP( "A station called "{WORD4}"?" )
+b$8B3C DEFM $17,$96,"A station called \"",$8D,"\"?"
+
+; IF ALWAYS THEN (continue)
+b$8B53 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$5B, SYS_88 )
+b$8B56 DEFB $05,$99,$40,$5B,$88
+
+; SET_VAR( TBL08_$5A, 1 )
+b$8B5B DEFB $06,$99,$40,$5A,$00,$01
+
+; SET_VAR( TBL08_$66, CMD_OBJ2 )
+b$8B61 DEFB $05,$99,$40,$66,$84
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot2=[THE_TAXI] + Slot3=[PHOTO,PHOTOGRAPH]
+b$8B66 DEFB $09,$54,$50,$90,$02,$58,$CE,$03
+ $8B6E DEFB $D2
+
+; IF NOT (HAS_STATUS_S( CUR_ROOM )) THEN
+b$8B6F DEFB $05,$2A,$B5,$85,$2D
+
+; BLOCKING_POPUP( "{PLAYER} can't get a {WORD2} in here" )
+b$8B74 DEFM $15,$96,$91," ",$FE,$07,"get ",$FE,$06,$8B," in here"
+
+; IF ALWAYS THEN (continue)
+b$8B89 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$5B, 5 )
+b$8B8C DEFB $06,$99,$40,$5B,$00,$05
+
+; SET_VAR( TBL08_$5A, 5 )
+b$8B92 DEFB $06,$99,$40,$5A,$00,$05
+
+; SET_VAR( TBL08_$66, CMD_OBJ2 )
+b$8B98 DEFB $05,$99,$40,$66,$84
+
+; IF EQUALS( CMD_OBJ2, THE_HOSPITAL ) THEN (continue)
+b$8B9D DEFB $07,$2A,$2B,$B3,$84,$58,$A7
+
+; SET_VAR( TBL08_$66, THE_HOSPITAL_GROUNDS,GROUNDS )
+b$8BA4 DEFB $06,$99,$40,$66,$58,$A6
+
+; IF EQUALS( CMD_OBJ2, THE_TRUMPET_OFFICES,TRUMPET ) THEN (continue)
+b$8BAA DEFB $07,$2A,$2B,$B3,$84,$58,$AB
+
+; SET_VAR( TBL08_$66, FEET_STREET )
+b$8BB1 DEFB $06,$99,$40,$66,$58,$AA
+
+; IF EQUALS( CMD_OBJ2, THE_LIBRARY ) THEN (continue)
+b$8BB7 DEFB $07,$2A,$2B,$B3,$84,$58,$AE
+
+; SET_VAR( TBL08_$66, THE_LIBRARY_STEPS )
+b$8BBE DEFB $06,$99,$40,$66,$58,$AD
+
+; IF EQUALS( CMD_OBJ2, THE_POLICE_STATION ) THEN (continue)
+b$8BC4 DEFB $07,$2A,$2B,$B3,$84,$58,$B0
+
+; SET_VAR( TBL08_$66, BOW_STREET )
+b$8BCB DEFB $06,$99,$40,$66,$58,$AF
+
+; IF EQUALS( CMD_OBJ2, THE_GALLERY ) THEN (continue)
+b$8BD1 DEFB $07,$2A,$2B,$B3,$84,$58,$B3
+
+; SET_VAR( TBL08_$66, THE_GALLERY_ENTRANCE )
+b$8BD8 DEFB $06,$99,$40,$66,$58,$B2
+
+; IF EQUALS( CMD_OBJ2, THE_JEWELLERS ) THEN (continue)
+b$8BDE DEFB $07,$2A,$2B,$B3,$84,$58,$B5
+
+; SET_VAR( TBL08_$66, FRONT_STREET )
+b$8BE5 DEFB $06,$99,$40,$66,$58,$B6
+
+; IF EQUALS( CMD_OBJ2, THE_BANK ) THEN (continue)
+b$8BEB DEFB $07,$2A,$2B,$B3,$84,$58,$B7
+
+; SET_VAR( TBL08_$66, SIDE_STREET )
+b$8BF2 DEFB $06,$99,$40,$66,$58,$B8
+
+; IF EQUALS( CMD_OBJ2, THE_MUSEUM ) THEN (continue)
+b$8BF8 DEFB $07,$2A,$2B,$B3,$84,$58,$B9
+
+; SET_VAR( TBL08_$66, BACK_STREET )
+b$8BFF DEFB $06,$99,$40,$66,$58,$BA
+
+; IF (EQUALS( CMD_OBJ2, THE_REACTOR_COMPLEX ) OR EQUALS( CMD_OBJ2,
+; THE_POWER_LAB )) THEN (continue)
+b$8C05 DEFB $0C,$2A,$2B,$B3,$84,$58,$BD,$B3
+ $8C0D DEFB $84,$58,$BF,$2F
+
+; SET_VAR( TBL08_$66, THE_POWER_STATION )
+b$8C11 DEFB $06,$99,$40,$66,$58,$BE
+
+; IF EQUALS( CMD_OBJ2, THE_WAREHOUSE ) THEN (continue)
+b$8C17 DEFB $07,$2A,$2B,$B3,$84,$58,$C6
+
+; SET_VAR( TBL08_$66, THE_DOCKS,DOCK )
+b$8C1E DEFB $06,$99,$40,$66,$58,$C7
+
+; IF EQUALS( CMD_OBJ2, THE_HEALTH_LAB ) THEN (continue)
+b$8C24 DEFB $07,$2A,$2B,$B3,$84,$58,$C5
+
+; SET_VAR( TBL08_$66, DISTRICT_STATION,DISTRICT )
+b$8C2B DEFB $06,$99,$40,$66,$58,$C4
+
+; IF IS_ROOM( TBL08_$66 ) AND NOT (HAS_STATUS_S( TBL08_$66 )) THEN
+b$8C31 DEFB $0A,$2A,$B7,$40,$66,$B5,$40,$66
+ $8C39 DEFB $2D,$2E
+
+; BLOCKING_POPUP( "{PLAYER} can't {WORD1} a {WORD2} to there" )
+b$8C3B DEFM $14,$96,$91," ",$FE,$07,$8A," ",$FE,$06,$8B," to there"
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot2=[THE_TRAIN | THE_TAXI]
+b$8C4F DEFB $09,$54,$50,$90,$02,$58,$CF,$58
+ $8C57 DEFB $CE
+
+; IF NOT (EQUALS( CMD_PREP, PHOTO,PHOTOGRAPH )) THEN
+b$8C58 DEFB $06,$2A,$B3,$83,$D2,$2D
+
+; BLOCKING_POPUP( "{WORD1} a {WORD2} to where?" )
+b$8C5E DEFM $0D,$96,$8A," ",$FE,$06,$8B," to ",$FE,$02
+
+; IF EQUALS( CUR_ROOM, CMD_OBJ2 ) THEN
+b$8C6B DEFB $05,$2A,$B3,$85,$84
+
+; BLOCKING_POPUP( "{PLAYER} is at {ROOM}" )
+b$8C70 DEFM $0A,$96,$91," is ",$FE,$17,$90
+
+; IF (GREATER_THAN( TBL08_$5A, TBL08_$5D ) OR NOT (IS_CARRIED( MONEY,COINS,CASH
+; ))) THEN
+b$8C7A DEFB $0C,$2A,$B4,$40,$5A,$40,$5D,$B2
+ $8C82 DEFB $60,$D3,$2D,$2F
+
+; PRINT_PANEL_TEXT( "({PLAYER} doesn't have `{FLAG_$04} fare" )
+b$8C86 DEFM $1A,$94,"(",$91," doesn't have ",$60,$FF,$04," fare"
+
+; IF EQUALS( TBL08_$5A, TBL08_$5D ) THEN (continue)
+b$8CA0 DEFB $08,$2A,$2B,$B3,$40,$5A,$40,$5D
+
+; PRINT_DIALOGUE( "My last `{FLAG_$04}!" )
+b$8CA8 DEFM $0E,$95,"My last ",$60,$FF,$04,"!"
+
+; MOVE_ENTITY( MONEY,COINS,CASH, ROOM_00 )
+b$8CB6 DEFB $06,$9C,$60,$D3,$58,$A5
+
+; IF ALWAYS THEN
+b$8CBC DEFB $02,$2A
+
+; MOVE_ENTITY( CUR_PLAYER, CMD_OBJ1 )
+b$8CBE DEFB $04,$9C,$86,$82
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s a {WORD2}..." )
+b$8CC2 DEFM $0C,$94,$91," ",$8A,"s ",$FE,$06,$8B,$FE,$05
+
+; SUB_VAR( TBL08_$5D, TBL08_$5A )
+b$8CCE DEFB $06,$9B,$40,$5D,$40,$5A
+
+; SET_FLAG_BIT6( THE_EDITOR )
+b$8CD4 DEFB $04,$A8,$68,$E6
+
+; SCHEDULE_EVENT( THE_EDITOR, TBL08_$5B )
+b$8CD8 DEFB $06,$92,$68,$E6,$40,$5B
+
+; CLEAR_FLAG_BIT6( THE_EDITOR )
+b$8CDE DEFB $04,$A7,$68,$E6
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$8CE2 DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$8CE8 DEFB $02,$AC
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$66 )
+b$8CEA DEFB $05,$9C,$86,$40,$66
+
+; PRINT_PANEL_TEXT( "({PLAYER} arrives at" )
+b$8CEF DEFM $04,$94,$FE,$1C
+
+; PRINT_PANEL_TEXT( "@{ROOM}" )
+b$8CF3 DEFM $04,$94,"@",$90
+
+; IF TEST_FLAG( CUR_ROOM ) THEN PRINT_PANEL_TEXT( "=({PLAYER} sees..." )
+b$8CF7 DEFB $08,$94,$2A,$BA,$85,$2C,$FE,$22
+
+; LIST_CONTENTS( CUR_ROOM )
+b$8CFF DEFB $03,$A5,$85
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot2=[PHOTO,PHOTOGRAPH]
+b$8D02 DEFB $07,$54,$50,$90,$02,$60,$D2
+
+; IF NOT (IS_CARRIED( CAMERA )) THEN
+b$8D09 DEFB $06,$2A,$B2,$60,$D0,$2D
+
+; BLOCKING_POPUP( "{PLAYER} needs a camera" )
+b$8D0F DEFM $12,$96,$91," needs ",$FE,$06,"camera"
+
+; IF NOT (IS_CARRIED( FILM )) THEN
+b$8D21 DEFB $06,$2A,$B2,$60,$D1,$2D
+
+; PRINT_DIALOGUE( "Rats! No film" )
+b$8D27 DEFM $0F,$95,"Rats! No film"
+
+; IF (EQUALS( TBL08_$64, 0 ) OR NOT (EQUALS( TBL08_$65, CUR_ROOM ))) THEN
+b$8D36 DEFB $0D,$2A,$B3,$40,$64,$00,$00,$B3
+ $8D3E DEFB $40,$65,$85,$2D,$2F
+
+; PRINT_PANEL_TEXT( "({PLAYER} considers taking a photo" )
+b$8D43 DEFM $1D,$94,"(",$91," considers taking ",$FE,$06,"photo"
+
+; PRINT_DIALOGUE( "No, nothing worthwhile" )
+b$8D60 DEFM $18,$95,"No, nothing worthwhile"
+
+; IF ALWAYS THEN
+b$8D78 DEFB $02,$2A
+
+; PRINT_DIALOGUE( "Smile!" )
+b$8D7A DEFM $08,$95,"Smile!"
+
+; PRINT_BIG_PANEL( "SNAP" )
+b$8D82 DEFM $06,$98,"SNAP"
+
+; ADD_VAR( TBL08_$63, 20 )
+b$8D88 DEFB $06,$9A,$40,$63,$00,$14
+
+; SET_VAR( TBL08_$64, 0 )
+b$8D8E DEFB $06,$99,$40,$64,$00,$00
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot3=[THE_DIRECTOR'S | SMALLMAN_STREET]
+b$8D94 DEFB $07,$54,$50,$90,$03,$C9,$CC
+
+; IF NOT (IS_OBJECT( CMD_OBJ1 )) THEN
+b$8D9B DEFB $05,$2A,$B1,$82,$2D
+
+; BLOCKING_POPUP( "{WORD1} what ?" )
+b$8DA0 DEFM $06,$96,$8A," ",$FE,$01
+
+; IF NOT (IS_CHARACTER( CMD_OBJ2 )) THEN
+b$8DA6 DEFB $05,$2A,$B0,$84,$2D
+
+; BLOCKING_POPUP( "{WORD1} the {WORD2} {WORD3} who?" )
+b$8DAB DEFM $0E,$96,$8A," ",$FE,$03,$8B," ",$8C," who?"
+
+; IF ALWAYS THEN
+b$8DB9 DEFB $02,$2A
+
+; PRINT_DIALOGUE( "the {WORD2} please" )
+b$8DBB DEFM $0C,$95,$FE,$03,$8B," please"
+
+; SCHEDULE_EVENT( CMD_OBJ2, 0 )
+b$8DC7 DEFB $05,$92,$84,$00,$00
+
+; IF IS_CHAR_ACTIVE( CMD_OBJ2 ) THEN
+b$8DCC DEFB $04,$2A,$BB,$84
+
+; PRINT_DIALOGUE( "Get off!" )
+b$8DD0 DEFM $0A,$95,"Get off!"
+
+; IF NOT (IS_CARRIED( CMD_OBJ1 )) THEN
+b$8DDA DEFB $05,$2A,$B2,$82,$2D
+
+; PRINT_DIALOGUE( "I don't have the {WORD2}" )
+b$8DDF DEFM $12,$95,"I don't have ",$FE,$03,$8B
+
+; IF ALWAYS THEN
+b$8DF1 DEFB $02,$2A
+
+; PRINT_DIALOGUE( "OK" )
+b$8DF3 DEFM $04,$95,"OK"
+
+; MOVE_ENTITY( CMD_OBJ1, TBL08_$56 )
+b$8DF7 DEFB $05,$9C,$82,$40,$56
+
+; ON COMMAND: Slot1=[TBL0B_$90]
+b$8DFC DEFB $04,$54,$50,$90
+
+; IF (IS_DIRECTION( CMD_OBJ1 ) AND NOT (EQUALS( CMD_OBJ1, THE_SEWER )) OR
+; IS_DIRECTION( CMD_OBJ2 ) AND NOT (EQUALS( CMD_OBJ2, THE_SEWER ))) THEN
+b$8E00 DEFB $11,$2A,$B6,$82,$B3,$82,$C2,$2D
+ $8E08 DEFB $2E,$B6,$84,$B3,$84,$C2,$2D,$2E
+ $8E10 DEFB $2F
+
+; BLOCKING_POPUP( "{WORD1} what ?" )
+b$8E11 DEFM $06,$96,$8A," ",$FE,$01
+
+; IF (EQUALS( CMD_OBJ2, 0 ) OR IS_DIRECTION( CMD_OBJ2 )) THEN (continue)
+b$8E17 DEFB $0A,$2A,$2B,$B3,$84,$00,$00,$B6
+ $8E1F DEFB $84,$2F
+
+; SET_VAR( TBL08_$5E, CMD_OBJ1 )
+b$8E21 DEFB $05,$99,$40,$5E,$82
+
+; IF IS_DIRECTION( CMD_OBJ1 ) THEN (continue)
+b$8E26 DEFB $05,$2A,$2B,$B6,$82
+
+; SET_VAR( TBL08_$5E, CMD_OBJ2 )
+b$8E2B DEFB $05,$99,$40,$5E,$84
+
+; ON COMMAND: Slot1=[TBL0B_$90]
+b$8E30 DEFB $04,$54,$50,$90
+
+; IF IS_CARRIED( TBL08_$5E ) THEN
+b$8E34 DEFB $05,$2A,$B2,$40,$5E
+
+; IF EQUALS( TBL08_$5E, CMD_OBJ1 ) THEN BLOCKING_POPUP( "{PLAYER} already has
+; the {WORD2}" )
+b$8E39 DEFB $0B,$96,$2A,$B3,$40,$5E,$82,$2C
+ $8E41 DEFB $FE,$1E,$8B
+
+; IF EQUALS( TBL08_$5E, CMD_OBJ2 ) THEN BLOCKING_POPUP( "{PLAYER} already has
+; the {WORD4}" )
+b$8E44 DEFB $0B,$96,$2A,$B3,$40,$5E,$84,$2C
+ $8E4C DEFB $FE,$1E,$8D
+
+; IF NOT (IS_HERE( TBL08_$5E )) THEN
+b$8E4F DEFB $06,$2A,$AF,$40,$5E,$2D
+
+; IF EQUALS( TBL08_$5E, CMD_OBJ1 ) THEN BLOCKING_POPUP( "{PLAYER} can see no
+; {WORD2}" )
+b$8E55 DEFB $0B,$96,$2A,$B3,$40,$5E,$82,$2C
+ $8E5D DEFB $FE,$1F,$8B
+
+; IF EQUALS( TBL08_$5E, CMD_OBJ2 ) THEN BLOCKING_POPUP( "{PLAYER} can see no
+; {WORD4}" )
+b$8E60 DEFB $0B,$96,$2A,$B3,$40,$5E,$84,$2C
+ $8E68 DEFB $FE,$1F,$8D
+
+; IF HAS_STATUS_S( TBL08_$5E ) THEN
+b$8E6B DEFB $05,$2A,$B5,$40,$5E
+
+; PRINT_DIALOGUE( "I can't get that!" )
+b$8E70 DEFM $0D,$95,"I ",$FE,$07,"get ",$FE,$04,"!"
+
+; IF ALWAYS THEN
+b$8E7D DEFB $02,$2A
+
+; IF EQUALS( CMD_OBJ2, 0 ) THEN PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s the
+; {WORD2}" )
+b$8E7F DEFB $10,$94,$2A,$B3,$84,$00,$00,$2C
+ $8E87 DEFB $91,$20,$8A,$73,$20,$FE,$03,$8B
+
+; IF IS_DIRECTION( CMD_OBJ1 ) THEN PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s {WORD2}
+; the {WORD4}" )
+b$8E8F DEFB $10,$94,$2A,$B6,$82,$2C,$91,$20
+ $8E97 DEFB $8A,$73,$20,$8B,$20,$FE,$03,$8D
+
+; IF IS_DIRECTION( CMD_OBJ2 ) THEN PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s the
+; {WORD2} {WORD4}" )
+b$8E9F DEFB $10,$94,$2A,$B6,$84,$2C,$91,$20
+ $8EA7 DEFB $8A,$73,$20,$FE,$03,$8B,$20,$8D
+
+; MOVE_ENTITY( TBL08_$5E, CUR_PLAYER )
+b$8EAF DEFB $05,$9C,$40,$5E,$86
+
+; ON COMMAND: Slot1=[TBL0B_$91 | TBL0B_$95 | TBL0B_$92 | TBL0B_$94]
+b$8EB4 DEFB $0A,$54,$50,$91,$50,$95,$50,$92
+ $8EBC DEFB $50,$94
+
+; IF NOT (IS_CARRIED( CMD_OBJ1 )) AND IS_HERE( CMD_OBJ1 ) THEN
+b$8EBE DEFB $08,$2A,$B2,$82,$2D,$AF,$82,$2E
+
+; BLOCKING_POPUP( "{PLAYER} must get the {WORD2} first!" )
+b$8EC6 DEFM $17,$96,$91," must get ",$FE,$03,$8B," first!"
+
+; IF NOT (IS_CARRIED( CMD_OBJ1 )) THEN
+b$8EDD DEFB $05,$2A,$B2,$82,$2D
+
+; BLOCKING_POPUP( "{WORD1} what {WORD2}?" )
+b$8EE2 DEFM $08,$96,$8A," ",$FE,$00,$8B,"?"
+
+; ON COMMAND: Slot1=[TBL0B_$92]
+b$8EEA DEFB $04,$54,$50,$92
+
+; IF ALWAYS THEN (continue)
+b$8EEE DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "{PLAYER} tries on the {WORD2}" )
+b$8EF1 DEFM $10,$94,$91," tries on ",$FE,$03,$8B
+
+; IF EQUALS( CMD_OBJ1, A_PAIR_OF_GLOVES ) THEN
+b$8F01 DEFB $06,$2A,$B3,$82,$60,$DA
+
+; PRINT_DIALOGUE( "Too small" )
+b$8F07 DEFM $0B,$95,"Too small"
+
+; IF EQUALS( CMD_OBJ1, WELLIES,BOOTS ) THEN
+b$8F12 DEFB $06,$2A,$B3,$82,$60,$D8
+
+; SET_VAR( TBL08_$67, CUR_PLAYER )
+b$8F18 DEFB $05,$99,$40,$67,$86
+
+; PRINT_DIALOGUE( "Nice fit" )
+b$8F1D DEFM $0A,$95,"Nice fit"
+
+; IF ALWAYS THEN
+b$8F27 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} is an idiot" )
+b$8F29 DEFM $0F,$94,$91," is an idiot"
+
+; ON COMMAND: Slot1=[TBL0B_$8F]
+b$8F38 DEFB $04,$54,$50,$8F
+
+; IF EQUALS( CMD_OBJ1, WELLIES,BOOTS ) AND EQUALS( TBL08_$67, CUR_PLAYER ) THEN
+b$8F3C DEFB $0B,$2A,$B3,$82,$60,$D8,$B3,$40
+ $8F44 DEFB $67,$86,$2E
+
+; PRINT_PANEL_TEXT( "{PLAYER} removes the {WORD2}" )
+b$8F47 DEFM $0F,$94,$91," removes ",$FE,$03,$8B
+
+; SET_VAR( TBL08_$67, 0 )
+b$8F56 DEFB $06,$99,$40,$67,$00,$00
+
+; IF ALWAYS THEN
+b$8F5C DEFB $02,$2A
+
+; BLOCKING_POPUP( "{PLAYER} isn't wearing that" )
+b$8F5E DEFM $0F,$96,$91,$FE,$18,"wearing ",$FE,$04
+
+; ON COMMAND: Slot1=[TBL0B_$91]
+b$8F6D DEFB $04,$54,$50,$91
+
+; IF ALWAYS THEN (continue)
+b$8F71 DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s the {WORD2}" )
+b$8F74 DEFM $0A,$94,$91," ",$8A,"s ",$FE,$03,$8B
+
+; IF EQUALS( CMD_OBJ1, A_PINK_TUBE ) THEN (continue)
+b$8F7E DEFB $07,$2A,$2B,$B3,$82,$60,$DC
+
+; PRINT_BIG_PANEL( "WAIL" )
+b$8F85 DEFM $06,$98,"WAIL"
+
+; IF IS_HERE( A_POLICE_RADIO ) THEN SPEECH_BUBBLE( "Siren heard at {ROOM}" )
+b$8F8B DEFB $16,$97,$2A,$AF,$60,$D6,$2C,$53
+ $8F93 DEFB $69,$72,$65,$6E,$20,$68,$65,$61
+ $8F9B DEFB $72,$64,$20,$FE,$17,$90
+
+; IF EQUALS( CMD_OBJ1, WELLIES,BOOTS ) THEN (continue)
+b$8FA1 DEFB $07,$2A,$2B,$B3,$82,$60,$D8
+
+; SET_VAR( TBL08_$67, 0 )
+b$8FA8 DEFB $06,$99,$40,$67,$00,$00
+
+; IF (EQUALS( CUR_ROOM, THE_SEWER ) OR (EQUALS( CUR_ROOM, THE_SEWER ) OR
+; EQUALS( CUR_ROOM, THE_SEWER ))) THEN
+b$8FAE DEFB $10,$2A,$B3,$85,$58,$C0,$B3,$85
+ $8FB6 DEFB $58,$C1,$B3,$85,$58,$C2,$2F,$2F
+
+; PRINT_BIG_PANEL( "PLOP" )
+b$8FBE DEFM $06,$98,"PLOP"
+
+; MOVE_ENTITY( CMD_OBJ1, THE_SEWER )
+b$8FC4 DEFB $05,$9C,$82,$58,$C3
+
+; IF EQUALS( CMD_OBJ1, A_VASE ) THEN
+b$8FC9 DEFB $06,$2A,$B3,$82,$60,$E2
+
+; PRINT_BIG_PANEL( "SMSH" )
+b$8FCF DEFM $06,$98,"SMSH"
+
+; MOVE_ENTITY( CMD_OBJ1, ROOM_00 )
+b$8FD5 DEFB $05,$9C,$82,$58,$A5
+
+; IF ALWAYS THEN
+b$8FDA DEFB $02,$2A
+
+; MOVE_ENTITY( CMD_OBJ1, CUR_ROOM )
+b$8FDC DEFB $04,$9C,$82,$85
+
+; ON COMMAND: Slot1=[TBL0B_$93 | TBL0B_$95]
+b$8FE0 DEFB $06,$54,$50,$93,$50,$95
+
+; IF ALWAYS THEN (continue)
+b$8FE6 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$5E, 0 )
+b$8FE9 DEFB $06,$99,$40,$5E,$00,$00
+
+; IF IS_OBJECT( CMD_OBJ1 ) AND IS_DIRECTION( CMD_OBJ2 ) THEN (continue)
+b$8FEF DEFB $08,$2A,$2B,$B1,$82,$B6,$84,$2E
+
+; SET_VAR( TBL08_$5E, CMD_OBJ1 )
+b$8FF7 DEFB $05,$99,$40,$5E,$82
+
+; IF IS_OBJECT( CMD_OBJ2 ) AND IS_DIRECTION( CMD_OBJ1 ) THEN (continue)
+b$8FFC DEFB $08,$2A,$2B,$B1,$84,$B6,$82,$2E
+
+; SET_VAR( TBL08_$5E, CMD_OBJ2 )
+b$9004 DEFB $05,$99,$40,$5E,$84
+
+; IF NOT (IS_CARRIED( TBL08_$5E )) AND NOT (EQUALS( TBL08_$5E, 0 )) THEN
+b$9009 DEFB $0D,$2A,$B2,$40,$5E,$2D,$B3,$40
+ $9011 DEFB $5E,$00,$00,$2D,$2E
+
+; BLOCKING_POPUP( "{PLAYER} doesn't have it" )
+b$9016 DEFM $13,$96,$91," doesn't have it"
+
+; IF (EQUALS( CMD_OBJ1, WELLIES,BOOTS ) OR EQUALS( CMD_OBJ2, WELLIES,BOOTS ))
+; THEN (continue)
+b$9029 DEFB $0C,$2A,$2B,$B3,$82,$60,$D8,$B3
+ $9031 DEFB $84,$60,$D8,$2F
+
+; SET_VAR( TBL08_$67, 0 )
+b$9035 DEFB $06,$99,$40,$67,$00,$00
+
+; IF NOT (EQUALS( TBL08_$5E, 0 )) THEN
+b$903B DEFB $08,$2A,$B3,$40,$5E,$00,$00,$2D
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s the " )
+b$9043 DEFM $0A,$94,"(",$91," ",$8A,"s ",$FE,$03
+
+; IF IS_OBJECT( CMD_OBJ1 ) THEN PRINT_PANEL_TEXT( "@{WORD2} {WORD4}" )
+b$904D DEFB $0A,$94,$2A,$B1,$82,$2C,$40,$8B
+ $9055 DEFB $20,$8D
+
+; IF IS_OBJECT( CMD_OBJ2 ) THEN PRINT_PANEL_TEXT( "@{WORD4} {WORD2}" )
+b$9057 DEFB $0A,$94,$2A,$B1,$84,$2C,$40,$8D
+ $905F DEFB $20,$8B
+
+; MOVE_ENTITY( TBL08_$5E, CUR_ROOM )
+b$9061 DEFB $05,$9C,$40,$5E,$85
+
+; ON COMMAND: Slot1=[TBL0B_$93 | TBL0B_$95 | TBL0B_$94]
+b$9066 DEFB $08,$54,$50,$93,$50,$95,$50,$94
+
+; IF NOT (IS_HERE( CMD_OBJ2 )) THEN
+b$906E DEFB $05,$2A,$AF,$84,$2D
+
+; IF NOT (IS_CHARACTER( CMD_OBJ2 )) THEN BLOCKING_POPUP( "{WORD3} what
+; {WORD4}?" )
+b$9073 DEFB $0D,$96,$2A,$B0,$84,$2D,$2C,$8C
+ $907B DEFB $20,$FE,$00,$8D,$3F
+
+; IF IS_CHARACTER( CMD_OBJ2 ) THEN BLOCKING_POPUP( "{WORD4} isn't at {ROOM}" )
+b$9080 DEFB $0C,$96,$2A,$B0,$84,$2C,$8D,$FE
+ $9088 DEFB $18,$FE,$17,$90
+
+; IF (EQUALS( CMD_OBJ2, CUR_PLAYER ) OR EQUALS( CMD_OBJ1, CUR_PLAYER )) THEN
+b$908C DEFB $09,$2A,$B3,$84,$86,$B3,$82,$86
+ $9094 DEFB $2F
+
+; BLOCKING_POPUP( "{PLAYER} is cracking up!" )
+b$9095 DEFM $13,$96,$91," is cracking up!"
+
+; IF EQUALS( CMD_OBJ1, WELLIES,BOOTS ) THEN (continue)
+b$90A8 DEFB $07,$2A,$2B,$B3,$82,$60,$D8
+
+; SET_VAR( TBL08_$67, 0 )
+b$90AF DEFB $06,$99,$40,$67,$00,$00
+
+; ON COMMAND: Slot1=[TBL0B_$95] + Slot3=[AN_OLD_BOOK]
+b$90B5 DEFB $06,$54,$50,$95,$03,$D4
+
+; IF ALWAYS THEN (continue)
+b$90BB DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s the {WORD2}" )
+b$90BE DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
+
+; MOVE_ENTITY( CMD_OBJ1, CUR_ROOM )
+b$90C9 DEFB $04,$9C,$82,$85
+
+; IF EQUALS( CMD_OBJ1, A_VASE ) THEN
+b$90CD DEFB $06,$2A,$B3,$82,$60,$E2
+
+; PRINT_BIG_PANEL( "SMSH" )
+b$90D3 DEFM $06,$98,"SMSH"
+
+; MOVE_ENTITY( CMD_OBJ1, ROOM_00 )
+b$90D9 DEFB $05,$9C,$82,$58,$A5
+
+; IF RANDOM_PCT( 30 ) THEN
+b$90DE DEFB $05,$2A,$B9,$00,$1E
+
+; IF IS_CHARACTER( CMD_OBJ2 ) THEN PRINT_PANEL_TEXT( "@and misses {WORD4}" )
+b$90E3 DEFB $0D,$94,$2A,$B0,$84,$2C,$40,$FE
+ $90EB DEFB $19,$FE,$1D,$20,$8D
+
+; IF NOT (IS_CHARACTER( CMD_OBJ2 )) THEN PRINT_PANEL_TEXT( "@and misses the
+; {WORD4}" )
+b$90F0 DEFB $10,$94,$2A,$B0,$84,$2D,$2C,$40
+ $90F8 DEFB $FE,$19,$FE,$1D,$20,$FE,$03,$8D
+
+; IF NOT (IS_CHARACTER( CMD_OBJ2 )) THEN
+b$9100 DEFB $05,$2A,$B0,$84,$2D
+
+; PRINT_PANEL_TEXT( "@Boing!" )
+b$9105 DEFM $09,$94,"@Boing!"
+
+; IF RANDOM_PCT( 50 ) THEN
+b$910E DEFB $05,$2A,$B9,$00,$32
+
+; PRINT_PANEL_TEXT( "@{WORD4} ducks. It misses" )
+b$9113 DEFM $11,$94,"@",$8D," ducks. It ",$FE,$1D
+
+; IF ALWAYS THEN (continue)
+b$9124 DEFB $03,$2A,$2B
+
+; PRINT_BIG_PANEL( "THUD" )
+b$9127 DEFM $06,$98,"THUD"
+
+; SET_VAR( TBL08_$59, CMD_OBJ2 )
+b$912D DEFB $05,$99,$40,$59,$84
+
+; PRINT_PANEL_TEXT( "{WORD4} looks mad" )
+b$9132 DEFM $09,$94,$8D," ",$FE,$08,"mad"
+
+; ON COMMAND: Slot1=[TBL0B_$93]
+b$913B DEFB $04,$54,$50,$93
+
+; IF (EQUALS( CMD_PREP, BROOK_COURT ) OR (EQUALS( CMD_OBJ1,
+; DISTRICT_STATION,DISTRICT ) OR EQUALS( CMD_OBJ1, THE_HEALTH_LAB ))) THEN
+b$913F DEFB $0D,$2A,$B3,$83,$CA,$B3,$82,$C4
+ $9147 DEFB $B3,$82,$C5,$2F,$2F
+
+; PRINT_DIALOGUE( "No, Silly idea!" )
+b$914C DEFM $11,$95,"No, Silly idea!"
+
+; ON COMMAND: Slot1=[TBL0B_$94 | TBL0B_$95] + Slot3=[PHOTO,PHOTOGRAPH]
+b$915D DEFB $08,$54,$50,$94,$50,$95,$03,$D2
+
+; IF ALWAYS THEN (continue)
+b$9165 DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s the {WORD2}" )
+b$9168 DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
+
+; IF EQUALS( CMD_VERB, TBL0B_$94 ) AND RANDOM_PCT( 30 ) THEN
+b$9173 DEFB $0A,$2A,$B3,$81,$50,$94,$B9,$00
+ $917B DEFB $1E,$2E
+
+; SCHEDULE_EVENT( CMD_OBJ2, 0 )
+b$917D DEFB $05,$92,$84,$00,$00
+
+; PRINT_DIALOGUE( "No thanks" )
+b$9182 DEFM $08,$95,"No t",$FE,$1A
+
+; PRINT_PANEL_TEXT( "@{WORD4} refuses it" )
+b$918A DEFM $0F,$94,"@",$8D," refuses it"
+
+; IF ALWAYS THEN (continue)
+b$9199 DEFB $03,$2A,$2B
+
+; IF EQUALS( CMD_VERB, TBL0B_$94 ) THEN PRINT_PANEL_TEXT( "{WORD4} takes it..."
+; )
+b$919C DEFB $14,$94,$2A,$B3,$81,$50,$94,$2C
+ $91A4 DEFB $8D,$20,$74,$61,$6B,$65,$73,$20
+ $91AC DEFB $69,$74,$FE,$05
+
+; IF EQUALS( CMD_VERB, TBL0B_$95 ) THEN PRINT_PANEL_TEXT( "{WORD4} catches
+; it..." )
+b$91B0 DEFB $16,$94,$2A,$B3,$81,$50,$95,$2C
+ $91B8 DEFB $8D,$20,$63,$61,$74,$63,$68,$65
+ $91C0 DEFB $73,$20,$69,$74,$FE,$05
+
+; IF RANDOM_PCT( 50 ) THEN
+b$91C6 DEFB $05,$2A,$B9,$00,$32
+
+; SCHEDULE_EVENT( CMD_OBJ2, 0 )
+b$91CB DEFB $05,$92,$84,$00,$00
+
+; PRINT_DIALOGUE( "Thanks, but no thanks" )
+b$91D0 DEFM $11,$95,"T",$FE,$1A,", but no t",$FE,$1A
+
+; PRINT_PANEL_TEXT( "...and gives it back" )
+b$91E1 DEFM $13,$94,$FE,$05,$FE,$19,"gives it back"
+
+; IF ALWAYS THEN
+b$91F4 DEFB $02,$2A
+
+; SCHEDULE_EVENT( CMD_OBJ2, 0 )
+b$91F6 DEFB $05,$92,$84,$00,$00
+
+; PRINT_DIALOGUE( "Thanks!" )
+b$91FB DEFM $06,$95,"T",$FE,$1A,"!"
+
+; PRINT_PANEL_TEXT( "{WORD4} keeps it" )
+b$9201 DEFM $0C,$94,$8D," keeps it"
+
+; MOVE_ENTITY( CMD_OBJ1, CMD_OBJ2 )
+b$920D DEFB $04,$9C,$82,$84
+
+; ON COMMAND: Slot1=[TBL0B_$96] + Slot3=[A_SIGN]
+b$9211 DEFB $06,$54,$50,$96,$03,$D5
+
+; SET_VAR( TBL08_$5A, CMD_OBJ1 )
+b$9217 DEFB $05,$99,$40,$5A,$82
+
+; SUB_VAR( TBL08_$5A, SYS_87 )
+b$921C DEFB $05,$9B,$40,$5A,$87
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s" )
+b$9221 DEFM $06,$94,$91," ",$8A,"s"
+
+; SET_FAST_TIME(  )
+b$9227 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, TBL08_$5A )
+b$9229 DEFB $05,$92,$86,$40,$5A
+
+; SET_NORMAL_TIME(  )
+b$922E DEFB $02,$AC
+
+; PRINT_PANEL_TEXT( "What now {PLAYER}?" )
+b$9230 DEFM $0C,$94,"Wh",$FE,$17,"now ",$91,"?"
+
+; ON COMMAND: Slot1=[TBL0B_$96]
+b$923C DEFB $04,$54,$50,$96
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s" )
+b$9240 DEFM $06,$94,$91," ",$8A,"s"
+
+; SET_FAST_TIME(  )
+b$9246 DEFB $02,$AB
+
+; ON COMMAND: Slot1=[TBL0B_$99]
+b$9248 DEFB $04,$54,$50,$99
+
+; IF NOT (IS_HERE( CMD_OBJ1 )) THEN
+b$924C DEFB $05,$2A,$AF,$82,$2D
+
+; BLOCKING_POPUP( "{WORD1} what {WORD2}?" )
+b$9251 DEFM $08,$96,$8A," ",$FE,$00,$8B,"?"
+
+; IF ALWAYS THEN (continue)
+b$9259 DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s the {WORD2}..." )
+b$925C DEFM $0D,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
+
+; IF NOT (HAS_STATUS_S( CMD_OBJ1 )) THEN
+b$9269 DEFB $05,$2A,$B5,$82,$2D
+
+; PRINT_PANEL_TEXT( "@what a goon!" )
+b$926E DEFM $0C,$94,"@",$FE,$00,$FE,$06,"goon!"
+
+; IF ALWAYS THEN
+b$927A DEFB $02,$2A
+
+; EXAMINE_ENTITY( CMD_OBJ1 )
+b$927C DEFB $03,$A3,$82
+
+; ON COMMAND: Slot1=[TBL0B_$98 | TBL0B_$9A] + Slot2=[A_RED_CARD | A_BLUE_CARD |
+; A_GREEN_CARD | A_YELLOW_CARD]
+b$927F DEFB $0F,$54,$50,$98,$50,$9A,$02,$60
+ $9287 DEFB $DD,$60,$DE,$60,$DF,$60,$E0
+
+; IF (IS_CARRIED( A_RED_CARD ) OR (IS_CARRIED( A_BLUE_CARD ) OR (IS_CARRIED(
+; A_GREEN_CARD ) OR IS_CARRIED( A_YELLOW_CARD )))) THEN
+b$928E DEFB $11,$2A,$B2,$60,$DD,$B2,$60,$DE
+ $9296 DEFB $B2,$60,$DF,$B2,$60,$E0,$2F,$2F
+ $929E DEFB $2F
+
+; PRINT_DIALOGUE( "Funny looking credit card" )
+b$929F DEFM $1B,$95,"Funny looking credit card"
+
+; ON COMMAND: Slot1=[TBL0B_$98 | TBL0B_$9A]
+b$92BA DEFB $06,$54,$50,$98,$50,$9A
+
+; IF EQUALS( CMD_OBJ1, 0 ) AND (EQUALS( CUR_ROOM, CITY_STATION,CITY ) OR
+; (EQUALS( CUR_ROOM, CENTRAL_STATION,CENTRAL ) OR (EQUALS( CUR_ROOM,
+; HEATH_STATION,HEATH ) OR EQUALS( CUR_ROOM, DISTRICT_STATION,DISTRICT ))))
+; THEN (continue)
+b$92C0 DEFB $1B,$2A,$2B,$B3,$82,$00,$00,$B3
+ $92C8 DEFB $85,$58,$A9,$B3,$85,$58,$B4,$B3
+ $92D0 DEFB $85,$58,$BB,$B3,$85,$58,$C4,$2F
+ $92D8 DEFB $2F,$2F,$2E
+
+; PRINT_PANEL_TEXT( "{PLAYER} sees..." )
+b$92DB DEFM $0A,$94,$91," sees",$FE,$05
+
+; PRINT_DIALOGUE( "Trains to City, Central, Heath, District Stations" )
+b$92E5 DEFM "3",$95,"Trains to City, Central, Heath, District Stations"
+
+; IF ALWAYS THEN (continue)
+b$9318 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$5B, 1 )
+b$931B DEFB $06,$99,$40,$5B,$00,$01
+
+; IF EQUALS( REG_$80, THE_DOCKS,DOCK ) THEN (continue)
+b$9321 DEFB $06,$2A,$2B,$B3,$80,$C7
+
+; SET_VAR( TBL08_$5B, 3 )
+b$9327 DEFB $06,$99,$40,$5B,$00,$03
+
+; ON COMMAND: Slot1=[TBL0B_$98 | TBL0B_$97]
+b$932D DEFB $06,$54,$50,$98,$50,$97
+
+; IF NOT (IS_HERE( CMD_OBJ1 )) THEN
+b$9333 DEFB $05,$2A,$AF,$82,$2D
+
+; IF NOT (IS_CHARACTER( CMD_OBJ1 )) THEN BLOCKING_POPUP( "{WORD1} what
+; {WORD2}?" )
+b$9338 DEFB $0D,$96,$2A,$B0,$82,$2D,$2C,$8A
+ $9340 DEFB $20,$FE,$00,$8B,$3F
+
+; IF IS_CHARACTER( CMD_OBJ1 ) THEN BLOCKING_POPUP( "{WORD2} isn't at {ROOM}" )
+b$9345 DEFB $0C,$96,$2A,$B0,$82,$2C,$8B,$FE
+ $934D DEFB $18,$FE,$17,$90
+
+; ON COMMAND: Slot1=[TBL0B_$97]
+b$9351 DEFB $04,$54,$50,$97
+
+; IF EQUALS( CMD_OBJ1, TBL08_$56 ) THEN
+b$9355 DEFB $06,$2A,$B3,$82,$40,$56
+
+; PRINT_DIALOGUE( "I'm nicked!?" )
+b$935B DEFM $0E,$95,"I'm nicked!?"
+
+; IF ALWAYS THEN (continue)
+b$9369 DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "{PLAYER} arrests {WORD2}..." )
+b$936C DEFM $0F,$94,$91," arrests ",$8B,$FE,$05
+
+; SET_VAR( TBL08_$59, CMD_OBJ1 )
+b$937B DEFB $05,$99,$40,$59,$82
+
+; IF EQUALS( TBL08_$61, 0 ) THEN PRINT_DIALOGUE( "{WORD2}, You're under
+; arrest!" )
+b$9380 DEFB $20,$95,$2A,$B3,$40,$61,$00,$00
+ $9388 DEFB $2C,$8B,$2C,$20,$59,$6F,$75,$27
+ $9390 DEFB $72,$65,$20,$75,$6E,$64,$65,$72
+ $9398 DEFB $20,$61,$72,$72,$65,$73,$74,$21
+
+; IF EQUALS( TBL08_$61, 1 ) THEN PRINT_DIALOGUE( "Gotcha {WORD2}!" )
+b$93A0 DEFB $12,$95,$2A,$B3,$40,$61,$00,$01
+ $93A8 DEFB $2C,$47,$6F,$74,$63,$68,$FE,$06
+ $93B0 DEFB $8B,$21
+
+; IF EQUALS( TBL08_$61, 2 ) THEN PRINT_DIALOGUE( "{WORD2}! You're nicked!" )
+b$93B2 DEFB $1A,$95,$2A,$B3,$40,$61,$00,$02
+ $93BA DEFB $2C,$8B,$21,$20,$59,$6F,$75,$27
+ $93C2 DEFB $72,$65,$20,$6E,$69,$63,$6B,$65
+ $93CA DEFB $64,$21
+
+; IF EQUALS( TBL08_$56, KEVIN ) THEN
+b$93CC DEFB $07,$2A,$B3,$40,$56,$68,$E3
+
+; SCHEDULE_EVENT( CMD_OBJ1, 0 )
+b$93D3 DEFB $05,$92,$82,$00,$00
+
+; PRINT_DIALOGUE( "Who do you think you are? Redhawk!" )
+b$93D8 DEFM "$",$95,"Who do you think you are? Redhawk!"
+
+; SET_VAR( TBL08_$59, 0 )
+b$93FC DEFB $06,$99,$40,$59,$00,$00
+
+; IF EQUALS( CMD_OBJ1, A_POLICEMAN ) THEN
+b$9402 DEFB $06,$2A,$B3,$82,$68,$E7
+
+; PRINT_DIALOGUE( "Sorry" )
+b$9408 DEFM $07,$95,"Sorry"
+
+; IF NOT (HAS_STATUS_S( CMD_OBJ1 )) THEN
+b$940F DEFB $05,$2A,$B5,$82,$2D
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$9414 DEFB $03,$A8,$86
+
+; SCHEDULE_EVENT( CMD_OBJ1, 0 )
+b$9417 DEFB $05,$92,$82,$00,$00
+
+; PRINT_PANEL_TEXT( "{PLAYER} resists" )
+b$941C DEFM $0B,$94,$91," resists"
+
+; PRINT_DIALOGUE( "Get off! I'm innocent" )
+b$9427 DEFM $17,$95,"Get off! I'm innocent"
+
+; MOVE_ENTITY( A_POLICEMAN, CUR_ROOM )
+b$943E DEFB $05,$9C,$68,$E7,$85
+
+; SCHEDULE_EVENT( A_POLICEMAN, 0 )
+b$9443 DEFB $06,$92,$68,$E7,$00,$00
+
+; PRINT_PANEL_TEXT( "(the police arrive" )
+b$9449 DEFM $12,$94,"(",$FE,$03,"police arrive"
+
+; SET_VAR( TBL08_$59, 0 )
+b$945B DEFB $06,$99,$40,$59,$00,$00
+
+; PRINT_DIALOGUE( "Come with me" )
+b$9461 DEFM $0E,$95,"Come with me"
+
+; MOVE_ENTITY( A_POLICEMAN, THE_POLICE_STATION )
+b$946F DEFB $06,$9C,$68,$E7,$58,$B0
+
+; SUB_VAR( TBL08_$57, 3 )
+b$9475 DEFB $06,$9B,$40,$57,$00,$03
+
+; SET_FAST_TIME(  )
+b$947B DEFB $02,$AB
+
+; SCHEDULE_EVENT( REDHAWK, 3 )
+b$947D DEFB $06,$92,$68,$E4,$00,$03
+
+; SET_NORMAL_TIME(  )
+b$9483 DEFB $02,$AC
+
+; MOVE_ENTITY( CUR_PLAYER, THE_CELLS,CELL )
+b$9485 DEFB $05,$9C,$86,$58,$B1
+
+; PRINT_PANEL_TEXT( "{PLAYER} boobed!" )
+b$948A DEFM $0B,$94,$91," boobed!"
+
+; CLEAR_FLAG_BIT6( CUR_PLAYER )
+b$9495 DEFB $03,$A7,$86
+
+; IF NOT (IS_CHAR_ACTIVE( CMD_OBJ1 )) THEN
+b$9498 DEFB $05,$2A,$BB,$82,$2D
+
+; SET_VAR( TBL08_$59, 0 )
+b$949D DEFB $06,$99,$40,$59,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$94A3 DEFB $06,$99,$40,$64,$00,$00
+
+; SET_VAR( TBL08_$65, 0 )
+b$94A9 DEFB $06,$99,$40,$65,$00,$00
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$94AF DEFB $03,$A8,$86
+
+; SCHEDULE_EVENT( CMD_OBJ1, 0 )
+b$94B2 DEFB $05,$92,$82,$00,$00
+
+; PRINT_PANEL_TEXT( "{PLAYER} goes quietly" )
+b$94B7 DEFM $0B,$94,$FE,$09,"quietly"
+
+; IF EQUALS( TBL08_$62, 0 ) THEN PRINT_DIALOGUE( "It's a fair cop" )
+b$94C2 DEFB $18,$95,$2A,$B3,$40,$62,$00,$00
+ $94CA DEFB $2C,$49,$74,$27,$73,$20,$FE,$06
+ $94D2 DEFB $66,$61,$69,$72,$20,$63,$6F,$70
+
+; IF EQUALS( TBL08_$62, 1 ) THEN PRINT_DIALOGUE( "Oh you're no fun" )
+b$94DA DEFB $19,$95,$2A,$B3,$40,$62,$00,$01
+ $94E2 DEFB $2C,$4F,$68,$20,$79,$6F,$75,$27
+ $94EA DEFB $72,$65,$20,$6E,$6F,$20,$66,$75
+ $94F2 DEFB $6E
+
+; IF EQUALS( TBL08_$62, 2 ) THEN PRINT_DIALOGUE( "I hate good guys" )
+b$94F3 DEFB $19,$95,$2A,$B3,$40,$62,$00,$02
+ $94FB DEFB $2C,$49,$20,$68,$61,$74,$65,$20
+ $9503 DEFB $67,$6F,$6F,$64,$20,$67,$75,$79
+ $950B DEFB $73
+
+; ADD_VAR( TBL08_$57, 5 )
+b$950C DEFB $06,$9A,$40,$57,$00,$05
+
+; MOVE_ENTITY( CMD_OBJ1, ROOM_00 )
+b$9512 DEFB $05,$9C,$82,$58,$A5
+
+; MOVE_ENTITY( REDHAWK, THE_POLICE_STATION )
+b$9517 DEFB $06,$9C,$68,$E4,$58,$B0
+
+; SET_FAST_TIME(  )
+b$951D DEFB $02,$AB
+
+; SCHEDULE_EVENT( TBL08_$56, 2 )
+b$951F DEFB $06,$92,$40,$56,$00,$02
+
+; PRINT_PANEL_TEXT( "At {ROOM}" )
+b$9525 DEFM $06,$94,"At ",$90
+
+; SET_NORMAL_TIME(  )
+b$952B DEFB $02,$AC
+
+; SCHEDULE_EVENT( A_POLICEMAN, 0 )
+b$952D DEFB $06,$92,$68,$E7,$00,$00
+
+; IF NOT (IS_CHAR_ACTIVE( CMD_OBJ1 )) THEN (continue)
+b$9533 DEFB $06,$2A,$2B,$BB,$82,$2D
+
+; MOVE_ENTITY( CUR_PLAYER, THE_POLICE_STATION )
+b$9539 DEFB $05,$9C,$86,$58,$B0
+
+; IF EQUALS( TBL08_$61, 0 ) THEN PRINT_DIALOGUE( "Well done Redsparrow" )
+b$953E DEFB $1D,$95,$2A,$B3,$40,$61,$00,$00
+ $9546 DEFB $2C,$57,$65,$6C,$6C,$20,$64,$6F
+ $954E DEFB $6E,$65,$20,$52,$65,$64,$73,$70
+ $9556 DEFB $61,$72,$72,$6F,$77
+
+; IF EQUALS( TBL08_$61, 1 ) THEN PRINT_DIALOGUE( "Mega! Redhorse" )
+b$955B DEFB $17,$95,$2A,$B3,$40,$61,$00,$01
+ $9563 DEFB $2C,$4D,$65,$67,$61,$21,$20,$52
+ $956B DEFB $65,$64,$68,$6F,$72,$73,$65
+
+; IF EQUALS( TBL08_$61, 2 ) THEN PRINT_DIALOGUE( "Good show Redbus" )
+b$9572 DEFB $19,$95,$2A,$B3,$40,$61,$00,$02
+ $957A DEFB $2C,$47,$6F,$6F,$64,$20,$73,$68
+ $9582 DEFB $6F,$77,$20,$52,$65,$64,$62,$75
+ $958A DEFB $73
+
+; CLEAR_FLAG_BIT6( REDHAWK )
+b$958B DEFB $04,$A7,$68,$E4
+
+; IF EQUALS( TBL08_$60, 1 ) AND NOT (IS_CHAR_ACTIVE( CMD_OBJ1 )) THEN
+b$958F DEFB $0B,$2A,$B3,$40,$60,$00,$01,$BB
+ $9597 DEFB $82,$2D,$2E
+
+; CLEAR_FLAG_BIT6( CMD_OBJ1 )
+b$959A DEFB $03,$A7,$82
+
+; IF EQUALS( TBL08_$60, 0 ) AND NOT (IS_CHAR_ACTIVE( CMD_OBJ1 )) THEN
+b$959D DEFB $0B,$2A,$B3,$40,$60,$00,$00,$BB
+ $95A5 DEFB $82,$2D,$2E
+
+; CLEAR_FLAG_BIT6( CMD_OBJ1 )
+b$95A8 DEFB $03,$A7,$82
+
+; PRINT_DIALOGUE( "Have this radio" )
+b$95AB DEFM $11,$95,"Have this radio"
+
+; PRINT_PANEL_TEXT( "(Recognition as a crime fighter!" )
+b$95BC DEFM "\"",$94,"(Recognition as ",$FE,$06,"crime fighter!"
+
+; SET_VAR( TBL08_$60, 1 )
+b$95DE DEFB $06,$99,$40,$60,$00,$01
+
+; MOVE_ENTITY( A_POLICE_RADIO, REDHAWK )
+b$95E4 DEFB $06,$9C,$60,$D6,$68,$E4
+
+; ON COMMAND: Slot1=[TBL0B_$98]
+b$95EA DEFB $04,$54,$50,$98
+
+; IF IS_ROOM( CMD_OBJ1 ) THEN
+b$95EE DEFB $04,$2A,$B7,$82
+
+; PRINT_PANEL_TEXT( "{PLAYER} searches {ROOM}" )
+b$95F2 DEFM $0E,$94,$91," searches ",$90
+
+; SET_FAST_TIME(  )
+b$9600 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, TBL08_$5B )
+b$9602 DEFB $05,$92,$86,$40,$5B
+
+; SET_NORMAL_TIME(  )
+b$9607 DEFB $02,$AC
+
+; EXAMINE_ENTITY( CUR_ROOM )
+b$9609 DEFB $03,$A3,$85
+
+; IF TEST_FLAG( CUR_ROOM ) THEN PRINT_PANEL_TEXT( "=({PLAYER} sees..." )
+b$960C DEFB $08,$94,$2A,$BA,$85,$2C,$FE,$22
+
+; LIST_CONTENTS( CUR_ROOM )
+b$9614 DEFB $03,$A5,$85
+
+; IF IS_OBJECT( CMD_OBJ1 ) THEN
+b$9617 DEFB $04,$2A,$B1,$82
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s the {WORD2}" )
+b$961B DEFM $0A,$94,$91," ",$8A,"s ",$FE,$03,$8B
+
+; EXAMINE_ENTITY( CMD_OBJ1 )
+b$9625 DEFB $03,$A3,$82
+
+; IF (IS_HERE( KEVIN ) OR HAS_STATUS_S( CMD_OBJ1 ) AND IS_CHAR_ACTIVE( CMD_OBJ1
+; )) THEN
+b$9628 DEFB $0B,$2A,$AF,$68,$E3,$B5,$82,$BB
+ $9630 DEFB $82,$2E,$2F
+
+; SCHEDULE_EVENT( CMD_OBJ1, 0 )
+b$9633 DEFB $05,$92,$82,$00,$00
+
+; PRINT_DIALOGUE( "Get off you wally!" )
+b$9638 DEFM $14,$95,"Get off you wally!"
+
+; PRINT_PANEL_TEXT( "({PLAYER} refuses" )
+b$964C DEFM $0C,$94,"(",$91," refuses"
+
+; PRINT_PANEL_TEXT( "@to be searched" )
+b$9658 DEFM $11,$94,"@to be searched"
+
+; IF NOT (HAS_STATUS_S( CMD_OBJ1 )) THEN (continue)
+b$9669 DEFB $06,$2A,$2B,$B5,$82,$2D
+
+; SUB_VAR( TBL08_$57, 2 )
+b$966F DEFB $06,$9B,$40,$57,$00,$02
+
+; IF ALWAYS THEN
+b$9675 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} does a body search" )
+b$9677 DEFM $16,$94,$91," does ",$FE,$06,"body search"
+
+; IF EQUALS( CMD_OBJ1, CUR_PLAYER ) THEN PRINT_DIALOGUE( "Kinky!" )
+b$968D DEFB $0D,$95,$2A,$B3,$82,$86,$2C,$4B
+ $9695 DEFB $69,$6E,$6B,$79,$21
+
+; IF NOT (TEST_FLAG( CMD_OBJ1 )) THEN PRINT_DIALOGUE( "Nothing" )
+b$969A DEFB $0E,$95,$2A,$BA,$82,$2D,$2C,$4E
+ $96A2 DEFB $6F,$74,$68,$69,$6E,$67
+
+; IF TEST_FLAG( CMD_OBJ1 ) THEN PRINT_PANEL_TEXT( "=({PLAYER} finds..." )
+b$96A8 DEFB $11,$94,$2A,$BA,$82,$2C,$3D,$28
+ $96B0 DEFB $91,$20,$66,$69,$6E,$64,$73,$FE
+ $96B8 DEFB $05
+
+; LIST_CONTENTS( CMD_OBJ1 )
+b$96B9 DEFB $03,$A5,$82
+
+; ON COMMAND: Slot1=[TBL0B_$9A]
+b$96BC DEFB $04,$54,$50,$9A
+
+; IF ALWAYS THEN (continue)
+b$96C0 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$5A, 0 )
+b$96C3 DEFB $06,$99,$40,$5A,$00,$00
+
+; IF EQUALS( CMD_OBJ1, 0 ) AND (EQUALS( CMD_PREP, 0 ) OR EQUALS( CMD_PREP,
+; OXFORD_GARDENS )) THEN (continue)
+b$96C9 DEFB $10,$2A,$2B,$B3,$82,$00,$00,$B3
+ $96D1 DEFB $83,$00,$00,$B3,$83,$C8,$2F,$2E
+
+; PRINT_PANEL_TEXT( "{PLAYER} looks around..." )
+b$96D9 DEFM $0E,$94,$91," ",$FE,$08,"around",$FE,$05
+
+; PRINT_PANEL_TEXT( "{ROOM}" )
+b$96E7 DEFM $03,$94,$90
+
+; IF TEST_FLAG( CUR_ROOM ) THEN PRINT_PANEL_TEXT( "=({PLAYER} sees..." )
+b$96EA DEFB $08,$94,$2A,$BA,$85,$2C,$FE,$22
+
+; LIST_CONTENTS( CUR_ROOM )
+b$96F2 DEFB $03,$A5,$85
+
+; SET_VAR( TBL08_$5A, 1 )
+b$96F5 DEFB $06,$99,$40,$5A,$00,$01
+
+; IF EQUALS( TBL08_$5A, 1 ) AND NOT (EQUALS( REG_$80, THE_DOCKS,DOCK )) THEN
+b$96FB DEFB $0C,$2A,$B3,$40,$5A,$00,$01,$B3
+ $9703 DEFB $80,$C7,$2D,$2E
+
+; SET_NORMAL_TIME(  )
+b$9707 DEFB $02,$AC
+
+; IF EQUALS( TBL08_$5A, 1 ) THEN
+b$9709 DEFB $07,$2A,$B3,$40,$5A,$00,$01
+
+; SET_FAST_TIME(  )
+b$9710 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, TBL08_$5B )
+b$9712 DEFB $05,$92,$86,$40,$5B
+
+; SET_NORMAL_TIME(  )
+b$9717 DEFB $02,$AC
+
+; EXAMINE_ENTITY( CUR_ROOM )
+b$9719 DEFB $03,$A3,$85
+
+; ON COMMAND: Slot1=[TBL0B_$9A] + Slot3=[AN_OLD_BOOK | THE_TAXI | FILM |
+; OXFORD_GARDENS]
+b$971C DEFB $09,$54,$50,$9A,$03,$D4,$CE,$D1
+ $9724 DEFB $C8
+
+; IF EQUALS( CMD_OBJ1, 0 ) THEN
+b$9725 DEFB $06,$2A,$B3,$82,$00,$00
+
+; BLOCKING_POPUP( "{WORD1} {WORD3} what ?" )
+b$972B DEFM $08,$96,$8A," ",$8C," ",$FE,$01
+
+; IF IS_ROOM( CMD_OBJ1 ) AND NOT (IS_HERE( CMD_OBJ1 )) THEN
+b$9733 DEFB $08,$2A,$B7,$82,$AF,$82,$2D,$2E
+
+; BLOCKING_POPUP( "{PLAYER} isn't at {WORD2}" )
+b$973B DEFM $08,$96,$91,$FE,$18,$FE,$17,$8B
+
+; IF IS_ROOM( CMD_OBJ1 ) THEN
+b$9743 DEFB $04,$2A,$B7,$82
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s {WORD3} {ROOM}" )
+b$9747 DEFM $0A,$94,$91," ",$8A,"s ",$8C," ",$90
+
+; SET_FAST_TIME(  )
+b$9751 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, TBL08_$5B )
+b$9753 DEFB $05,$92,$86,$40,$5B
+
+; SET_NORMAL_TIME(  )
+b$9758 DEFB $02,$AC
+
+; EXAMINE_ENTITY( CUR_ROOM )
+b$975A DEFB $03,$A3,$85
+
+; IF TEST_FLAG( CUR_ROOM ) THEN PRINT_PANEL_TEXT( "=({PLAYER} sees..." )
+b$975D DEFB $08,$94,$2A,$BA,$85,$2C,$FE,$22
+
+; LIST_CONTENTS( CUR_ROOM )
+b$9765 DEFB $03,$A5,$85
+
+; IF NOT (IS_HERE( CMD_OBJ1 )) THEN
+b$9768 DEFB $05,$2A,$AF,$82,$2D
+
+; IF NOT (IS_CHARACTER( CMD_OBJ1 )) THEN BLOCKING_POPUP( "{WORD1} {WORD3} what
+; {WORD2}?" )
+b$976D DEFB $0F,$96,$2A,$B0,$82,$2D,$2C,$8A
+ $9775 DEFB $20,$8C,$20,$FE,$00,$8B,$3F
+
+; IF IS_CHARACTER( CMD_OBJ1 ) THEN BLOCKING_POPUP( "{WORD2} isn't at {ROOM}" )
+b$977C DEFB $0C,$96,$2A,$B0,$82,$2C,$8B,$FE
+ $9784 DEFB $18,$FE,$17,$90
+
+; IF ALWAYS THEN
+b$9788 DEFB $02,$2A
+
+; IF NOT (IS_CHARACTER( CMD_OBJ1 )) THEN PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s
+; {WORD3} the {WORD2}" )
+b$978A DEFB $11,$94,$2A,$B0,$82,$2D,$2C,$91
+ $9792 DEFB $20,$8A,$73,$20,$8C,$20,$FE,$03
+ $979A DEFB $8B
+
+; IF IS_CHARACTER( CMD_OBJ1 ) THEN PRINT_PANEL_TEXT( "{PLAYER} looks at
+; {WORD2}" )
+b$979B DEFB $0D,$94,$2A,$B0,$82,$2C,$91,$20
+ $97A3 DEFB $FE,$08,$FE,$17,$8B
+
+; EXAMINE_ENTITY( CMD_OBJ1 )
+b$97A8 DEFB $03,$A3,$82
+
+; ON COMMAND: Slot1=[TBL0B_$9B]
+b$97AB DEFB $04,$54,$50,$9B
+
+; IF NOT (TEST_FLAG( CUR_PLAYER )) THEN
+b$97AF DEFB $05,$2A,$BA,$86,$2D
+
+; PRINT_PANEL_TEXT( "({PLAYER} looks at his hands" )
+b$97B4 DEFM $12,$94,"(",$91," ",$FE,$08,$FE,$17,"his hands"
+
+; PRINT_PANEL_TEXT( "then on his person" )
+b$97C6 DEFM $14,$94,"then on his person"
+
+; IF EQUALS( TBL08_$61, 0 ) THEN PRINT_DIALOGUE( "Not a sausage!" )
+b$97DA DEFB $17,$95,$2A,$B3,$40,$61,$00,$00
+ $97E2 DEFB $2C,$4E,$6F,$74,$20,$61,$20,$73
+ $97EA DEFB $61,$75,$73,$61,$67,$65,$21
+
+; IF EQUALS( TBL08_$61, 1 ) THEN PRINT_DIALOGUE( "Jumping Jelly Beans -
+; nothing!" )
+b$97F1 DEFB $27,$95,$2A,$B3,$40,$61,$00,$01
+ $97F9 DEFB $2C,$4A,$75,$6D,$70,$69,$6E,$67
+ $9801 DEFB $20,$4A,$65,$6C,$6C,$79,$20,$42
+ $9809 DEFB $65,$61,$6E,$73,$20,$2D,$20,$6E
+ $9811 DEFB $6F,$74,$68,$69,$6E,$67,$21
+
+; IF EQUALS( TBL08_$61, 2 ) THEN PRINT_DIALOGUE( "Blow my socks off! Nothing" )
+b$9818 DEFB $23,$95,$2A,$B3,$40,$61,$00,$02
+ $9820 DEFB $2C,$42,$6C,$6F,$77,$20,$6D,$79
+ $9828 DEFB $20,$73,$6F,$63,$6B,$73,$20,$6F
+ $9830 DEFB $66,$66,$21,$20,$4E,$6F,$74,$68
+ $9838 DEFB $69,$6E,$67
+
+; IF ALWAYS THEN
+b$983B DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "=({PLAYER} has..." )
+b$983D DEFM $0B,$94,"=(",$91," has",$FE,$05
+
+; LIST_CONTENTS( CUR_PLAYER )
+b$9848 DEFB $03,$A5,$86
+
+; ON COMMAND: Slot1=[TBL0B_$9D]
+b$984B DEFB $04,$54,$50,$9D
+
+; IF NOT (IS_HERE( CMD_OBJ1 )) THEN
+b$984F DEFB $05,$2A,$AF,$82,$2D
+
+; IF IS_CHARACTER( CMD_OBJ1 ) THEN BLOCKING_POPUP( "{WORD2} isn't at {ROOM}." )
+b$9854 DEFB $0D,$96,$2A,$B0,$82,$2C,$8B,$FE
+ $985C DEFB $18,$FE,$17,$90,$2E
+
+; IF NOT (IS_CHARACTER( CMD_OBJ1 )) THEN BLOCKING_POPUP( "{WORD1} what
+; {WORD2}?" )
+b$9861 DEFB $0D,$96,$2A,$B0,$82,$2D,$2C,$8A
+ $9869 DEFB $20,$FE,$00,$8B,$3F
+
+; IF EQUALS( CMD_OBJ1, LESLEY ) THEN
+b$986E DEFB $06,$2A,$B3,$82,$68,$E5
+
+; PRINT_DIALOGUE( "I don't hit ladies" )
+b$9874 DEFM $14,$95,"I don't hit ladies"
+
+; IF EQUALS( CMD_OBJ1, CUR_PLAYER ) THEN
+b$9888 DEFB $05,$2A,$B3,$82,$86
+
+; PRINT_DIALOGUE( "OW!" )
+b$988D DEFM $05,$95,"OW!"
+
+; IF EQUALS( CMD_PREP, 0 ) AND IS_CHARACTER( CMD_OBJ1 ) THEN (continue)
+b$9892 DEFB $0A,$2A,$2B,$B3,$83,$00,$00,$B0
+ $989A DEFB $82,$2E
+
+; SET_VAR( TBL08_$59, CMD_OBJ1 )
+b$989C DEFB $05,$99,$40,$59,$82
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s {WORD2}" )
+b$98A1 DEFM $08,$94,$91," ",$8A,"s ",$8B
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) THEN PRINT_DIALOGUE( "Get this stitched!" )
+b$98A9 DEFB $1A,$95,$2A,$B3,$86,$68,$E3,$2C
+ $98B1 DEFB $47,$65,$74,$20,$74,$68,$69,$73
+ $98B9 DEFB $20,$73,$74,$69,$74,$63,$68,$65
+ $98C1 DEFB $64,$21
+
+; IF EQUALS( CUR_PLAYER, REDHAWK ) AND NOT (EQUALS( TBL08_$62, 2 )) THEN
+; PRINT_DIALOGUE( "Banzai...!" )
+b$98C3 DEFB $18,$95,$2A,$B3,$86,$68,$E4,$B3
+ $98CB DEFB $40,$62,$00,$02,$2D,$2E,$2C,$42
+ $98D3 DEFB $61,$6E,$7A,$61,$69,$FE,$05,$21
+
+; IF EQUALS( CUR_PLAYER, REDHAWK ) AND EQUALS( TBL08_$62, 2 ) THEN
+; PRINT_DIALOGUE( "Bonsai...?" )
+b$98DB DEFB $17,$95,$2A,$B3,$86,$68,$E4,$B3
+ $98E3 DEFB $40,$62,$00,$02,$2E,$2C,$42,$6F
+ $98EB DEFB $6E,$73,$61,$69,$FE,$05,$3F
+
+; IF RANDOM_PCT( 20 ) THEN PRINT_BIG_PANEL( "WOOP" )
+b$98F2 DEFB $0B,$98,$2A,$B9,$00,$14,$2C,$57
+ $98FA DEFB $4F,$4F,$50
+
+; IF RANDOM_PCT( 40 ) THEN PRINT_BIG_PANEL( "BOP" )
+b$98FD DEFB $0A,$98,$2A,$B9,$00,$28,$2C,$42
+ $9905 DEFB $4F,$50
+
+; PRINT_BIG_PANEL( "POW" )
+b$9907 DEFM $05,$98,"POW"
+
+; IF EQUALS( CMD_PREP, 0 ) AND NOT (IS_CHARACTER( CMD_OBJ1 )) THEN
+b$990C DEFB $0A,$2A,$B3,$83,$00,$00,$B0,$82
+ $9914 DEFB $2D,$2E
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s the {WORD2}..." )
+b$9916 DEFM $0C,$94,$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
+
+; PRINT_DIALOGUE( "Take that, {WORD2}!" )
+b$9922 DEFM $0D,$95,"Take ",$FE,$04,", ",$8B,"!"
+
+; PRINT_PANEL_TEXT( ")...to no avail" )
+b$992F DEFM $10,$94,")",$FE,$05,"to no avail"
+
+; ON COMMAND: Slot1=[TBL0B_$9D] + Slot3=[MONEY,COINS,CASH]
+b$993F DEFB $06,$54,$50,$9D,$03,$D3
+
+; IF NOT (IS_CARRIED( CMD_OBJ2 )) THEN
+b$9945 DEFB $05,$2A,$B2,$84,$2D
+
+; BLOCKING_POPUP( "{PLAYER} must get the {WORD4} first!" )
+b$994A DEFM $17,$96,$91," must get ",$FE,$03,$8D," first!"
+
+; IF IS_CHARACTER( CMD_OBJ1 ) THEN (continue)
+b$9961 DEFB $05,$2A,$2B,$B0,$82
+
+; SET_VAR( TBL08_$59, CMD_OBJ1 )
+b$9966 DEFB $05,$99,$40,$59,$82
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s {WORD2}..." )
+b$996B DEFM $0B,$94,"(",$91," ",$8A,"s ",$8B,$FE,$05
+
+; PRINT_PANEL_TEXT( "@{WORD3} the {WORD4}" )
+b$9976 DEFM $08,$94,"@",$8C," ",$FE,$03,$8D
+
+; PRINT_DIALOGUE( "Take this {WORD2}!" )
+b$997E DEFM $0E,$95,"Take this ",$8B,"!"
+
+; PRINT_BIG_PANEL( "POW" )
+b$998C DEFM $05,$98,"POW"
+
+; IF RANDOM_PCT( 60 ) THEN PRINT_BIG_PANEL( "WACK" )
+b$9991 DEFB $0B,$98,$2A,$B9,$00,$3C,$2C,$57
+ $9999 DEFB $41,$43,$4B
+
+; IF RANDOM_PCT( 30 ) THEN PRINT_BIG_PANEL( "WANG" )
+b$999C DEFB $0B,$98,$2A,$B9,$00,$1E,$2C,$57
+ $99A4 DEFB $41,$4E,$47
+
+; IF NOT (IS_CHARACTER( CMD_OBJ1 )) THEN
+b$99A7 DEFB $05,$2A,$B0,$82,$2D
+
+; IF NOT (IS_CHARACTER( CMD_OBJ1 )) THEN PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s
+; the {WORD2}..." )
+b$99AC DEFB $12,$94,$2A,$B0,$82,$2D,$2C,$28
+ $99B4 DEFB $91,$20,$8A,$73,$20,$FE,$03,$8B
+ $99BC DEFB $FE,$05
+
+; PRINT_BIG_PANEL( "OUCH" )
+b$99BE DEFM $06,$98,"OUCH"
+
+; PRINT_PANEL_TEXT( "Silly!" )
+b$99C4 DEFM $08,$94,"Silly!"
+
+; ON COMMAND: Slot1=[TBL0B_$9C]
+b$99CC DEFB $04,$54,$50,$9C
+
+; PRINT_PANEL_TEXT( "{PLAYER} looks for help..." )
+b$99D0 DEFM $10,$94,$91," ",$FE,$08,"for help",$FE,$05
+
+; PRINT_PANEL_TEXT( "but finds none." )
+b$99E0 DEFM $11,$94,"but finds none."
+
+; ON COMMAND: Slot1=[TBL0B_$9E]
+b$99F1 DEFB $04,$54,$50,$9E
+
+; IF EQUALS( CMD_OBJ1, 0 ) THEN
+b$99F5 DEFB $06,$2A,$B3,$82,$00,$00
+
+; PRINT_DIALOGUE( "{WORD5}" )
+b$99FB DEFM $03,$95,$8E
+
+; TRIGGER_EVENT_K( CUR_PLAYER )
+b$99FE DEFB $03,$A6,$86
+
+; IF NOT (IS_HERE( CMD_OBJ1 )) THEN
+b$9A01 DEFB $05,$2A,$AF,$82,$2D
+
+; BLOCKING_POPUP( "{WORD2} isn't at {ROOM}" )
+b$9A06 DEFM $08,$96,$8B,$FE,$18,$FE,$17,$90
+
+; IF ALWAYS THEN
+b$9A0E DEFB $02,$2A
+
+; PRINT_DIALOGUE( "{WORD2}, {WORD5}" )
+b$9A10 DEFM $06,$95,$8B,", ",$8E
+
+; TRIGGER_EVENT_K( CMD_OBJ1 )
+b$9A16 DEFB $03,$A6,$82
+
+; ON COMMAND: Slot1=[TBL0B_$9F]
+b$9A19 DEFB $04,$54,$50,$9F
+
+; BLOCKING_POPUP( "GAME STORED" )
+b$9A1D DEFM $0D,$96,"GAME STORED"
+
+; RESTART_GAME(  )
+b$9A2A DEFB $02,$9E
+
+; ON COMMAND: Slot1=[TBL0B_$A0]
+b$9A2C DEFB $04,$54,$50,$A0
+
+; PRINT_BIG_PANEL( "TIME" )
+b$9A30 DEFM $06,$98,"TIME"
+
+; PRINT_BIG_PANEL( "WARP" )
+b$9A36 DEFM $06,$98,"WARP"
+
+; SET_GAME_MODE_3(  )
+b$9A3C DEFB $02,$9F
+
+; PRINT_DIALOGUE( "Try again!" )
+b$9A3E DEFM $0C,$95,"Try again!"
+
+; ON COMMAND: Slot1=[TBL0B_$A1]
+b$9A4A DEFB $04,$54,$50,$A1
+
+; PRINT_BIG_PANEL( "POOF" )
+b$9A4E DEFM $06,$98,"POOF"
+
+; PRINT_PANEL_TEXT( "It was all a dream!" )
+b$9A54 DEFM $15,$94,"It was all ",$FE,$06,"dream!"
+
+; PRINT_DIALOGUE( "Here we go again..." )
+b$9A69 DEFM $14,$95,"Here we go again",$FE,$05
+
+; PRINT_BIG_PANEL( "NEW" )
+b$9A7D DEFM $05,$98,"NEW"
+
+; PRINT_BIG_PANEL( "GAME" )
+b$9A82 DEFM $06,$98,"GAME"
+
+; SET_GAME_MODE_1(  )
+b$9A88 DEFB $02,$A0
+
+; ON COMMAND: Slot1=[TBL0B_$A2]
+b$9A8A DEFB $04,$54,$50,$A2
+
+; BLOCKING_POPUP( "<<< Press SPACE to Save >>>" )
+b$9A8E DEFM $0D,$96,$FE,$15," Save >>>"
+
+; PRINT_BIG_PANEL( "SAVE" )
+b$9A9B DEFM $06,$98,"SAVE"
+
+; SAVE_GAME(  )
+b$9AA1 DEFB $02,$A1
+
+; ON COMMAND: Slot1=[TBL0B_$A3]
+b$9AA3 DEFB $04,$54,$50,$A3
+
+; BLOCKING_POPUP( "<<< Press SPACE to Load >>>" )
+b$9AA7 DEFM $0D,$96,$FE,$15," Load >>>"
+
+; PRINT_BIG_PANEL( "LOAD" )
+b$9AB4 DEFM $06,$98,"LOAD"
+
+; SET_GAME_MODE_7(  )
+b$9ABA DEFB $02,$A2
+
+; ON COMMAND: Slot1=[TBL0B_$A4]
+b$9ABC DEFB $04,$54,$50,$A4
+
+; HARD_RESET(  )
+b$9AC0 DEFB $02,$A4
+
+; ON COMMAND: Slot1=[TBL0B_$9D | TBL0B_$97 | TBL0B_$95]
+b$9AC2 DEFB $08,$54,$50,$9D,$50,$97,$50,$95
+
+; IF EQUALS( TBL08_$59, 0 ) THEN
+b$9ACA DEFB $07,$2A,$B3,$40,$59,$00,$00
+
+; SET_VAR( TBL08_$5A, 0 )
+b$9AD1 DEFB $06,$99,$40,$5A,$00,$00
+
+; IF EQUALS( TBL08_$59, A_POLICEMAN ) AND IS_HERE( REDHAWK ) THEN (continue)
+b$9AD7 DEFB $0C,$2A,$2B,$B3,$40,$59,$68,$E7
+ $9ADF DEFB $AF,$68,$E4,$2E
+
+; SET_VAR( TBL08_$57, 0 )
+b$9AE3 DEFB $06,$99,$40,$57,$00,$00
+
+; IF EQUALS( TBL08_$59, A_POLICEMAN ) THEN
+b$9AE9 DEFB $07,$2A,$B3,$40,$59,$68,$E7
+
+; SET_VAR( TBL08_$59, 0 )
+b$9AF0 DEFB $06,$99,$40,$59,$00,$00
+
+; PRINT_PANEL_TEXT( "Off to the cells" )
+b$9AF6 DEFM $10,$94,"Off to ",$FE,$03,"cells"
+
+; SET_FLAG_BIT6( TBL08_$56 )
+b$9B06 DEFB $04,$A8,$40,$56
+
+; SET_FAST_TIME(  )
+b$9B0A DEFB $02,$AB
+
+; SCHEDULE_EVENT( TBL08_$56, 5 )
+b$9B0C DEFB $06,$92,$40,$56,$00,$05
+
+; SET_NORMAL_TIME(  )
+b$9B12 DEFB $02,$AC
+
+; CLEAR_FLAG_BIT6( CUR_PLAYER )
+b$9B14 DEFB $03,$A7,$86
+
+; MOVE_ENTITY( CUR_PLAYER, THE_CELLS,CELL )
+b$9B17 DEFB $05,$9C,$86,$58,$B1
+
+; PRINT_PANEL_TEXT( "Woops..." )
+b$9B1C DEFM $09,$94,"Woops",$FE,$05
+
+; IF IS_CHAR_ACTIVE( TBL08_$59 ) THEN (continue)
+b$9B25 DEFB $06,$2A,$2B,$BB,$40,$59
+
+; SWITCH_PLAYER( TBL08_$59 )
+b$9B2B DEFB $04,$AD,$40,$59
+
+; IF EQUALS( TBL08_$61, 0 ) THEN PRINT_PANEL_TEXT( "{PLAYER} gets rough" )
+b$9B2F DEFB $15,$94,$2A,$B3,$40,$61,$00,$00
+ $9B37 DEFB $2C,$91,$20,$67,$65,$74,$73,$20
+ $9B3F DEFB $72,$6F,$75,$67,$68
+
+; IF EQUALS( TBL08_$61, 1 ) THEN PRINT_PANEL_TEXT( "{PLAYER} is angry" )
+b$9B44 DEFB $13,$94,$2A,$B3,$40,$61,$00,$01
+ $9B4C DEFB $2C,$91,$20,$69,$73,$20,$61,$6E
+ $9B54 DEFB $67,$72,$79
+
+; IF EQUALS( TBL08_$61, 2 ) THEN PRINT_PANEL_TEXT( "Trouble!" )
+b$9B57 DEFB $11,$94,$2A,$B3,$40,$61,$00,$02
+ $9B5F DEFB $2C,$54,$72,$6F,$75,$62,$6C,$65
+ $9B67 DEFB $21
+
+; RESTORE_PREV_PLAYER(  )
+b$9B68 DEFB $02,$AE
+
+; IF EQUALS( TBL08_$62, 0 ) THEN PRINT_BIG_PANEL( "WHAM" )
+b$9B6A DEFB $0D,$98,$2A,$B3,$40,$62,$00,$00
+ $9B72 DEFB $2C,$57,$48,$41,$4D
+
+; IF EQUALS( TBL08_$62, 1 ) THEN PRINT_BIG_PANEL( "WACK" )
+b$9B77 DEFB $0D,$98,$2A,$B3,$40,$62,$00,$01
+ $9B7F DEFB $2C,$57,$41,$43,$4B
+
+; IF EQUALS( TBL08_$62, 2 ) THEN PRINT_BIG_PANEL( "DUFF" )
+b$9B84 DEFB $0D,$98,$2A,$B3,$40,$62,$00,$02
+ $9B8C DEFB $2C,$44,$55,$46,$46
+
+; GET_CHAR_STAT( TBL08_$56, TBL08_$5A )
+b$9B91 DEFB $06,$A9,$40,$56,$40,$5A
+
+; GET_CHAR_STAT( TBL08_$59, TBL08_$5C )
+b$9B97 DEFB $06,$A9,$40,$59,$40,$5C
+
+; IF GREATER_THAN( TBL08_$5A, TBL08_$5C ) THEN (continue)
+b$9B9D DEFB $08,$2A,$2B,$B4,$40,$5A,$40,$5C
+
+; SET_VAR( TBL08_$5B, TBL08_$5C )
+b$9BA5 DEFB $06,$99,$40,$5B,$40,$5C
+
+; SUB_VAR( TBL08_$5B, 5 )
+b$9BAB DEFB $06,$9B,$40,$5B,$00,$05
+
+; SET_CHAR_STAT( TBL08_$59, TBL08_$5B )
+b$9BB1 DEFB $06,$AA,$40,$59,$40,$5B
+
+; IF GREATER_THAN( TBL08_$5C, TBL08_$5A ) THEN (continue)
+b$9BB7 DEFB $08,$2A,$2B,$B4,$40,$5C,$40,$5A
+
+; SET_VAR( TBL08_$5B, TBL08_$5A )
+b$9BBF DEFB $06,$99,$40,$5B,$40,$5A
+
+; SUB_VAR( TBL08_$5B, 4 )
+b$9BC5 DEFB $06,$9B,$40,$5B,$00,$04
+
+; SET_CHAR_STAT( TBL08_$56, TBL08_$5B )
+b$9BCB DEFB $06,$AA,$40,$56,$40,$5B
+
+; IF EQUALS( TBL08_$5A, TBL08_$5C ) THEN (continue)
+b$9BD1 DEFB $08,$2A,$2B,$B3,$40,$5A,$40,$5C
+
+; SUB_VAR( TBL08_$5A, 2 )
+b$9BD9 DEFB $06,$9B,$40,$5A,$00,$02
+
+; SET_CHAR_STAT( TBL08_$56, TBL08_$5A )
+b$9BDF DEFB $06,$AA,$40,$56,$40,$5A
+
+; SUB_VAR( TBL08_$5C, 3 )
+b$9BE5 DEFB $06,$9B,$40,$5C,$00,$03
+
+; SET_CHAR_STAT( TBL08_$59, TBL08_$5C )
+b$9BEB DEFB $06,$AA,$40,$59,$40,$5C
+
+; IF EQUALS( TBL08_$56, REDHAWK ) THEN (continue)
+b$9BF1 DEFB $08,$2A,$2B,$B3,$40,$56,$68,$E4
+
+; GET_CHAR_STAT( REDHAWK, TBL08_$58 )
+b$9BF9 DEFB $06,$A9,$68,$E4,$40,$58
+
+; IF ALWAYS THEN (continue)
+b$9BFF DEFB $03,$2A,$2B
+
+; GET_CHAR_STAT( KEVIN, TBL08_$5A )
+b$9C02 DEFB $06,$A9,$68,$E3,$40,$5A
+
+; GET_CHAR_STAT( TBL08_$59, TBL08_$5B )
+b$9C08 DEFB $06,$A9,$40,$59,$40,$5B
+
+; IF EQUALS( TBL08_$5A, 0 ) THEN (continue)
+b$9C0E DEFB $08,$2A,$2B,$B3,$40,$5A,$00,$00
+
+; SCHEDULE_EVENT( KEVIN, 0 )
+b$9C16 DEFB $06,$92,$68,$E3,$00,$00
+
+; PRINT_PANEL_TEXT( "{PLAYER}'s too puny for this." )
+b$9C1C DEFM $18,$94,$91,"'s too puny for this."
+
+; PRINT_PANEL_TEXT( "He looks a bit dead!" )
+b$9C34 DEFM $12,$94,"He ",$FE,$08,$FE,$06,"bit dead!"
+
+; SET_GAME_MODE_1(  )
+b$9C46 DEFB $02,$A0
+
+; IF NOT (EQUALS( TBL08_$5B, 0 )) THEN
+b$9C48 DEFB $08,$2A,$B3,$40,$5B,$00,$00,$2D
+
+; SET_VAR( TBL08_$59, 0 )
+b$9C50 DEFB $06,$99,$40,$59,$00,$00
+
+; IF EQUALS( TBL08_$5B, 0 ) THEN
+b$9C56 DEFB $07,$2A,$B3,$40,$5B,$00,$00
+
+; SET_FLAG_BIT6( TBL08_$56 )
+b$9C5D DEFB $04,$A8,$40,$56
+
+; SCHEDULE_EVENT( TBL08_$59, 0 )
+b$9C61 DEFB $06,$92,$40,$59,$00,$00
+
+; PRINT_DIALOGUE( "No more!" )
+b$9C67 DEFM $0A,$95,"No more!"
+
+; PRINT_PANEL_TEXT( "{PLAYER} submits" )
+b$9C71 DEFM $0B,$94,$91," submits"
+
+; IF EQUALS( TBL08_$61, 0 ) AND IS_HERE( REDHAWK ) THEN PRINT_DIALOGUE( "Arrest
+; me Redduck" )
+b$9C7C DEFB $13,$95,$2A,$B3,$40,$61,$00,$00
+ $9C84 DEFB $AF,$68,$E4,$2E,$2C,$FE,$14,$64
+ $9C8C DEFB $75,$63,$6B
+
+; IF EQUALS( TBL08_$61, 1 ) AND IS_HERE( REDHAWK ) THEN PRINT_DIALOGUE( "Arrest
+; me Redbuzzard" )
+b$9C8F DEFB $16,$95,$2A,$B3,$40,$61,$00,$01
+ $9C97 DEFB $AF,$68,$E4,$2E,$2C,$FE,$14,$62
+ $9C9F DEFB $75,$7A,$7A,$61,$72,$64
+
+; IF EQUALS( TBL08_$61, 2 ) AND IS_HERE( REDHAWK ) THEN PRINT_DIALOGUE( "Arrest
+; me Redfinch" )
+b$9CA5 DEFB $14,$95,$2A,$B3,$40,$61,$00,$02
+ $9CAD DEFB $AF,$68,$E4,$2E,$2C,$FE,$14,$66
+ $9CB5 DEFB $69,$6E,$63,$68
+
+; SET_FLAG_BIT6( TBL08_$59 )
+b$9CB9 DEFB $04,$A8,$40,$59
+
+; SET_VAR( TBL08_$59, 0 )
+b$9CBD DEFB $06,$99,$40,$59,$00,$00
+
+; CLEAR_FLAG_BIT6( TBL08_$56 )
+b$9CC3 DEFB $04,$A7,$40,$56
+
+; Location (Room) block header
+b$9CC7 DEFM $02,"L"
+
+; Noun: "the hospital grounds,grounds"
+b$9CC9 DEFM $1C,"N",$FE,$03,"hospital grounds,grounds"
+
+; Examine text: "Likely place to get mugged?"
+b$9CE5 DEFM $04,"X",$FE,"#"
+
+; Record tag $57 (W)
+b$9CE9 DEFB $09,$57,$BC,$58,$A7,$00,$01,$BE
+ $9CF1 DEFB $C4
+
+; Record tag $57 (W)
+b$9CF2 DEFB $0A,$57,$BC,$58,$A8,$00,$02,$BF
+ $9CFA DEFB $C0,$C1
+
+; Record tag $53 (S)
+b$9CFC DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$9D02 DEFM $02,"L"
+
+; Noun: "the hospital"
+b$9D04 DEFM $0C,"N",$FE,$03,"hospital"
+
+; Examine text: "Nothing special "
+b$9D10 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$9D14 DEFB $09,$57,$BC,$58,$A6,$00,$01,$BF
+ $9D1C DEFB $C5
+
+; Location (Room) block header
+b$9D1D DEFM $02,"L"
+
+; Noun: "the park"
+b$9D1F DEFM $08,"N",$FE,$03,"park"
+
+; Examine text: "Likely place to get mugged?"
+b$9D27 DEFM $04,"X",$FE,"#"
+
+; Record tag $57 (W)
+b$9D2B DEFB $08,$57,$BC,$58,$A6,$00,$02,$BE
+
+; Record tag $57 (W)
+b$9D33 DEFB $08,$57,$BC,$58,$A9,$00,$02,$BF
+
+; Record tag $57 (W)
+b$9D3B DEFB $08,$57,$BC,$58,$AC,$00,$02,$C1
+
+; Record tag $57 (W)
+b$9D43 DEFB $08,$57,$BC,$58,$AA,$00,$01,$C0
+
+; Record tag $53 (S)
+b$9D4B DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$9D51 DEFM $02,"L"
+
+; Noun: "city station,city"
+b$9D53 DEFM $13,"Ncity station,city"
+
+; Record tag $57 (W)
+b$9D66 DEFB $08,$57,$BC,$58,$A8,$00,$02,$BE
+
+; Record tag $57 (W)
+b$9D6E DEFB $08,$57,$BC,$58,$AF,$00,$02,$C1
+
+; Record tag $57 (W)
+b$9D76 DEFB $07,$57,$BD,$58,$B4,$00,$04
+
+; Record tag $57 (W)
+b$9D7D DEFB $07,$57,$BD,$58,$BB,$00,$07
+
+; Record tag $57 (W)
+b$9D84 DEFB $07,$57,$BD,$58,$C4,$00,$06
+
+; Record tag $53 (S)
+b$9D8B DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$9D91 DEFM $02,"L"
+
+; Noun: "feet street"
+b$9D93 DEFM $0D,"Nfeet street"
+
+; Record tag $57 (W)
+b$9DA0 DEFB $09,$57,$BC,$58,$AB,$00,$01,$BE
+ $9DA8 DEFB $C4
+
+; Record tag $57 (W)
+b$9DA9 DEFB $08,$57,$BC,$58,$AA,$00,$01,$C0
+
+; Record tag $57 (W)
+b$9DB1 DEFB $08,$57,$BC,$58,$AA,$00,$01,$BF
+
+; Record tag $57 (W)
+b$9DB9 DEFB $08,$57,$BC,$58,$A8,$00,$01,$C1
+
+; Record tag $53 (S)
+b$9DC1 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$9DC7 DEFM $02,"L"
+
+; Noun: "the trumpet offices,trumpet"
+b$9DC9 DEFM $1B,"N",$FE,$03,"trumpet offices,trumpet"
+
+; Record tag $57 (W)
+b$9DE4 DEFB $09,$57,$BC,$58,$AA,$00,$01,$BF
+ $9DEC DEFB $C5
+
+; ON COMMAND: ANY_COMMAND
+b$9DED DEFB $02,$54
+
+; IF IS_HERE( REDHAWK ) AND EQUALS( TBL08_$57, 0 ) AND NOT ((IS_DIRECTION(
+; CMD_OBJ1 ) OR IS_ROOM( CMD_OBJ1 ))) THEN
+b$9DEF DEFB $12,$2A,$AF,$68,$E4,$B3,$40,$57
+ $9DF7 DEFB $00,$00,$B6,$82,$B7,$82,$2F,$2D
+ $9DFF DEFB $2E,$2E
+
+; SWITCH_PLAYER( THE_EDITOR )
+b$9E01 DEFB $04,$AD,$68,$E6
+
+; MOVE_ENTITY( CUR_PLAYER, THE_TRUMPET_OFFICES,TRUMPET )
+b$9E05 DEFB $05,$9C,$86,$58,$AB
+
+; PRINT_DIALOGUE( "No you don't! Crook!" )
+b$9E0A DEFM $16,$95,"No you don't! Crook!"
+
+; IF IS_HERE( REDHAWK ) AND GREATER_THAN( TBL08_$57, 0 ) AND NOT
+; ((IS_DIRECTION( CMD_OBJ1 ) OR IS_ROOM( CMD_OBJ1 ))) THEN (continue)
+b$9E20 DEFB $13,$2A,$2B,$AF,$68,$E4,$B4,$40
+ $9E28 DEFB $57,$00,$00,$B6,$82,$B7,$82,$2F
+ $9E30 DEFB $2D,$2E,$2E
+
+; SWITCH_PLAYER( THE_EDITOR )
+b$9E33 DEFB $04,$AD,$68,$E6
+
+; MOVE_ENTITY( CUR_PLAYER, THE_TRUMPET_OFFICES,TRUMPET )
+b$9E37 DEFB $05,$9C,$86,$58,$AB
+
+; PRINT_DIALOGUE( "Hey Reddy!" )
+b$9E3C DEFM $0C,$95,"Hey Reddy!"
+
+; PRINT_DIALOGUE( "Someone rang - There's a bomb at the power station!" )
+b$9E48 DEFM "3",$95,"Someone rang - There's a bomb at ",$FE,$03,"power station!"
+
+; RESTORE_PREV_PLAYER(  )
+b$9E7B DEFB $02,$AE
+
+; ON COMMAND: Slot1=[TBL0B_$99] + Slot2=[A_SIGN]
+b$9E7D DEFB $07,$54,$50,$99,$02,$60,$D5
+
+; IF EQUALS( TBL08_$5F, 1 ) THEN
+b$9E84 DEFB $07,$2A,$B3,$40,$5F,$00,$01
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$9E8B DEFB $06,$92,$40,$56,$00,$00
+
+; PRINT_DIALOGUE( "NO VACANCIES" )
+b$9E91 DEFM $0E,$95,"NO VACANCIES"
+
+; IF EQUALS( TBL08_$5F, 0 ) THEN
+b$9E9F DEFB $07,$2A,$B3,$40,$5F,$00,$00
+
+; PRINT_DIALOGUE( "WANTED - CRIME PHOTOGRAPHER" )
+b$9EA6 DEFM $1D,$95,"WANTED - CRIME PHOTOGRAPHER"
+
+; SCHEDULE_EVENT( THE_EDITOR, 0 )
+b$9EC3 DEFB $06,$92,$68,$E6,$00,$00
+
+; MOVE_ENTITY( THE_EDITOR, THE_TRUMPET_OFFICES,TRUMPET )
+b$9EC9 DEFB $06,$9C,$68,$E6,$58,$AB
+
+; IF NOT (IS_HERE( THE_EDITOR )) THEN PRINT_PANEL_TEXT( "{PLAYER} enters..." )
+b$9ECF DEFB $12,$94,$2A,$AF,$68,$E6,$2D,$2C
+ $9ED7 DEFB $91,$20,$65,$6E,$74,$65,$72,$73
+ $9EDF DEFB $FE,$05
+
+; PRINT_DIALOGUE( "the job's yours! Say what you need?" )
+b$9EE1 DEFM "\"",$95,$FE,$03,"job's yours! Say wh",$FE,$17,"you need?"
+
+; SET_VAR( TBL08_$5F, 1 )
+b$9F03 DEFB $06,$99,$40,$5F,$00,$01
+
+; Location (Room) block header
+b$9F09 DEFM $02,"L"
+
+; Noun: "town square,square"
+b$9F0B DEFM $14,"Ntown square,square"
+
+; Examine text: "Likely place to get mugged?"
+b$9F1F DEFM $04,"X",$FE,"#"
+
+; Record tag $57 (W)
+b$9F23 DEFB $08,$57,$BC,$58,$AD,$00,$01,$BE
+
+; Record tag $57 (W)
+b$9F2B DEFB $08,$57,$BC,$58,$A8,$00,$02,$C0
+
+; Record tag $57 (W)
+b$9F33 DEFB $08,$57,$BC,$58,$AF,$00,$02,$BF
+
+; Record tag $57 (W)
+b$9F3B DEFB $08,$57,$BC,$58,$B2,$00,$01,$C1
+
+; Record tag $53 (S)
+b$9F43 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$9F49 DEFM $02,"L"
+
+; Noun: "the library steps"
+b$9F4B DEFM $11,"N",$FE,$03,"library steps"
+
+; Examine text: "Nothing special "
+b$9F5C DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$9F60 DEFB $09,$57,$BC,$58,$AE,$00,$01,$BE
+ $9F68 DEFB $C4
+
+; Record tag $57 (W)
+b$9F69 DEFB $08,$57,$BC,$58,$AC,$00,$01,$BF
+
+; Record tag $53 (S)
+b$9F71 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$9F77 DEFM $02,"L"
+
+; Noun: "the library"
+b$9F79 DEFM $0B,"N",$FE,$03,"library"
+
+; Examine text: "Nothing special "
+b$9F84 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$9F88 DEFB $09,$57,$BC,$58,$AD,$00,$01,$BF
+ $9F90 DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$9E]
+b$9F91 DEFB $04,$54,$50,$9E
+
+; IF IS_HERE( KEVIN ) THEN
+b$9F95 DEFB $05,$2A,$AF,$68,$E3
+
+; PRINT_DIALOGUE( "Uh..." )
+b$9F9A DEFM $06,$95,"Uh",$FE,$05
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$9FA0 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "Shhh!" )
+b$9FA6 DEFM $07,$95,"Shhh!"
+
+; IF EQUALS( TBL08_$57, 0 ) THEN
+b$9FAD DEFB $07,$2A,$B3,$40,$57,$00,$00
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$9FB4 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "SHHH... Villain!" )
+b$9FBA DEFM $11,$95,"SHHH",$FE,$05," Villain!"
+
+; IF GREATER_THAN( TBL08_$57, 0 ) THEN
+b$9FCB DEFB $07,$2A,$B4,$40,$57,$00,$00
+
+; PRINT_DIALOGUE( "{WORD5}" )
+b$9FD2 DEFM $03,$95,$8E
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$9FD5 DEFB $03,$A8,$86
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$9FD8 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "Wait a moment" )
+b$9FDE DEFM $0F,$95,"Wait ",$FE,$06,"moment"
+
+; PRINT_PANEL_TEXT( "{PLAYER} goes away" )
+b$9FED DEFM $0D,$94,$91," goes away"
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$9FFA DEFB $05,$9C,$86,$58,$A5
+
+; SET_FAST_TIME(  )
+b$9FFF DEFB $02,$AB
+
+; SCHEDULE_EVENT( TBL08_$56, 8 )
+b$A001 DEFB $06,$92,$40,$56,$00,$08
+
+; SET_NORMAL_TIME(  )
+b$A007 DEFB $02,$AC
+
+; CLEAR_FLAG_BIT6( CUR_PLAYER )
+b$A009 DEFB $03,$A7,$86
+
+; MOVE_ENTITY( THE_LIBRARIAN, THE_LIBRARY )
+b$A00C DEFB $06,$9C,$68,$F0,$58,$AE
+
+; PRINT_PANEL_TEXT( "He returns" )
+b$A012 DEFM $0C,$94,"He returns"
+
+; TRIGGER_EVENT_K( CUR_PLAYER )
+b$A01E DEFB $03,$A6,$86
+
+; ON COMMAND: Slot1=[TBL0B_$99] + Slot2=[A_SIGN]
+b$A021 DEFB $07,$54,$50,$99,$02,$60,$D5
+
+; PRINT_DIALOGUE( "NO RIFF RAFF" )
+b$A028 DEFM $0E,$95,"NO RIFF RAFF"
+
+; ON COMMAND: Slot1=[TBL0B_$90 | TBL0B_$91 | TBL0B_$93 | TBL0B_$98]
+b$A036 DEFB $0A,$54,$50,$90,$50,$91,$50,$93
+ $A03E DEFB $50,$98
+
+; MOVE_ENTITY( THE_LIBRARIAN, THE_LIBRARY )
+b$A040 DEFB $06,$9C,$68,$F0,$58,$AE
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$A046 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "Just say who or what you want to know about!" )
+b$A04C DEFM "-",$95,"Just say who or wh",$FE,$17,"you want to know about!"
+
+; Location (Room) block header
+b$A079 DEFM $02,"L"
+
+; Noun: "bow street"
+b$A07B DEFM $0C,"Nbow street"
+
+; Record tag $57 (W)
+b$A087 DEFB $08,$57,$BC,$58,$AC,$00,$02,$BE
+
+; Record tag $57 (W)
+b$A08F DEFB $08,$57,$BC,$58,$A9,$00,$02,$C0
+
+; Record tag $57 (W)
+b$A097 DEFB $09,$57,$BC,$58,$B0,$00,$01,$BF
+ $A09F DEFB $C4
+
+; Record tag $57 (W)
+b$A0A0 DEFB $08,$57,$BC,$58,$AF,$00,$01,$C1
+
+; Record tag $53 (S)
+b$A0A8 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A0AE DEFM $02,"L"
+
+; Noun: "the police station"
+b$A0B0 DEFM $12,"N",$FE,$03,"police station"
+
+; Examine text: "Nothing special "
+b$A0C2 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A0C6 DEFB $09,$57,$BC,$58,$AF,$00,$01,$BE
+ $A0CE DEFB $C5
+
+; Location (Room) block header
+b$A0CF DEFM $02,"L"
+
+; Noun: "the cells,cell"
+b$A0D1 DEFM $0E,"N",$FE,$03,"cells,cell"
+
+; Examine text: "Looks secure"
+b$A0DF DEFM $0E,"XLooks secure"
+
+; ON COMMAND: Slot2=[THE_HEALTH_LAB]
+b$A0ED DEFB $04,$54,$02,$C5
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) THEN
+b$A0F1 DEFB $06,$2A,$B3,$86,$68,$E3
+
+; PRINT_PANEL_TEXT( "{PLAYER} can't escape" )
+b$A0F7 DEFM $0C,$94,$91," ",$FE,$07,"escape"
+
+; IF EQUALS( CUR_PLAYER, REDHAWK ) THEN
+b$A103 DEFB $06,$2A,$B3,$86,$68,$E4
+
+; PRINT_PANEL_TEXT( ")He contemplates escape" )
+b$A109 DEFM $19,$94,")He contemplates escape"
+
+; PRINT_DIALOGUE( "@No! I'll do my time" )
+b$A122 DEFM $16,$95,"@No! I'll do my time"
+
+; ON COMMAND: Slot1=[TBL0B_$9E]
+b$A138 DEFB $04,$54,$50,$9E
+
+; IF ALWAYS THEN (continue)
+b$A13C DEFB $03,$2A,$2B
+
+; PRINT_DIALOGUE( "{WORD5}" )
+b$A13F DEFM $03,$95,$8E
+
+; SET_VAR( TBL08_$5A, TBL08_$56 )
+b$A142 DEFB $06,$99,$40,$5A,$40,$56
+
+; TRIGGER_EVENT_K( CUR_PLAYER )
+b$A148 DEFB $03,$A6,$86
+
+; SET_FLAG_BIT6( A_POLICEMAN )
+b$A14B DEFB $04,$A8,$68,$E7
+
+; MOVE_ENTITY( A_POLICEMAN, THE_CELLS,CELL )
+b$A14F DEFB $06,$9C,$68,$E7,$58,$B1
+
+; PRINT_PANEL_TEXT( "A guard comes in" )
+b$A155 DEFM $12,$94,"A guard comes in"
+
+; IF EQUALS( TBL08_$5A, TBL08_$56 ) THEN
+b$A167 DEFB $07,$2A,$B3,$40,$5A,$40,$56
+
+; SCHEDULE_EVENT( A_POLICEMAN, 0 )
+b$A16E DEFB $06,$92,$68,$E7,$00,$00
+
+; PRINT_DIALOGUE( "Your cell needs padding!" )
+b$A174 DEFM $1A,$95,"Your cell needs padding!"
+
+; MOVE_ENTITY( A_POLICEMAN, THE_POLICE_STATION )
+b$A18E DEFB $06,$9C,$68,$E7,$58,$B0
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$A194 DEFB $06,$92,$40,$56,$00,$00
+
+; PRINT_PANEL_TEXT( "He leaves" )
+b$A19A DEFM $0B,$94,"He leaves"
+
+; CLEAR_FLAG_BIT6( A_POLICEMAN )
+b$A1A5 DEFB $04,$A7,$68,$E7
+
+; IF ALWAYS THEN
+b$A1A9 DEFB $02,$2A
+
+; SCHEDULE_EVENT( A_POLICEMAN, 0 )
+b$A1AB DEFB $06,$92,$68,$E7,$00,$00
+
+; PRINT_DIALOGUE( "You're not the one we jailed!" )
+b$A1B1 DEFM $1D,$95,"You're not ",$FE,$03,"one we jailed!"
+
+; MOVE_ENTITY( TBL08_$56, THE_POLICE_STATION )
+b$A1CE DEFB $06,$9C,$40,$56,$58,$B0
+
+; MOVE_ENTITY( A_POLICEMAN, THE_POLICE_STATION )
+b$A1D4 DEFB $06,$9C,$68,$E7,$58,$B0
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$A1DA DEFB $06,$92,$40,$56,$00,$00
+
+; PRINT_PANEL_TEXT( "{PLAYER} is free!" )
+b$A1E0 DEFM $0C,$94,$91," is free!"
+
+; CLEAR_FLAG_BIT6( A_POLICEMAN )
+b$A1EC DEFB $04,$A7,$68,$E7
+
+; Location (Room) block header
+b$A1F0 DEFM $02,"L"
+
+; Noun: "the gallery entrance"
+b$A1F2 DEFM $14,"N",$FE,$03,"gallery entrance"
+
+; Record tag $57 (W)
+b$A206 DEFB $08,$57,$BC,$58,$AC,$00,$01,$C0
+
+; Record tag $57 (W)
+b$A20E DEFB $09,$57,$BC,$58,$B3,$00,$01,$C1
+ $A216 DEFB $C4
+
+; Record tag $53 (S)
+b$A217 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A21D DEFM $02,"L"
+
+; Noun: "the gallery"
+b$A21F DEFM $0B,"N",$FE,$03,"gallery"
+
+; Examine text: "Naff Security!"
+b$A22A DEFM $10,"XNaff Security!"
+
+; Examine text: "*[TOK_$B3][TOK_$80][TOK_$C7],An alarm!"
+b$A23A DEFM $10,"X*",$B3,$80,$C7,",An alarm!"
+
+; Record tag $57 (W)
+b$A24A DEFB $09,$57,$BC,$58,$B2,$00,$01,$C0
+ $A252 DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$90] + Slot2=[A_PAINTING]
+b$A253 DEFB $07,$54,$50,$90,$02,$60,$D7
+
+; IF EQUALS( TBL08_$56, REDHAWK ) THEN (continue)
+b$A25A DEFB $08,$2A,$2B,$B3,$40,$56,$68,$E4
+
+; SET_VAR( TBL08_$57, 0 )
+b$A262 DEFB $06,$99,$40,$57,$00,$00
+
+; IF ALWAYS THEN
+b$A268 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} touches the painting" )
+b$A26A DEFM $16,$94,$91," touches ",$FE,$03,"painting"
+
+; PRINT_BIG_PANEL( "RING" )
+b$A280 DEFM $06,$98,"RING"
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$A286 DEFB $03,$A8,$86
+
+; SET_FAST_TIME(  )
+b$A289 DEFB $02,$AB
+
+; SCHEDULE_EVENT( CUR_PLAYER, 3 )
+b$A28B DEFB $05,$92,$86,$00,$03
+
+; SET_NORMAL_TIME(  )
+b$A290 DEFB $02,$AC
+
+; CLEAR_FLAG_BIT6( CUR_PLAYER )
+b$A292 DEFB $03,$A7,$86
+
+; MOVE_ENTITY( A_POLICEMAN, THE_GALLERY )
+b$A295 DEFB $06,$9C,$68,$E7,$58,$B3
+
+; PRINT_PANEL_TEXT( "Arrested for art theft!" )
+b$A29B DEFM $19,$94,"Arrested for art theft!"
+
+; MOVE_ENTITY( A_POLICEMAN, THE_POLICE_STATION )
+b$A2B4 DEFB $06,$9C,$68,$E7,$58,$B0
+
+; MOVE_ENTITY( CUR_PLAYER, THE_CELLS,CELL )
+b$A2BA DEFB $05,$9C,$86,$58,$B1
+
+; PRINT_PANEL_TEXT( "At {ROOM}" )
+b$A2BF DEFM $06,$94,"At ",$90
+
+; Location (Room) block header
+b$A2C5 DEFM $02,"L"
+
+; Noun: "central station,central"
+b$A2C7 DEFM $19,"Ncentral station,central"
+
+; Record tag $57 (W)
+b$A2E0 DEFB $07,$57,$BD,$58,$A9,$00,$04
+
+; Record tag $57 (W)
+b$A2E7 DEFB $07,$57,$BD,$58,$BB,$00,$06
+
+; Record tag $57 (W)
+b$A2EE DEFB $07,$57,$BD,$58,$C4,$00,$08
+
+; Record tag $57 (W)
+b$A2F5 DEFB $08,$57,$BC,$58,$B8,$00,$01,$C1
+
+; Record tag $53 (S)
+b$A2FD DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A303 DEFM $02,"L"
+
+; Noun: "the jewellers"
+b$A305 DEFM $0D,"N",$FE,$03,"jewellers"
+
+; Examine text: "Nothing special "
+b$A312 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A316 DEFB $09,$57,$BC,$58,$B6,$00,$01,$C0
+ $A31E DEFB $C5
+
+; Location (Room) block header
+b$A31F DEFM $02,"L"
+
+; Noun: "front street"
+b$A321 DEFM $0E,"Nfront street"
+
+; Record tag $57 (W)
+b$A32F DEFB $09,$57,$BC,$58,$B5,$00,$01,$C1
+ $A337 DEFB $C4
+
+; Record tag $57 (W)
+b$A338 DEFB $08,$57,$BC,$58,$B8,$00,$02,$BF
+
+; Record tag $53 (S)
+b$A340 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A346 DEFM $02,"L"
+
+; Noun: "the bank"
+b$A348 DEFM $08,"N",$FE,$03,"bank"
+
+; Examine text: "Nothing special "
+b$A350 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A354 DEFB $09,$57,$BC,$58,$B8,$00,$01,$C0
+ $A35C DEFB $C5
+
+; Location (Room) block header
+b$A35D DEFM $02,"L"
+
+; Noun: "side street"
+b$A35F DEFM $0D,"Nside street"
+
+; Record tag $57 (W)
+b$A36C DEFB $08,$57,$BC,$58,$B6,$00,$02,$BE
+
+; Record tag $57 (W)
+b$A374 DEFB $08,$57,$BC,$58,$B4,$00,$01,$C0
+
+; Record tag $57 (W)
+b$A37C DEFB $08,$57,$BC,$58,$BA,$00,$02,$BF
+
+; Record tag $57 (W)
+b$A384 DEFB $09,$57,$BC,$58,$B7,$00,$01,$C1
+ $A38C DEFB $C4
+
+; Record tag $53 (S)
+b$A38D DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A393 DEFM $02,"L"
+
+; Noun: "the museum"
+b$A395 DEFM $0A,"N",$FE,$03,"museum"
+
+; Examine text: "Nothing special "
+b$A39F DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A3A3 DEFB $09,$57,$BC,$58,$BA,$00,$01,$C0
+ $A3AB DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$94] + Slot2=[A_VASE] + Slot3=[PHOTO,PHOTOGRAPH] +
+; Slot4=[THE_CURATOR]
+b$A3AC DEFB $0C,$54,$50,$94,$02,$60,$E2,$03
+ $A3B4 DEFB $D2,$04,$68,$EA
+
+; IF IS_CARRIED( A_VASE ) THEN
+b$A3B8 DEFB $05,$2A,$B2,$60,$E2
+
+; MOVE_ENTITY( A_VASE, ROOM_00 )
+b$A3BD DEFB $06,$9C,$60,$E2,$58,$A5
+
+; PRINT_PANEL_TEXT( "({PLAYER} gives the {WORD2}" )
+b$A3C3 DEFM $0E,$94,"(",$91," gives ",$FE,$03,$8B
+
+; PRINT_PANEL_TEXT( "@{WORD3} the {WORD4}" )
+b$A3D1 DEFM $08,$94,"@",$8C," ",$FE,$03,$8D
+
+; SCHEDULE_EVENT( THE_CURATOR, 0 )
+b$A3D9 DEFB $06,$92,$68,$EA,$00,$00
+
+; PRINT_DIALOGUE( "the stolen vase!" )
+b$A3DF DEFM $10,$95,$FE,$03,"stolen vase!"
+
+; PRINT_DIALOGUE( "Have this book as reward!" )
+b$A3EF DEFM $1B,$95,"Have this book as reward!"
+
+; MOVE_ENTITY( AN_OLD_BOOK, TBL08_$56 )
+b$A40A DEFB $06,$9C,$60,$D4,$40,$56
+
+; Location (Room) block header
+b$A410 DEFM $02,"L"
+
+; Noun: "back street"
+b$A412 DEFM $0D,"Nback street"
+
+; Record tag $57 (W)
+b$A41F DEFB $08,$57,$BC,$58,$B8,$00,$02,$BE
+
+; Record tag $57 (W)
+b$A427 DEFB $09,$57,$BC,$58,$B9,$00,$01,$C4
+ $A42F DEFB $C1
+
+; Record tag $53 (S)
+b$A430 DEFB $06,$53,$50,$90,$50,$8E
+
+; ON COMMAND: Slot2=[DISTRICT_STATION,DISTRICT | THE_SEWER | THE_MUSEUM]
+b$A436 DEFB $07,$54,$02,$C4,$C1,$58,$B9
+
+; IF IS_CARRIED( CAMERA ) THEN
+b$A43D DEFB $05,$2A,$B2,$60,$D0
+
+; MOVE_ENTITY( THE_CURATOR, CUR_ROOM )
+b$A442 DEFB $05,$9C,$68,$EA,$85
+
+; SCHEDULE_EVENT( THE_CURATOR, 0 )
+b$A447 DEFB $06,$92,$68,$EA,$00,$00
+
+; PRINT_DIALOGUE( "Sorry no cameras" )
+b$A44D DEFM $12,$95,"Sorry no cameras"
+
+; MOVE_ENTITY( CUR_PLAYER, THE_MUSEUM )
+b$A45F DEFB $05,$9C,$86,$58,$B9
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$A464 DEFB $06,$92,$40,$56,$00,$00
+
+; PRINT_PANEL_TEXT( "He leaves" )
+b$A46A DEFM $0B,$94,"He leaves"
+
+; Location (Room) block header
+b$A475 DEFM $02,"L"
+
+; Noun: "heath station,heath"
+b$A477 DEFM $15,"Nheath station,heath"
+
+; Record tag $57 (W)
+b$A48C DEFB $07,$57,$BD,$58,$A9,$00,$07
+
+; Record tag $57 (W)
+b$A493 DEFB $07,$57,$BD,$58,$B4,$00,$06
+
+; Record tag $57 (W)
+b$A49A DEFB $07,$57,$BD,$58,$C4,$00,$05
+
+; Record tag $57 (W)
+b$A4A1 DEFB $08,$57,$BC,$58,$BC,$00,$02,$C1
+
+; Record tag $57 (W)
+b$A4A9 DEFB $08,$57,$BC,$58,$C1,$00,$02,$C3
+
+; Record tag $53 (S)
+b$A4B1 DEFB $06,$53,$50,$90,$50,$8E
+
+; ON COMMAND: Slot2=[THE_SEWER | THE_SEWER]
+b$A4B7 DEFB $06,$54,$02,$C3,$58,$C0
+
+; IF NOT (IS_CARRIED( AN_OLD_BOOK )) THEN
+b$A4BD DEFB $06,$2A,$B2,$60,$D4,$2D
+
+; PRINT_PANEL_TEXT( "{PLAYER} can't find the entrance" )
+b$A4C3 DEFM $15,$94,$91," ",$FE,$07,"find ",$FE,$03,"entrance"
+
+; Location (Room) block header
+b$A4D8 DEFM $02,"L"
+
+; Noun: "blackheath lane"
+b$A4DA DEFM $11,"Nblackheath lane"
+
+; Examine text: "Nothing special "
+b$A4EB DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A4EF DEFB $08,$57,$BC,$58,$BB,$00,$02,$C0
+
+; Record tag $57 (W)
+b$A4F7 DEFB $08,$57,$BC,$58,$BE,$00,$01,$BF
+
+; Record tag $53 (S)
+b$A4FF DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A505 DEFM $02,"L"
+
+; Noun: "the reactor complex"
+b$A507 DEFM $13,"N",$FE,$03,"reactor complex"
+
+; Examine text: "Nothing special "
+b$A51A DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A51E DEFB $09,$57,$BC,$58,$C0,$00,$02,$C3
+ $A526 DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$9D | TBL0B_$95 | TBL0B_$97]
+b$A527 DEFB $08,$54,$50,$9D,$50,$95,$50,$97
+
+; IF NOT (IS_HERE( LESLEY )) AND (EQUALS( CMD_OBJ1, THE_PROFESSOR ) OR EQUALS(
+; CMD_OBJ2, THE_PROFESSOR )) AND IS_HERE( THE_PROFESSOR ) THEN
+b$A52F DEFB $14,$2A,$AF,$68,$E5,$2D,$B3,$82
+ $A537 DEFB $68,$F1,$B3,$84,$68,$F1,$2F,$AF
+ $A53F DEFB $68,$F1,$2E,$2E
+
+; PRINT_PANEL_TEXT( "(Prof steps back" )
+b$A543 DEFM $12,$94,"(Prof steps back"
+
+; PRINT_BIG_PANEL( "FIZZ" )
+b$A555 DEFM $06,$98,"FIZZ"
+
+; MOVE_ENTITY( THE_PROFESSOR, ROOM_00 )
+b$A55B DEFB $06,$9C,$68,$F1,$58,$A5
+
+; PRINT_PANEL_TEXT( "into an energy beam!" )
+b$A561 DEFM $16,$94,"into an energy beam!"
+
+; SET_FLAG_BIT6( THE_PROFESSOR )
+b$A577 DEFB $04,$A8,$68,$F1
+
+; ON COMMAND: ANY_COMMAND
+b$A57B DEFB $02,$54
+
+; IF IS_HERE( LESLEY ) AND GREATER_THAN( 5, TBL08_$68 ) AND IS_HERE(
+; THE_PROFESSOR ) THEN
+b$A57D DEFB $0F,$2A,$AF,$68,$E5,$B4,$00,$05
+ $A585 DEFB $40,$68,$AF,$68,$F1,$2E,$2E
+
+; SET_VAR( TBL08_$68, 5 )
+b$A58C DEFB $06,$99,$40,$68,$00,$05
+
+; SCHEDULE_EVENT( THE_PROFESSOR, 0 )
+b$A592 DEFB $06,$92,$68,$F1,$00,$00
+
+; PRINT_DIALOGUE( "No! I'll shoot" )
+b$A598 DEFM $10,$95,"No! I'll shoot"
+
+; IF IS_HERE( LESLEY ) AND IS_HERE( THE_PROFESSOR ) THEN
+b$A5A8 DEFB $09,$2A,$AF,$68,$E5,$AF,$68,$F1
+ $A5B0 DEFB $2E
+
+; PRINT_BIG_PANEL( "BANG" )
+b$A5B1 DEFM $06,$98,"BANG"
+
+; PRINT_PANEL_TEXT( "Prof shoots Lesley!" )
+b$A5B7 DEFM $15,$94,"Prof shoots Lesley!"
+
+; PRINT_PANEL_TEXT( "{PLAYER} hesitates..." )
+b$A5CC DEFM $0F,$94,$91," hesitates",$FE,$05
+
+; PRINT_PANEL_TEXT( "Prof detonates the bomb" )
+b$A5DB DEFM $17,$94,"Prof detonates ",$FE,$03,"bomb"
+
+; PRINT_BIG_PANEL( "BOOM" )
+b$A5F2 DEFM $06,$98,"BOOM"
+
+; SET_GAME_MODE_1(  )
+b$A5F8 DEFB $02,$A0
+
+; ON COMMAND: Slot1=[TBL0B_$93] + Slot2=[A_RED_CARD | A_BLUE_CARD |
+; A_GREEN_CARD | A_YELLOW_CARD]
+b$A5FA DEFB $0D,$54,$50,$93,$02,$60,$DD,$60
+ $A602 DEFB $DE,$60,$DF,$60,$E0
+
+; IF NOT (IS_CARRIED( CMD_OBJ1 )) THEN
+b$A607 DEFB $05,$2A,$B2,$82,$2D
+
+; BLOCKING_POPUP( "What {WORD2}?" )
+b$A60C DEFM $08,$96,"Wh",$FE,$17,$8B,"?"
+
+; IF IS_HERE( THE_PROFESSOR ) THEN
+b$A614 DEFB $05,$2A,$AF,$68,$F1
+
+; MOVE_ENTITY( CMD_OBJ1, THE_PROFESSOR )
+b$A619 DEFB $05,$9C,$82,$68,$F1
+
+; PRINT_PANEL_TEXT( "Prof steals the {WORD2}" )
+b$A61E DEFM $11,$94,"Prof steals ",$FE,$03,$8B
+
+; IF ALWAYS THEN (continue)
+b$A62F DEFB $03,$2A,$2B
+
+; MOVE_ENTITY( CMD_OBJ1, ROOM_00 )
+b$A632 DEFB $05,$9C,$82,$58,$A5
+
+; PRINT_PANEL_TEXT( "{PLAYER} inserts the {WORD2}" )
+b$A637 DEFM $0F,$94,$91," inserts ",$FE,$03,$8B
+
+; ADD_VAR( TBL08_$68, 1 )
+b$A646 DEFB $06,$9A,$40,$68,$00,$01
+
+; PRINT_BIG_PANEL( "CLIK" )
+b$A64C DEFM $06,$98,"CLIK"
+
+; IF GREATER_THAN( 4, TBL08_$68 ) THEN
+b$A652 DEFB $07,$2A,$B4,$00,$04,$40,$68
+
+; SET_NORMAL_TIME(  )
+b$A659 DEFB $02,$AC
+
+; IF ALWAYS THEN
+b$A65B DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} defuses the bomb!" )
+b$A65D DEFM $13,$94,$91," defuses ",$FE,$03,"bomb!"
+
+; PRINT_DIALOGUE( "Shucks! It was nothing" )
+b$A670 DEFM $18,$95,"Shucks! It was nothing"
+
+; PRINT_BIG_PANEL( "THE" )
+b$A688 DEFM $05,$98,"THE"
+
+; PRINT_BIG_PANEL( "END" )
+b$A68D DEFM $05,$98,"END"
+
+; SET_GAME_MODE_1(  )
+b$A692 DEFB $02,$A0
+
+; ON COMMAND: Slot1=[TBL0B_$9D | TBL0B_$90] + Slot2=[A_TIME_BOMB!]
+b$A694 DEFB $09,$54,$50,$9D,$50,$90,$02,$60
+ $A69C DEFB $E1
+
+; PRINT_BIG_PANEL( "BANG" )
+b$A69D DEFM $06,$98,"BANG"
+
+; SET_GAME_MODE_1(  )
+b$A6A3 DEFB $02,$A0
+
+; Location (Room) block header
+b$A6A5 DEFM $02,"L"
+
+; Noun: "the power station"
+b$A6A7 DEFM $11,"N",$FE,$03,"power station"
+
+; Examine text: "Nothing special "
+b$A6B8 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A6BC DEFB $09,$57,$BC,$58,$BC,$00,$01,$BE
+ $A6C4 DEFB $C5
+
+; Record tag $57 (W)
+b$A6C5 DEFB $09,$57,$BC,$58,$BF,$00,$01,$C0
+ $A6CD DEFB $C4
+
+; Record tag $53 (S)
+b$A6CE DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A6D4 DEFM $02,"L"
+
+; Noun: "the power lab"
+b$A6D6 DEFM $0D,"N",$FE,$03,"power lab"
+
+; Examine text: "Nothing special "
+b$A6E3 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A6E7 DEFB $09,$57,$BC,$58,$BE,$00,$01,$C1
+ $A6EF DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$94] + Slot3=[PHOTO,PHOTOGRAPH] +
+; Slot4=[THE_PROFESSOR]
+b$A6F0 DEFB $09,$54,$50,$94,$03,$D2,$04,$68
+ $A6F8 DEFB $F1
+
+; IF NOT (IS_CARRIED( CMD_OBJ1 )) THEN
+b$A6F9 DEFB $05,$2A,$B2,$82,$2D
+
+; BLOCKING_POPUP( "{WORD1} what {WORD2}?" )
+b$A6FE DEFM $0A,$96,$8A," wh",$FE,$17,$8B,"?"
+
+; IF ALWAYS THEN
+b$A708 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s him the {WORD2}" )
+b$A70A DEFM $0E,$94,$91," ",$8A,"s him ",$FE,$03,$8B
+
+; SCHEDULE_EVENT( THE_PROFESSOR, 0 )
+b$A718 DEFB $06,$92,$68,$F1,$00,$00
+
+; MOVE_ENTITY( CMD_OBJ1, CUR_ROOM )
+b$A71E DEFB $04,$9C,$82,$85
+
+; PRINT_DIALOGUE( "I'll do an analysis" )
+b$A722 DEFM $04,$95,$FE,"!"
+
+; SET_FLAG_BIT6( TBL08_$56 )
+b$A726 DEFB $04,$A8,$40,$56
+
+; SET_FAST_TIME(  )
+b$A72A DEFB $02,$AB
+
+; SCHEDULE_EVENT( TBL08_$56, 10 )
+b$A72C DEFB $06,$92,$40,$56,$00,$0A
+
+; SET_NORMAL_TIME(  )
+b$A732 DEFB $02,$AC
+
+; SCHEDULE_EVENT( THE_PROFESSOR, 0 )
+b$A734 DEFB $06,$92,$68,$F1,$00,$00
+
+; IF ALWAYS THEN (continue)
+b$A73A DEFB $03,$2A,$2B
+
+; CLEAR_FLAG_BIT6( TBL08_$56 )
+b$A73D DEFB $04,$A7,$40,$56
+
+; SET_VAR( TBL08_$5A, 0 )
+b$A741 DEFB $06,$99,$40,$5A,$00,$00
+
+; IF NOT (EQUALS( CMD_OBJ1, A_PAIR_OF_GLOVES )) AND RANDOM_PCT( 30 ) THEN
+b$A747 DEFB $0B,$2A,$B3,$82,$60,$DA,$2D,$B9
+ $A74F DEFB $00,$1E,$2E
+
+; PRINT_DIALOGUE( "Radio active!" )
+b$A752 DEFM $0F,$95,"Radio active!"
+
+; SET_VAR( TBL08_$5A, 1 )
+b$A761 DEFB $06,$99,$40,$5A,$00,$01
+
+; IF NOT (EQUALS( CMD_OBJ1, A_PAIR_OF_GLOVES )) AND EQUALS( TBL08_$5A, 0 ) THEN
+b$A767 DEFB $0D,$2A,$B3,$82,$60,$DA,$2D,$B3
+ $A76F DEFB $40,$5A,$00,$00,$2E
+
+; PRINT_DIALOGUE( "Just {WORD2}" )
+b$A774 DEFM $08,$95,"Just ",$8B
+
+; IF EQUALS( CMD_OBJ1, A_PAIR_OF_GLOVES ) THEN
+b$A77C DEFB $06,$2A,$B3,$82,$60,$DA
+
+; PRINT_DIALOGUE( "My {WORD2}!" )
+b$A782 DEFM $07,$95,"My ",$8B,"!"
+
+; MOVE_ENTITY( A_PAIR_OF_GLOVES, THE_PROFESSOR )
+b$A789 DEFB $06,$9C,$60,$DA,$68,$F1
+
+; Location (Room) block header
+b$A78F DEFM $02,"L"
+
+; Noun: "the sewer"
+b$A791 DEFM $09,"N",$FE,$03,"sewer"
+
+; Record tag $57 (W)
+b$A79A DEFB $08,$57,$BC,$58,$C0,$00,$04,$BE
+
+; Record tag $57 (W)
+b$A7A2 DEFB $09,$57,$BC,$58,$C1,$00,$04,$C0
+ $A7AA DEFB $C3
+
+; Record tag $57 (W)
+b$A7AB DEFB $09,$57,$BC,$58,$C2,$00,$04,$BF
+ $A7B3 DEFB $C1
+
+; Record tag $57 (W)
+b$A7B4 DEFB $08,$57,$BC,$58,$BD,$00,$02,$C2
+
+; Location (Room) block header
+b$A7BC DEFM $02,"L"
+
+; Noun: "the sewer"
+b$A7BE DEFM $09,"N",$FE,$03,"sewer"
+
+; Record tag $57 (W)
+b$A7C7 DEFB $08,$57,$BC,$58,$BB,$00,$02,$C2
+
+; Record tag $57 (W)
+b$A7CF DEFB $08,$57,$BC,$58,$C1,$00,$03,$C0
+
+; Record tag $57 (W)
+b$A7D7 DEFB $0A,$57,$BC,$58,$C2,$00,$03,$BE
+ $A7DF DEFB $C3,$C1
+
+; Record tag $57 (W)
+b$A7E1 DEFB $08,$57,$BC,$58,$C3,$00,$03,$BF
+
+; Location (Room) block header
+b$A7E9 DEFM $02,"L"
+
+; Noun: "the sewer"
+b$A7EB DEFM $09,"N",$FE,$03,"sewer"
+
+; Record tag $57 (W)
+b$A7F4 DEFB $08,$57,$BC,$58,$C0,$00,$01,$C2
+
+; Record tag $57 (W)
+b$A7FC DEFB $0C,$57,$BC,$58,$C2,$00,$01,$BE
+ $A804 DEFB $C0,$C3,$BF,$C1
+
+; Location (Room) block header
+b$A808 DEFM $02,"L"
+
+; Noun: "the sewer"
+b$A80A DEFM $09,"N",$FE,$03,"sewer"
+
+; Record tag $57 (W)
+b$A813 DEFB $08,$57,$BC,$58,$C1,$00,$02,$BF
+
+; Record tag $57 (W)
+b$A81B DEFB $0D,$57,$BC,$58,$C3,$00,$02,$BE
+ $A823 DEFB $C0,$C3,$BF,$C1,$C2
+
+; Location (Room) block header
+b$A828 DEFM $02,"L"
+
+; Noun: "district station,district"
+b$A82A DEFM $1B,"Ndistrict station,district"
+
+; Record tag $57 (W)
+b$A845 DEFB $07,$57,$BD,$58,$A9,$00,$06
+
+; Record tag $57 (W)
+b$A84C DEFB $07,$57,$BD,$58,$B4,$00,$08
+
+; Record tag $57 (W)
+b$A853 DEFB $07,$57,$BD,$58,$BB,$00,$05
+
+; Record tag $57 (W)
+b$A85A DEFB $08,$57,$BC,$58,$C7,$00,$01,$BE
+
+; Record tag $57 (W)
+b$A862 DEFB $09,$57,$BC,$58,$C5,$00,$01,$C0
+ $A86A DEFB $C4
+
+; Record tag $53 (S)
+b$A86B DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A871 DEFM $02,"L"
+
+; Noun: "the health lab"
+b$A873 DEFM $0E,"N",$FE,$03,"health lab"
+
+; Examine text: "Nothing special "
+b$A881 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A885 DEFB $09,$57,$BC,$58,$C4,$00,$01,$C1
+ $A88D DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$94] + Slot3=[PHOTO,PHOTOGRAPH] +
+; Slot4=[THE_SCIENTIST]
+b$A88E DEFB $09,$54,$50,$94,$03,$D2,$04,$68
+ $A896 DEFB $E9
+
+; IF NOT (IS_CARRIED( CMD_OBJ1 )) THEN
+b$A897 DEFB $05,$2A,$B2,$82,$2D
+
+; BLOCKING_POPUP( "{WORD1} what {WORD2}?" )
+b$A89C DEFM $0A,$96,$8A," wh",$FE,$17,$8B,"?"
+
+; IF ALWAYS THEN
+b$A8A6 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} {WORD1}s him the {WORD2}" )
+b$A8A8 DEFM $0E,$94,$91," ",$8A,"s him ",$FE,$03,$8B
+
+; SCHEDULE_EVENT( THE_SCIENTIST, 0 )
+b$A8B6 DEFB $06,$92,$68,$E9,$00,$00
+
+; MOVE_ENTITY( CMD_OBJ1, CUR_ROOM )
+b$A8BC DEFB $04,$9C,$82,$85
+
+; PRINT_DIALOGUE( "I'll do an analysis" )
+b$A8C0 DEFM $04,$95,$FE,"!"
+
+; SET_FLAG_BIT6( TBL08_$56 )
+b$A8C4 DEFB $04,$A8,$40,$56
+
+; SET_FAST_TIME(  )
+b$A8C8 DEFB $02,$AB
+
+; SCHEDULE_EVENT( TBL08_$56, 10 )
+b$A8CA DEFB $06,$92,$40,$56,$00,$0A
+
+; SET_NORMAL_TIME(  )
+b$A8D0 DEFB $02,$AC
+
+; SCHEDULE_EVENT( THE_SCIENTIST, 0 )
+b$A8D2 DEFB $06,$92,$68,$E9,$00,$00
+
+; IF ALWAYS THEN (continue)
+b$A8D8 DEFB $03,$2A,$2B
+
+; CLEAR_FLAG_BIT6( TBL08_$56 )
+b$A8DB DEFB $04,$A7,$40,$56
+
+; IF NOT (EQUALS( CMD_OBJ1, A_PAIR_OF_GLOVES )) THEN
+b$A8DF DEFB $07,$2A,$B3,$82,$60,$DA,$2D
+
+; PRINT_DIALOGUE( "Nothing special " )
+b$A8E6 DEFM $04,$95,$FE," "
+
+; IF EQUALS( CMD_OBJ1, A_PAIR_OF_GLOVES ) THEN
+b$A8EA DEFB $06,$2A,$B3,$82,$60,$DA
+
+; PRINT_DIALOGUE( "Traces of explosive!" )
+b$A8F0 DEFM $16,$95,"Traces of explosive!"
+
+; Location (Room) block header
+b$A906 DEFM $02,"L"
+
+; Noun: "the warehouse"
+b$A908 DEFM $0D,"N",$FE,$03,"warehouse"
+
+; Record tag $57 (W)
+b$A915 DEFB $09,$57,$BC,$58,$C7,$00,$02,$C1
+ $A91D DEFB $C5
+
+; ON COMMAND: Slot1=[TBL0B_$98]
+b$A91E DEFB $04,$54,$50,$98
+
+; IF (EQUALS( CMD_OBJ1, THE_WAREHOUSE ) OR EQUALS( CMD_OBJ1, 0 )) AND NOT
+; (IS_CARRIED( A_VASE )) THEN
+b$A922 DEFB $10,$2A,$B3,$82,$58,$C6,$B3,$82
+ $A92A DEFB $00,$00,$2F,$B2,$60,$E2,$2D,$2E
+
+; PRINT_DIALOGUE( "A vase!" )
+b$A932 DEFM $09,$95,"A vase!"
+
+; MOVE_ENTITY( A_VASE, THE_WAREHOUSE )
+b$A93B DEFB $06,$9C,$60,$E2,$58,$C6
+
+; Location (Room) block header
+b$A941 DEFM $02,"L"
+
+; Noun: "the docks,dock"
+b$A943 DEFM $0E,"N",$FE,$03,"docks,dock"
+
+; Examine text: "Nothing special "
+b$A951 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A955 DEFB $09,$57,$BC,$58,$C6,$00,$02,$C0
+ $A95D DEFB $C4
+
+; Record tag $57 (W)
+b$A95E DEFB $08,$57,$BC,$58,$C4,$00,$02,$BF
+
+; Record tag $53 (S)
+b$A966 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A96C DEFM $02,"L"
+
+; Noun: "oxford gardens"
+b$A96E DEFM $10,"Noxford gardens"
+
+; Record tag $57 (W)
+b$A97E DEFB $09,$57,$BC,$58,$C9,$00,$01,$C4
+ $A986 DEFB $C1
+
+; Record tag $53 (S)
+b$A987 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A98D DEFM $02,"L"
+
+; Noun: "the director's"
+b$A98F DEFM $0E,"N",$FE,$03,"director's"
+
+; Examine text: "Nothing special "
+b$A99D DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A9A1 DEFB $09,$57,$BC,$58,$C8,$00,$01,$C5
+ $A9A9 DEFB $C0
+
+; Location (Room) block header
+b$A9AA DEFM $02,"L"
+
+; Noun: "brook court"
+b$A9AC DEFM $0D,"Nbrook court"
+
+; Record tag $57 (W)
+b$A9B9 DEFB $09,$57,$BC,$58,$CB,$00,$01,$C4
+ $A9C1 DEFB $C1
+
+; Record tag $53 (S)
+b$A9C2 DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$A9C8 DEFM $02,"L"
+
+; Noun: "the editor's"
+b$A9CA DEFM $0C,"N",$FE,$03,"editor's"
+
+; Examine text: "Nothing special "
+b$A9D6 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$A9DA DEFB $09,$57,$BC,$58,$CA,$00,$01,$C5
+ $A9E2 DEFB $C0
+
+; Location (Room) block header
+b$A9E3 DEFM $02,"L"
+
+; Noun: "smallman street"
+b$A9E5 DEFM $11,"Nsmallman street"
+
+; Record tag $57 (W)
+b$A9F6 DEFB $09,$57,$BC,$58,$CD,$00,$01,$C4
+ $A9FE DEFB $C1
+
+; Record tag $53 (S)
+b$A9FF DEFB $06,$53,$50,$90,$50,$8E
+
+; Location (Room) block header
+b$AA05 DEFM $02,"L"
+
+; Noun: "the professor's"
+b$AA07 DEFM $0F,"N",$FE,$03,"professor's"
+
+; Examine text: "Nothing special "
+b$AA16 DEFM $04,"X",$FE," "
+
+; Record tag $57 (W)
+b$AA1A DEFB $09,$57,$BC,$58,$CC,$00,$01,$C5
+ $AA22 DEFB $C0
+
+; Location (Room) block header
+b$AA23 DEFM $02,"L"
+
+; Noun: "the taxi"
+b$AA25 DEFM $08,"N",$FE,$03,"taxi"
+
+; Examine text: "GRAPHITTI! SIMON UN MIKE WOZ ERE"
+b$AA2D DEFM "\"XGRAPHITTI! SIMON UN MIKE WOZ ERE"
+
+; Location (Room) block header
+b$AA4F DEFM $02,"L"
+
+; Noun: "the train"
+b$AA51 DEFM $09,"N",$FE,$03,"train"
+
+; Examine text: "Nothing special "
+b$AA5A DEFM $04,"X",$FE," "
+
+; Record tag $4F (O)
+b$AA5E DEFB $02,$4F
+
+; Noun: "camera"
+b$AA60 DEFM $08,"Ncamera"
+
+; Display name: "*[TOK_$B2]`[TOK_$D1],a loaded camera"
+b$AA68 DEFM $16,"D*",$B2,$60,$D1,",",$FE,$06,"loaded camera"
+
+; Display name: "*[TOK_$B2]`[TOK_$D1]-,a camera"
+b$AA7E DEFM $10,"D*",$B2,$60,$D1,"-,",$FE,$06,"camera"
+
+; Examine text: "*[TOK_$B2]`[TOK_$D1],Loaded!"
+b$AA8E DEFM $0E,"X*",$B2,$60,$D1,",Loaded!"
+
+; Examine text: "*[TOK_$B2]`[TOK_$D1]-,Needs a film"
+b$AA9C DEFM $14,"X*",$B2,$60,$D1,"-,Needs ",$FE,$06,"film"
+
+; Record tag $4F (O)
+b$AAB0 DEFB $02,$4F
+
+; Noun: "film"
+b$AAB2 DEFM $06,"Nfilm"
+
+; Display name: "*[TOK_$B2]`[TOK_$D0]-,a film"
+b$AAB8 DEFM $0E,"D*",$B2,$60,$D0,"-,",$FE,$06,"film"
+
+; Examine text: "Just film"
+b$AAC6 DEFM $0B,"XJust film"
+
+; Record tag $4F (O)
+b$AAD1 DEFB $02,$4F
+
+; Noun: "photo,photograph"
+b$AAD3 DEFM $12,"Nphoto,photograph"
+
+; Record tag $4F (O)
+b$AAE5 DEFB $02,$4F
+
+; Noun: "money,coins,cash"
+b$AAE7 DEFM $12,"Nmoney,coins,cash"
+
+; Display name: "`{FLAG_$07} cash"
+b$AAF9 DEFM $0A,"D",$60,$FF,$07," cash"
+
+; Record tag $4F (O)
+b$AB03 DEFB $02,$4F
+
+; Noun: "book,books"
+b$AB05 DEFM $0C,"Nbook,books"
+
+; Display name: "an old book"
+b$AB11 DEFM $0D,"Dan old book"
+
+; Record tag $53 (S)
+b$AB1E DEFB $04,$53,$50,$99
+
+; Examine text: "*[TOK_$B2]`[TOK_$D4][TOK_$B3][TOK_$81]P[TOK_$99].,"Town
+; History"...old sewer...beneath Heath station!"
+b$AB22 DEFM "?X*",$B2,$60,$D4,$B3,$81,"P",$99,".,\"Town History\"...old sewer...beneath Heath station!"
+
+; Examine text: "*[TOK_$B2]`[TOK_$D4]-,"Town History""
+b$AB61 DEFM $16,"X*",$B2,$60,$D4,"-,\"Town History\""
+
+; Record tag $4F (O)
+b$AB77 DEFB $02,$4F
+
+; Noun: "sign,notice"
+b$AB79 DEFM $0D,"Nsign,notice"
+
+; Display name: "a sign"
+b$AB86 DEFM $08,"D",$FE,$06,"sign"
+
+; Record tag $53 (S)
+b$AB8E DEFB $06,$53,$50,$99,$50,$90
+
+; Record tag $4F (O)
+b$AB94 DEFB $02,$4F
+
+; Noun: "radio"
+b$AB96 DEFM $07,"Nradio"
+
+; Display name: "a police radio"
+b$AB9D DEFM $10,"D",$FE,$06,"police radio"
+
+; Examine text: "Recieve only"
+b$ABAD DEFM $0E,"XRecieve only"
+
+; Record tag $4F (O)
+b$ABBB DEFB $02,$4F
+
+; Noun: "painting,paintings"
+b$ABBD DEFM $14,"Npainting,paintings"
+
+; Display name: "a painting"
+b$ABD1 DEFM $0C,"D",$FE,$06,"painting"
+
+; Examine text: "*[TOK_$B3][TOK_$80][$00][$00],Van Duff"
+b$ABDD DEFM $10,"X*",$B3,$80,$00,$00,",Van Duff"
+
+; Examine text: "*[TOK_$B3][TOK_$80][TOK_$C7],Price - `10000"
+b$ABED DEFM $15,"X*",$B3,$80,$C7,",Price - ",$60,"10000"
+
+; Record tag $4F (O)
+b$AC02 DEFB $02,$4F
+
+; Noun: "wellies,boots"
+b$AC04 DEFM $0F,"Nwellies,boots"
+
+; Display name: "*[TOK_$B3]@g[$00][$00],a pair of wellies"
+b$AC13 DEFM $1A,"D*",$B3,"@g",$00,$00,",",$FE,$06,"pair of wellies"
+
+; Display name: "*[TOK_$B3]@g[TOK_$86],wellies (worn)"
+b$AC2D DEFM $16,"D*",$B3,"@g",$86,",wellies (worn)"
+
+; Examine text: "*[TOK_$B3][TOK_$80][$00][$00],Just rubber boots"
+b$AC43 DEFM $19,"X*",$B3,$80,$00,$00,",Just rubber boots"
+
+; Examine text: "*[TOK_$B3][TOK_$80][TOK_$C7],Dirty!"
+b$AC5C DEFM $0D,"X*",$B3,$80,$C7,",Dirty!"
+
+; Record tag $4F (O)
+b$AC69 DEFB $02,$4F
+
+; Noun: "cat"
+b$AC6B DEFM $05,"Ncat"
+
+; Display name: "a cat"
+b$AC70 DEFM $07,"D",$FE,$06,"cat"
+
+; Examine text: "It's agressive!"
+b$AC77 DEFM $11,"XIt's agressive!"
+
+; Record tag $4F (O)
+b$AC88 DEFB $02,$4F
+
+; Noun: "gloves"
+b$AC8A DEFM $08,"Ngloves"
+
+; Display name: "a pair of gloves"
+b$AC92 DEFM $12,"D",$FE,$06,"pair of gloves"
+
+; Examine text: "*[TOK_$B3][TOK_$80][$00][$00],Leather"
+b$ACA4 DEFM $0F,"X*",$B3,$80,$00,$00,",Leather"
+
+; Examine text: "*[TOK_$B3][TOK_$80][TOK_$C7],Dirty!"
+b$ACB3 DEFM $0D,"X*",$B3,$80,$C7,",Dirty!"
+
+; Record tag $4F (O)
+b$ACC0 DEFB $02,$4F
+
+; Noun: "magnet"
+b$ACC2 DEFM $08,"Nmagnet"
+
+; Display name: "a magnet"
+b$ACCA DEFM $0A,"D",$FE,$06,"magnet"
+
+; Examine text: "It's magnetic!"
+b$ACD4 DEFM $10,"XIt's magnetic!"
+
+; Record tag $4F (O)
+b$ACE4 DEFB $02,$4F
+
+; Noun: "pink tube,tube,speaker"
+b$ACE6 DEFM $18,"Npink tube,tube,speaker"
+
+; Display name: "a pink tube"
+b$ACFE DEFM $0D,"D",$FE,$06,"pink tube"
+
+; Examine text: "*[TOK_$B3][TOK_$80][$00][$00],Small and pretty"
+b$AD0B DEFM $16,"X*",$B3,$80,$00,$00,",Small ",$FE,$19,"pretty"
+
+; Examine text: "*[TOK_$B3][TOK_$80][TOK_$C7],A speaker!"
+b$AD21 DEFM $11,"X*",$B3,$80,$C7,",A speaker!"
+
+; Record tag $4F (O)
+b$AD32 DEFB $02,$4F
+
+; Noun: "red card"
+b$AD34 DEFM $0A,"Nred card"
+
+; Display name: "a red card"
+b$AD3E DEFM $0C,"D",$FE,$06,"red card"
+
+; Record tag $4F (O)
+b$AD4A DEFB $02,$4F
+
+; Noun: "blue card"
+b$AD4C DEFM $0B,"Nblue card"
+
+; Display name: "a blue card"
+b$AD57 DEFM $0D,"D",$FE,$06,"blue card"
+
+; Record tag $4F (O)
+b$AD64 DEFB $02,$4F
+
+; Noun: "green card"
+b$AD66 DEFM $0C,"Ngreen card"
+
+; Display name: "a green card"
+b$AD72 DEFM $0E,"D",$FE,$06,"green card"
+
+; Record tag $4F (O)
+b$AD80 DEFB $02,$4F
+
+; Noun: "yellow card"
+b$AD82 DEFM $0D,"Nyellow card"
+
+; Display name: "a yellow card"
+b$AD8F DEFM $0F,"D",$FE,$06,"yellow card"
+
+; Record tag $4F (O)
+b$AD9E DEFB $02,$4F
+
+; Noun: "bomb,slot,slots"
+b$ADA0 DEFM $11,"Nbomb,slot,slots"
+
+; Display name: "a time bomb!"
+b$ADB1 DEFM $0E,"D",$FE,$06,"time bomb!"
+
+; Examine text: "Four narrow slots"
+b$ADBF DEFM $13,"XFour narrow slots"
+
+; Record tag $4F (O)
+b$ADD2 DEFB $02,$4F
+
+; Noun: "vase"
+b$ADD4 DEFM $06,"Nvase"
+
+; Display name: "a vase"
+b$ADDA DEFM $08,"D",$FE,$06,"vase"
+
+; Examine text: "looks ancient"
+b$ADE2 DEFM $0F,"Xlooks ancient"
+
+; Character block header
 b$ADF1 DEFM $02,"C"
- $ADF3 DEFM $07,"Nkevin"
- $ADFA DEFM $07,"DKEVIN"
- $AE01 DEFM $10,"XA weedy person"
- $AE11 DEFB $09,$54,$50,$91,$50,$95,$02,$60,$D0
- $AE1A DEFM $06,"*",$B3,$86,"h",$E3
- $AE20 DEFM $11,$94,$91," eyes up his ",$8B
- $AE31 DEFM $11,$95,"No! It'll break"
- $AE42 DEFB $06,$54,$50,$94,$50,$93
- $AE48 DEFM $10,"*",$B3,$86,"h",$E3,$B3,$82,$60,$D0,$B3,$84,$60,$D0,"/."
- $AE58 DEFM $12,$95,"NO! I'LL LOSE IT"
- $AE6A DEFB $09,$54,$50,$9D,$03,$D3,$04,$60
- $AE72 DEFB $D0
- $AE73 DEFM $06,"*",$B3,$86,"h",$E3
- $AE79 DEFM $10,$94,$91," swings his ",$8D
- $AE89 DEFM $11,$95,"@No, better not"
- $AE9A DEFM $06,"Kkwah"
- $AEA0 DEFM $06,"*",$B3,$86,"h",$E4
- $AEA6 DEFM $03,$A7,$86
- $AEA9 DEFM $06,$98,"KWAH"
- $AEAF DEFM $05,$9C,"h",$E3,$85
- $AEB4 DEFM $05,$9C,$86,"X",$A5
- $AEB9 DEFM $06,$99,"@Vh",$E3
- $AEBF DEFM $10,$94,"Kevin returns!"
- $AECF DEFM $0C,"*",$B3,$86,"h",$E3,$B3,"@X",$00,$00,"."
- $AEDB DEFM $06,$98,"PHUT"
- $AEE1 DEFM $14,$94,"Not enough energy!"
- $AEF5 DEFM $06,"*",$B3,$86,"h",$E3
- $AEFB DEFM $03,$A7,$86
- $AEFE DEFM $06,$98,"KWAH"
- $AF04 DEFM $05,$9C,"h",$E4,$85
- $AF09 DEFM $05,$9C,$86,"X",$A5
- $AF0E DEFM $06,$99,"@Vh",$E4
- $AF14 DEFM $12,$94,"Redhawk is here!"
- $AF26 DEFM $02,"C"
- $AF28 DEFM $09,"Nredhawk"
- $AF31 DEFM $09,"DREDHAWK"
- $AF3A DEFM $0E,"XA meg",$FE,$06,"human"
- $AF48 DEFM $02,"C"
- $AF4A DEFM $08,"Nlesley"
- $AF52 DEFM $08,"DLesley"
- $AF5A DEFB $0E,$54,$50,$94,$50,$95,$02,$60
- $AF62 DEFB $DC,$03,$D2,$04,$68,$E5
- $AF68 DEFM $09,"*",$B2,$60,$DC,$AF,"h",$E5,"."
- $AF71 DEFM $06,$9C,$60,$DC,"h",$E5
- $AF77 DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
- $AF82 DEFM $06,$94,$40,$8C," ",$8D
- $AF88 DEFM $06,$92,"h",$E5,$00,$00
- $AF8E DEFM $16,$95,"A handbag siren! Ta!"
- $AFA4 DEFM $02,"C"
- $AFA6 DEFM $0A,"N",$FE,$03,"editor"
- $AFB0 DEFM $0A,"D",$FE,$03,"editor"
- $AFBA DEFM $06,"Kfilm"
- $AFC0 DEFM $06,$92,"h",$E6,$00,$00
- $AFC6 DEFM $10,"*",$B3,"@_",$00,$01,$AF,"h",$E3,$B2,$60,$D1,"-.."
- $AFD6 DEFM $16,$94,$91," gives Kevin ",$FE,$06,"film"
- $AFEC DEFM $19,$95,"Get me some good photos"
- $B005 DEFM $06,$9C,$60,$D1,"h",$E3
- $B00B DEFM $0D,"Kmoney,wages"
- $B018 DEFM $06,$92,"h",$E6,$00,$00
- $B01E DEFM $0B,"*",$B3,"@_",$00,$01,$AF,"h",$E3,"."
- $B029 DEFM $15,$95,"Give me some photos"
- $B03E DEFB $0E,$54,$50,$94,$02,$60,$D1,$60
- $B046 DEFB $D2,$03,$D2,$04,$68,$E6
- $B04C DEFM $13,"*",$AF,"h",$E3,$B2,$60,$D1,$AF,"h",$E6,$B3,"@c",$00,$00,"..."
- $B05F DEFM $06,$92,"h",$E6,$00,$00
- $B065 DEFM $0C,$95,"Worthless!"
- $B071 DEFM $0D,"*",$AF,"h",$E3,$B2,$60,$D1,$AF,"h",$E6,".."
- $B07E DEFM $15,$94,$91," hands over ",$FE,$03,"film"
- $B093 DEFM $06,$92,"h",$E6,$00,$00
- $B099 DEFM $09,$95,"Scoops!"
- $B0A2 DEFM $0D,$94,$28,$91," pays ",$60,$FF,$0D
- $B0AF DEFM $16,$94,$40,$FE,$19,"issues ",$FE,$06,"new film"
- $B0C5 DEFM $06,$9C,$60,$D3,"h",$E3
- $B0CB DEFM $06,$9A,"@]@c"
- $B0D1 DEFM $06,$99,"@c",$00,$00
- $B0D7 DEFM $02,"C"
- $B0D9 DEFM $0D,"N",$FE,$03,"policeman"
- $B0E6 DEFM $0D,"D",$FE,$06,"policeman"
- $B0F3 DEFM $07,"XSmart"
- $B0FA DEFM $02,"C"
- $B0FC DEFM $0C,"N",$FE,$03,"director"
- $B108 DEFM $0C,"D",$FE,$03,"director"
- $B114 DEFM $06,"Kbomb"
- $B11A DEFM $06,$92,"h",$E8,$00,$00
- $B120 DEFM $0A,$95,"Rubbish!"
- $B12A DEFM $06,$92,"h",$F1,$00,$00
- $B130 DEFM $0F,$95,"No bombs here"
- $B13F DEFM $02,"C"
- $B141 DEFM $0D,"N",$FE,$03,"scientist"
- $B14E DEFM $0D,"D",$FE,$03,"scientist"
- $B15B DEFM $02,"C"
- $B15D DEFM $0B,"N",$FE,$03,"curator"
- $B168 DEFM $0B,"D",$FE,$03,"curator"
- $B173 DEFM $02,"C"
- $B175 DEFM $07,"Nfusor"
- $B17C DEFM $1C,"D*",$BB,"h",$EB,",Fusor stealing jewels"
- $B198 DEFM $0D,"D*",$BB,"h",$EB,"-,Fusor"
- $B1A5 DEFM $06,"SP",$97,"P",$98
- $B1AB DEFB $02,$54
- $B1AD DEFM $0E,"*",$AF,"h",$EB,$B3,"@g",$86,$BB,"h",$EB,".."
- $B1BB DEFM $05,$98,"ZAP"
- $B1C0 DEFM $0D,$94,$28,$91," is saved"
- $B1CD DEFM $0D,$94,"@by ",$FE,$03,"boots"
- $B1DA DEFM $06,$92,"h",$EB,$00,$00
- $B1E0 DEFM $08,$95,"Blast!"
- $B1E8 DEFM $03,$A8,$86
- $B1EB DEFM $09,"*",$AF,"h",$EB,$BB,"h",$EB,"."
- $B1F4 DEFM $06,$92,"h",$EB,$00,$00
- $B1FA DEFM $06,$95,"Grrr"
- $B200 DEFM $05,$99,"@Y",$86
- $B205 DEFM $14,$94,"A lightening bolt!"
- $B219 DEFM $05,$98,"ZAP"
- $B21E DEFM $02,$A0
- $B220 DEFM $02,"C"
- $B222 DEFM $08,"Ntechno"
- $B22A DEFM $1C,"D*",$BB,"h",$EC,",Techno robbing ",$FE,$03,"bank"
- $B246 DEFM $0E,"D*",$BB,"h",$EC,"-,Techno"
- $B254 DEFM $06,"SP",$97,"P",$98
- $B25A DEFB $0F,$54,$50,$95,$50,$94,$02,$60
- $B262 DEFB $DB,$03,$D2,$D4,$04,$68,$EC
- $B269 DEFM $0D,"*",$AF,"h",$EC,$B2,$60,$DB,$BB,"h",$EC,".."
- $B276 DEFM $06,$98,"DING"
- $B27C DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
- $B287 DEFM $06,$94,$40,$8C," ",$8D
- $B28D DEFM $06,$92,"h",$EC,$00,$00
- $B293 DEFM $0B,$95,"Nooo oo o"
- $B29E DEFM $12,$94,$91," is immobilised"
- $B2B0 DEFM $05,$9C,$60,$DB,$85
- $B2B5 DEFM $03,$A8,$86
- $B2B8 DEFB $02,$54
- $B2BA DEFM $09,"*",$AF,"h",$EC,$BB,"h",$EC,"."
- $B2C3 DEFM $06,$92,"h",$EC,$00,$00
- $B2C9 DEFM $15,$95,"E",$FE,$17,"photons! Sucker!"
- $B2DE DEFM $05,$99,"@Y",$86
- $B2E3 DEFM $0B,$94,$91," fires",$FE,$05
- $B2EE DEFM $06,$98,"FIZZ"
- $B2F4 DEFM $02,$A0
- $B2F6 DEFM $02,"C"
- $B2F8 DEFM $07,"N",$FE,$03,"rat"
- $B2FF DEFM $16,"D*",$BB,"h",$ED,",The R",$FE,$17,"stealing"
- $B315 DEFM $0F,"D*",$BB,"h",$ED,"-,The R",$FE,$17
- $B324 DEFM $06,"SP",$97,"P",$98
- $B32A DEFB $02,$54
- $B32C DEFM $0D,"*",$AF,$60,$D9,$AF,"h",$ED,$BB,"h",$ED,".."
- $B339 DEFM $06,$92,"h",$ED,$00,$00
- $B33F DEFM $15,$95,"Aagh! Nasty catsies"
- $B354 DEFM $0E,$94,$91," surrenders"
- $B362 DEFM $03,$A8,$86
- $B365 DEFM $09,"*",$AF,"h",$ED,$BB,"h",$ED,"."
- $B36E DEFM $06,$92,"h",$ED,$00,$00
- $B374 DEFM $05,$99,"@Y",$86
- $B379 DEFM $19,$94,"Hundreds of rats appear"
- $B392 DEFM $08,$95,"Gnaws!"
- $B39A DEFM $06,$98,"NASH"
- $B3A0 DEFM $06,$98,"GNAW"
- $B3A6 DEFM $02,$A0
- $B3A8 DEFM $02,"C"
- $B3AA DEFM $08,"Nmerlin"
- $B3B2 DEFM $16,"D*",$BB,"h",$EE,",Merlin, robbing"
- $B3C8 DEFM $0E,"D*",$BB,"h",$EE,"-,Merlin"
- $B3D6 DEFM $06,"SP",$97,"P",$98
- $B3DC DEFM $06,"Kkwah"
- $B3E2 DEFM $0A,"*+",$AF,"h",$EE,$BB,"h",$EE,"."
- $B3EC DEFM $06,$94,$28,$91,$FE,$1B
- $B3F2 DEFM $1C,$94,$40,$FE,$03,"spell's target has gone"
- $B40E DEFM $06,$92,"h",$EE,$00,$00
- $B414 DEFM $15,$94,"it affects ",$FE,$03,"caster"
- $B429 DEFM $08,$95,"Oh n",$FE,$05
- $B431 DEFM $03,$A8,$86
- $B434 DEFB $04,$54,$50,$9E
- $B438 DEFM $09,"*",$AF,"h",$EE,$BB,"h",$EE,"."
- $B441 DEFM $08,$95,"Uhh! ",$8E
- $B449 DEFM $03,$A6,$86
- $B44C DEFB $02,$54
- $B44E DEFM $09,"*",$AF,"h",$EE,$BB,"h",$EE,"."
- $B457 DEFM $06,$92,"h",$EE,$00,$00
- $B45D DEFM $11,$94,$91," casts ",$FE,$06,"spell"
- $B46E DEFM $17,$95,"I comm",$FE,$19,"you",$FE,$05,"be still"
- $B485 DEFM $06,$92,"h",$EE,$00,$01
- $B48B DEFM $05,$99,"@Y",$86
- $B490 DEFM $06,$95,"Die!"
- $B496 DEFM $06,$98,"ARGH"
- $B49C DEFM $02,$A0
- $B49E DEFM $02,"C"
- $B4A0 DEFM $0A,"N",$FE,$03,"mugger"
- $B4AA DEFM $0B,"D",$FE,$06,"mugger!"
- $B4B5 DEFM $08,"X",$FE,$08,"mean"
- $B4BD DEFM $06,"SP",$97,"P",$98
- $B4C3 DEFM $02,"C"
- $B4C5 DEFM $0D,"N",$FE,$03,"librarian"
- $B4D2 DEFM $0D,"D",$FE,$03,"librarian"
- $B4DF DEFM "FKlesley,curator,scientist,station,street,vase,rat,techno,fusor,m"
- $B520 DEFM "erlin"
- $B525 DEFM $06,$92,"h",$F0,$00,$00
- $B52B DEFM $1D,$95,"Sorry! Can't help you there"
- $B548 DEFM $10,"Keditor,trumpet"
- $B558 DEFM $06,$92,"h",$F0,$00,$00
- $B55E DEFM $17,$95,$FE,$03,"editor",$FE,$05,"brook Court"
- $B575 DEFM $10,"Kprofessor,prof"
- $B585 DEFM $06,$92,"h",$F0,$00,$00
- $B58B DEFM $17,$95,"Prof",$FE,$05,"smallman Street"
- $B5A2 DEFM $10,"Kpower,director"
- $B5B2 DEFM $06,$92,"h",$F0,$00,$00
- $B5B8 DEFM $1C,$95,$FE,$03,"director",$FE,$05,"oxford Gardens"
- $B5D4 DEFM $02,"C"
- $B5D6 DEFM $12,"N",$FE,$03,"prof,professor"
- $B5E8 DEFM $0D,"D",$FE,$03,"professor"
- $B5F5 DEFM $02,"C"
- $B5F7 DEFM $02,"C"
- $B5F9 DEFM $02,"C"
- $B5FB DEFM $02,"C"
- $B5FD DEFM $02,"C"
 
-; Data table 0F - Logic for timed actions
+; Noun: "kevin"
+b$ADF3 DEFM $07,"Nkevin"
+
+; Display name: "KEVIN"
+b$ADFA DEFM $07,"DKEVIN"
+
+; Examine text: "A weedy person"
+b$AE01 DEFM $10,"XA weedy person"
+
+; ON COMMAND: Slot1=[TBL0B_$91 | TBL0B_$95] + Slot2=[CAMERA]
+b$AE11 DEFB $09,$54,$50,$91,$50,$95,$02,$60
+ $AE19 DEFB $D0
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) THEN
+b$AE1A DEFB $06,$2A,$B3,$86,$68,$E3
+
+; PRINT_PANEL_TEXT( "{PLAYER} eyes up his {WORD2}" )
+b$AE20 DEFM $11,$94,$91," eyes up his ",$8B
+
+; PRINT_DIALOGUE( "No! It'll break" )
+b$AE31 DEFM $11,$95,"No! It'll break"
+
+; ON COMMAND: Slot1=[TBL0B_$94 | TBL0B_$93]
+b$AE42 DEFB $06,$54,$50,$94,$50,$93
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) AND (EQUALS( CMD_OBJ1, CAMERA ) OR EQUALS(
+; CMD_OBJ2, CAMERA )) THEN
+b$AE48 DEFB $10,$2A,$B3,$86,$68,$E3,$B3,$82
+ $AE50 DEFB $60,$D0,$B3,$84,$60,$D0,$2F,$2E
+
+; PRINT_DIALOGUE( "NO! I'LL LOSE IT" )
+b$AE58 DEFM $12,$95,"NO! I'LL LOSE IT"
+
+; ON COMMAND: Slot1=[TBL0B_$9D] + Slot3=[MONEY,COINS,CASH] + Slot4=[CAMERA]
+b$AE6A DEFB $09,$54,$50,$9D,$03,$D3,$04,$60
+ $AE72 DEFB $D0
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) THEN
+b$AE73 DEFB $06,$2A,$B3,$86,$68,$E3
+
+; PRINT_PANEL_TEXT( "{PLAYER} swings his {WORD4}" )
+b$AE79 DEFM $10,$94,$91," swings his ",$8D
+
+; PRINT_DIALOGUE( "@No, better not" )
+b$AE89 DEFM $11,$95,"@No, better not"
+
+; Record tag $4B (K)
+b$AE9A DEFB $06,$4B,$6B,$77,$61,$68
+
+; IF EQUALS( CUR_PLAYER, REDHAWK ) THEN
+b$AEA0 DEFB $06,$2A,$B3,$86,$68,$E4
+
+; CLEAR_FLAG_BIT6( CUR_PLAYER )
+b$AEA6 DEFB $03,$A7,$86
+
+; PRINT_BIG_PANEL( "KWAH" )
+b$AEA9 DEFM $06,$98,"KWAH"
+
+; MOVE_ENTITY( KEVIN, CUR_ROOM )
+b$AEAF DEFB $05,$9C,$68,$E3,$85
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$AEB4 DEFB $05,$9C,$86,$58,$A5
+
+; SET_VAR( TBL08_$56, KEVIN )
+b$AEB9 DEFB $06,$99,$40,$56,$68,$E3
+
+; PRINT_PANEL_TEXT( "Kevin returns!" )
+b$AEBF DEFM $10,$94,"Kevin returns!"
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) AND EQUALS( TBL08_$58, 0 ) THEN
+b$AECF DEFB $0C,$2A,$B3,$86,$68,$E3,$B3,$40
+ $AED7 DEFB $58,$00,$00,$2E
+
+; PRINT_BIG_PANEL( "PHUT" )
+b$AEDB DEFM $06,$98,"PHUT"
+
+; PRINT_PANEL_TEXT( "Not enough energy!" )
+b$AEE1 DEFM $14,$94,"Not enough energy!"
+
+; IF EQUALS( CUR_PLAYER, KEVIN ) THEN
+b$AEF5 DEFB $06,$2A,$B3,$86,$68,$E3
+
+; CLEAR_FLAG_BIT6( CUR_PLAYER )
+b$AEFB DEFB $03,$A7,$86
+
+; PRINT_BIG_PANEL( "KWAH" )
+b$AEFE DEFM $06,$98,"KWAH"
+
+; MOVE_ENTITY( REDHAWK, CUR_ROOM )
+b$AF04 DEFB $05,$9C,$68,$E4,$85
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$AF09 DEFB $05,$9C,$86,$58,$A5
+
+; SET_VAR( TBL08_$56, REDHAWK )
+b$AF0E DEFB $06,$99,$40,$56,$68,$E4
+
+; PRINT_PANEL_TEXT( "Redhawk is here!" )
+b$AF14 DEFM $12,$94,"Redhawk is here!"
+
+; Character block header
+b$AF26 DEFM $02,"C"
+
+; Noun: "redhawk"
+b$AF28 DEFM $09,"Nredhawk"
+
+; Display name: "REDHAWK"
+b$AF31 DEFM $09,"DREDHAWK"
+
+; Examine text: "A mega human"
+b$AF3A DEFM $0E,"XA meg",$FE,$06,"human"
+
+; Character block header
+b$AF48 DEFM $02,"C"
+
+; Noun: "lesley"
+b$AF4A DEFM $08,"Nlesley"
+
+; Display name: "Lesley"
+b$AF52 DEFM $08,"DLesley"
+
+; ON COMMAND: Slot1=[TBL0B_$94 | TBL0B_$95] + Slot2=[A_PINK_TUBE] +
+; Slot3=[PHOTO,PHOTOGRAPH] + Slot4=[LESLEY]
+b$AF5A DEFB $0E,$54,$50,$94,$50,$95,$02,$60
+ $AF62 DEFB $DC,$03,$D2,$04,$68,$E5
+
+; IF IS_CARRIED( A_PINK_TUBE ) AND IS_HERE( LESLEY ) THEN
+b$AF68 DEFB $09,$2A,$B2,$60,$DC,$AF,$68,$E5
+ $AF70 DEFB $2E
+
+; MOVE_ENTITY( A_PINK_TUBE, LESLEY )
+b$AF71 DEFB $06,$9C,$60,$DC,$68,$E5
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s the {WORD2}" )
+b$AF77 DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
+
+; PRINT_PANEL_TEXT( "@{WORD3} {WORD4}" )
+b$AF82 DEFM $06,$94,"@",$8C," ",$8D
+
+; SCHEDULE_EVENT( LESLEY, 0 )
+b$AF88 DEFB $06,$92,$68,$E5,$00,$00
+
+; PRINT_DIALOGUE( "A handbag siren! Ta!" )
+b$AF8E DEFM $16,$95,"A handbag siren! Ta!"
+
+; Character block header
+b$AFA4 DEFM $02,"C"
+
+; Noun: "the editor"
+b$AFA6 DEFM $0A,"N",$FE,$03,"editor"
+
+; Display name: "the editor"
+b$AFB0 DEFM $0A,"D",$FE,$03,"editor"
+
+; Record tag $4B (K)
+b$AFBA DEFB $06,$4B,$66,$69,$6C,$6D
+
+; SCHEDULE_EVENT( THE_EDITOR, 0 )
+b$AFC0 DEFB $06,$92,$68,$E6,$00,$00
+
+; IF EQUALS( TBL08_$5F, 1 ) AND IS_HERE( KEVIN ) AND NOT (IS_CARRIED( FILM ))
+; THEN
+b$AFC6 DEFB $10,$2A,$B3,$40,$5F,$00,$01,$AF
+ $AFCE DEFB $68,$E3,$B2,$60,$D1,$2D,$2E,$2E
+
+; PRINT_PANEL_TEXT( "{PLAYER} gives Kevin a film" )
+b$AFD6 DEFM $16,$94,$91," gives Kevin ",$FE,$06,"film"
+
+; PRINT_DIALOGUE( "Get me some good photos" )
+b$AFEC DEFM $19,$95,"Get me some good photos"
+
+; MOVE_ENTITY( FILM, KEVIN )
+b$B005 DEFB $06,$9C,$60,$D1,$68,$E3
+
+; Record tag $4B (K)
+b$B00B DEFB $0D,$4B,$6D,$6F,$6E,$65,$79,$2C
+ $B013 DEFB $77,$61,$67,$65,$73
+
+; SCHEDULE_EVENT( THE_EDITOR, 0 )
+b$B018 DEFB $06,$92,$68,$E6,$00,$00
+
+; IF EQUALS( TBL08_$5F, 1 ) AND IS_HERE( KEVIN ) THEN
+b$B01E DEFB $0B,$2A,$B3,$40,$5F,$00,$01,$AF
+ $B026 DEFB $68,$E3,$2E
+
+; PRINT_DIALOGUE( "Give me some photos" )
+b$B029 DEFM $15,$95,"Give me some photos"
+
+; ON COMMAND: Slot1=[TBL0B_$94] + Slot2=[FILM | PHOTO,PHOTOGRAPH] +
+; Slot3=[PHOTO,PHOTOGRAPH] + Slot4=[THE_EDITOR]
+b$B03E DEFB $0E,$54,$50,$94,$02,$60,$D1,$60
+ $B046 DEFB $D2,$03,$D2,$04,$68,$E6
+
+; IF IS_HERE( KEVIN ) AND IS_CARRIED( FILM ) AND IS_HERE( THE_EDITOR ) AND
+; EQUALS( TBL08_$63, 0 ) THEN
+b$B04C DEFB $13,$2A,$AF,$68,$E3,$B2,$60,$D1
+ $B054 DEFB $AF,$68,$E6,$B3,$40,$63,$00,$00
+ $B05C DEFB $2E,$2E,$2E
+
+; SCHEDULE_EVENT( THE_EDITOR, 0 )
+b$B05F DEFB $06,$92,$68,$E6,$00,$00
+
+; PRINT_DIALOGUE( "Worthless!" )
+b$B065 DEFM $0C,$95,"Worthless!"
+
+; IF IS_HERE( KEVIN ) AND IS_CARRIED( FILM ) AND IS_HERE( THE_EDITOR ) THEN
+b$B071 DEFB $0D,$2A,$AF,$68,$E3,$B2,$60,$D1
+ $B079 DEFB $AF,$68,$E6,$2E,$2E
+
+; PRINT_PANEL_TEXT( "{PLAYER} hands over the film" )
+b$B07E DEFM $15,$94,$91," hands over ",$FE,$03,"film"
+
+; SCHEDULE_EVENT( THE_EDITOR, 0 )
+b$B093 DEFB $06,$92,$68,$E6,$00,$00
+
+; PRINT_DIALOGUE( "Scoops!" )
+b$B099 DEFM $09,$95,"Scoops!"
+
+; PRINT_PANEL_TEXT( "({PLAYER} pays `{FLAG_$0D}" )
+b$B0A2 DEFM $0D,$94,"(",$91," pays ",$60,$FF,$0D
+
+; PRINT_PANEL_TEXT( "@and issues a new film" )
+b$B0AF DEFM $16,$94,"@",$FE,$19,"issues ",$FE,$06,"new film"
+
+; MOVE_ENTITY( MONEY,COINS,CASH, KEVIN )
+b$B0C5 DEFB $06,$9C,$60,$D3,$68,$E3
+
+; ADD_VAR( TBL08_$5D, TBL08_$63 )
+b$B0CB DEFB $06,$9A,$40,$5D,$40,$63
+
+; SET_VAR( TBL08_$63, 0 )
+b$B0D1 DEFB $06,$99,$40,$63,$00,$00
+
+; Character block header
+b$B0D7 DEFM $02,"C"
+
+; Noun: "the policeman"
+b$B0D9 DEFM $0D,"N",$FE,$03,"policeman"
+
+; Display name: "a policeman"
+b$B0E6 DEFM $0D,"D",$FE,$06,"policeman"
+
+; Examine text: "Smart"
+b$B0F3 DEFM $07,"XSmart"
+
+; Character block header
+b$B0FA DEFM $02,"C"
+
+; Noun: "the director"
+b$B0FC DEFM $0C,"N",$FE,$03,"director"
+
+; Display name: "the director"
+b$B108 DEFM $0C,"D",$FE,$03,"director"
+
+; Record tag $4B (K)
+b$B114 DEFB $06,$4B,$62,$6F,$6D,$62
+
+; SCHEDULE_EVENT( THE_DIRECTOR, 0 )
+b$B11A DEFB $06,$92,$68,$E8,$00,$00
+
+; PRINT_DIALOGUE( "Rubbish!" )
+b$B120 DEFM $0A,$95,"Rubbish!"
+
+; SCHEDULE_EVENT( THE_PROFESSOR, 0 )
+b$B12A DEFB $06,$92,$68,$F1,$00,$00
+
+; PRINT_DIALOGUE( "No bombs here" )
+b$B130 DEFM $0F,$95,"No bombs here"
+
+; Character block header
+b$B13F DEFM $02,"C"
+
+; Noun: "the scientist"
+b$B141 DEFM $0D,"N",$FE,$03,"scientist"
+
+; Display name: "the scientist"
+b$B14E DEFM $0D,"D",$FE,$03,"scientist"
+
+; Character block header
+b$B15B DEFM $02,"C"
+
+; Noun: "the curator"
+b$B15D DEFM $0B,"N",$FE,$03,"curator"
+
+; Display name: "the curator"
+b$B168 DEFM $0B,"D",$FE,$03,"curator"
+
+; Character block header
+b$B173 DEFM $02,"C"
+
+; Noun: "fusor"
+b$B175 DEFM $07,"Nfusor"
+
+; Display name: "*[TOK_$BB]h[TOK_$EB],Fusor stealing jewels"
+b$B17C DEFM $1C,"D*",$BB,"h",$EB,",Fusor stealing jewels"
+
+; Display name: "*[TOK_$BB]h[TOK_$EB]-,Fusor"
+b$B198 DEFM $0D,"D*",$BB,"h",$EB,"-,Fusor"
+
+; Record tag $53 (S)
+b$B1A5 DEFB $06,$53,$50,$97,$50,$98
+
+; ON COMMAND: ANY_COMMAND
+b$B1AB DEFB $02,$54
+
+; IF IS_HERE( FUSOR ) AND EQUALS( TBL08_$67, CUR_PLAYER ) AND IS_CHAR_ACTIVE(
+; FUSOR ) THEN
+b$B1AD DEFB $0E,$2A,$AF,$68,$EB,$B3,$40,$67
+ $B1B5 DEFB $86,$BB,$68,$EB,$2E,$2E
+
+; PRINT_BIG_PANEL( "ZAP" )
+b$B1BB DEFM $05,$98,"ZAP"
+
+; PRINT_PANEL_TEXT( "({PLAYER} is saved" )
+b$B1C0 DEFM $0D,$94,"(",$91," is saved"
+
+; PRINT_PANEL_TEXT( "@by the boots" )
+b$B1CD DEFM $0D,$94,"@by ",$FE,$03,"boots"
+
+; SCHEDULE_EVENT( FUSOR, 0 )
+b$B1DA DEFB $06,$92,$68,$EB,$00,$00
+
+; PRINT_DIALOGUE( "Blast!" )
+b$B1E0 DEFM $08,$95,"Blast!"
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$B1E8 DEFB $03,$A8,$86
+
+; IF IS_HERE( FUSOR ) AND IS_CHAR_ACTIVE( FUSOR ) THEN
+b$B1EB DEFB $09,$2A,$AF,$68,$EB,$BB,$68,$EB
+ $B1F3 DEFB $2E
+
+; SCHEDULE_EVENT( FUSOR, 0 )
+b$B1F4 DEFB $06,$92,$68,$EB,$00,$00
+
+; PRINT_DIALOGUE( "Grrr" )
+b$B1FA DEFM $06,$95,"Grrr"
+
+; SET_VAR( TBL08_$59, CUR_PLAYER )
+b$B200 DEFB $05,$99,$40,$59,$86
+
+; PRINT_PANEL_TEXT( "A lightening bolt!" )
+b$B205 DEFM $14,$94,"A lightening bolt!"
+
+; PRINT_BIG_PANEL( "ZAP" )
+b$B219 DEFM $05,$98,"ZAP"
+
+; SET_GAME_MODE_1(  )
+b$B21E DEFB $02,$A0
+
+; Character block header
+b$B220 DEFM $02,"C"
+
+; Noun: "techno"
+b$B222 DEFM $08,"Ntechno"
+
+; Display name: "*[TOK_$BB]h[TOK_$EC],Techno robbing the bank"
+b$B22A DEFM $1C,"D*",$BB,"h",$EC,",Techno robbing ",$FE,$03,"bank"
+
+; Display name: "*[TOK_$BB]h[TOK_$EC]-,Techno"
+b$B246 DEFM $0E,"D*",$BB,"h",$EC,"-,Techno"
+
+; Record tag $53 (S)
+b$B254 DEFB $06,$53,$50,$97,$50,$98
+
+; ON COMMAND: Slot1=[TBL0B_$95 | TBL0B_$94] + Slot2=[A_MAGNET] +
+; Slot3=[PHOTO,PHOTOGRAPH | AN_OLD_BOOK] + Slot4=[TECHNO]
+b$B25A DEFB $0F,$54,$50,$95,$50,$94,$02,$60
+ $B262 DEFB $DB,$03,$D2,$D4,$04,$68,$EC
+
+; IF IS_HERE( TECHNO ) AND IS_CARRIED( A_MAGNET ) AND IS_CHAR_ACTIVE( TECHNO )
+; THEN
+b$B269 DEFB $0D,$2A,$AF,$68,$EC,$B2,$60,$DB
+ $B271 DEFB $BB,$68,$EC,$2E,$2E
+
+; PRINT_BIG_PANEL( "DING" )
+b$B276 DEFM $06,$98,"DING"
+
+; PRINT_PANEL_TEXT( "({PLAYER} {WORD1}s the {WORD2}" )
+b$B27C DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
+
+; PRINT_PANEL_TEXT( "@{WORD3} {WORD4}" )
+b$B287 DEFM $06,$94,"@",$8C," ",$8D
+
+; SCHEDULE_EVENT( TECHNO, 0 )
+b$B28D DEFB $06,$92,$68,$EC,$00,$00
+
+; PRINT_DIALOGUE( "Nooo oo o" )
+b$B293 DEFM $0B,$95,"Nooo oo o"
+
+; PRINT_PANEL_TEXT( "{PLAYER} is immobilised" )
+b$B29E DEFM $12,$94,$91," is immobilised"
+
+; MOVE_ENTITY( A_MAGNET, CUR_ROOM )
+b$B2B0 DEFB $05,$9C,$60,$DB,$85
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$B2B5 DEFB $03,$A8,$86
+
+; ON COMMAND: ANY_COMMAND
+b$B2B8 DEFB $02,$54
+
+; IF IS_HERE( TECHNO ) AND IS_CHAR_ACTIVE( TECHNO ) THEN
+b$B2BA DEFB $09,$2A,$AF,$68,$EC,$BB,$68,$EC
+ $B2C2 DEFB $2E
+
+; SCHEDULE_EVENT( TECHNO, 0 )
+b$B2C3 DEFB $06,$92,$68,$EC,$00,$00
+
+; PRINT_DIALOGUE( "Eat photons! Sucker!" )
+b$B2C9 DEFM $15,$95,"E",$FE,$17,"photons! Sucker!"
+
+; SET_VAR( TBL08_$59, CUR_PLAYER )
+b$B2DE DEFB $05,$99,$40,$59,$86
+
+; PRINT_PANEL_TEXT( "{PLAYER} fires..." )
+b$B2E3 DEFM $0B,$94,$91," fires",$FE,$05
+
+; PRINT_BIG_PANEL( "FIZZ" )
+b$B2EE DEFM $06,$98,"FIZZ"
+
+; SET_GAME_MODE_1(  )
+b$B2F4 DEFB $02,$A0
+
+; Character block header
+b$B2F6 DEFM $02,"C"
+
+; Noun: "the rat"
+b$B2F8 DEFM $07,"N",$FE,$03,"rat"
+
+; Display name: "*[TOK_$BB]h[TOK_$ED],The Rat stealing"
+b$B2FF DEFM $16,"D*",$BB,"h",$ED,",The R",$FE,$17,"stealing"
+
+; Display name: "*[TOK_$BB]h[TOK_$ED]-,The Rat "
+b$B315 DEFM $0F,"D*",$BB,"h",$ED,"-,The R",$FE,$17
+
+; Record tag $53 (S)
+b$B324 DEFB $06,$53,$50,$97,$50,$98
+
+; ON COMMAND: ANY_COMMAND
+b$B32A DEFB $02,$54
+
+; IF IS_HERE( A_CAT ) AND IS_HERE( THE_RAT ) AND IS_CHAR_ACTIVE( THE_RAT ) THEN
+b$B32C DEFB $0D,$2A,$AF,$60,$D9,$AF,$68,$ED
+ $B334 DEFB $BB,$68,$ED,$2E,$2E
+
+; SCHEDULE_EVENT( THE_RAT, 0 )
+b$B339 DEFB $06,$92,$68,$ED,$00,$00
+
+; PRINT_DIALOGUE( "Aagh! Nasty catsies" )
+b$B33F DEFM $15,$95,"Aagh! Nasty catsies"
+
+; PRINT_PANEL_TEXT( "{PLAYER} surrenders" )
+b$B354 DEFM $0E,$94,$91," surrenders"
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$B362 DEFB $03,$A8,$86
+
+; IF IS_HERE( THE_RAT ) AND IS_CHAR_ACTIVE( THE_RAT ) THEN
+b$B365 DEFB $09,$2A,$AF,$68,$ED,$BB,$68,$ED
+ $B36D DEFB $2E
+
+; SCHEDULE_EVENT( THE_RAT, 0 )
+b$B36E DEFB $06,$92,$68,$ED,$00,$00
+
+; SET_VAR( TBL08_$59, CUR_PLAYER )
+b$B374 DEFB $05,$99,$40,$59,$86
+
+; PRINT_PANEL_TEXT( "Hundreds of rats appear" )
+b$B379 DEFM $19,$94,"Hundreds of rats appear"
+
+; PRINT_DIALOGUE( "Gnaws!" )
+b$B392 DEFM $08,$95,"Gnaws!"
+
+; PRINT_BIG_PANEL( "NASH" )
+b$B39A DEFM $06,$98,"NASH"
+
+; PRINT_BIG_PANEL( "GNAW" )
+b$B3A0 DEFM $06,$98,"GNAW"
+
+; SET_GAME_MODE_1(  )
+b$B3A6 DEFB $02,$A0
+
+; Character block header
+b$B3A8 DEFM $02,"C"
+
+; Noun: "merlin"
+b$B3AA DEFM $08,"Nmerlin"
+
+; Display name: "*[TOK_$BB]h[TOK_$EE],Merlin, robbing"
+b$B3B2 DEFM $16,"D*",$BB,"h",$EE,",Merlin, robbing"
+
+; Display name: "*[TOK_$BB]h[TOK_$EE]-,Merlin"
+b$B3C8 DEFM $0E,"D*",$BB,"h",$EE,"-,Merlin"
+
+; Record tag $53 (S)
+b$B3D6 DEFB $06,$53,$50,$97,$50,$98
+
+; Record tag $4B (K)
+b$B3DC DEFB $06,$4B,$6B,$77,$61,$68
+
+; IF IS_HERE( MERLIN ) AND IS_CHAR_ACTIVE( MERLIN ) THEN (continue)
+b$B3E2 DEFB $0A,$2A,$2B,$AF,$68,$EE,$BB,$68
+ $B3EA DEFB $EE,$2E
+
+; PRINT_PANEL_TEXT( "({PLAYER} appears" )
+b$B3EC DEFM $06,$94,"(",$91,$FE,$1B
+
+; PRINT_PANEL_TEXT( "@the spell's target has gone" )
+b$B3F2 DEFM $1C,$94,"@",$FE,$03,"spell's target has gone"
+
+; SCHEDULE_EVENT( MERLIN, 0 )
+b$B40E DEFB $06,$92,$68,$EE,$00,$00
+
+; PRINT_PANEL_TEXT( "it affects the caster" )
+b$B414 DEFM $15,$94,"it affects ",$FE,$03,"caster"
+
+; PRINT_DIALOGUE( "Oh n..." )
+b$B429 DEFM $08,$95,"Oh n",$FE,$05
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$B431 DEFB $03,$A8,$86
+
+; ON COMMAND: Slot1=[TBL0B_$9E]
+b$B434 DEFB $04,$54,$50,$9E
+
+; IF IS_HERE( MERLIN ) AND IS_CHAR_ACTIVE( MERLIN ) THEN
+b$B438 DEFB $09,$2A,$AF,$68,$EE,$BB,$68,$EE
+ $B440 DEFB $2E
+
+; PRINT_DIALOGUE( "Uhh! {WORD5}" )
+b$B441 DEFM $08,$95,"Uhh! ",$8E
+
+; TRIGGER_EVENT_K( CUR_PLAYER )
+b$B449 DEFB $03,$A6,$86
+
+; ON COMMAND: ANY_COMMAND
+b$B44C DEFB $02,$54
+
+; IF IS_HERE( MERLIN ) AND IS_CHAR_ACTIVE( MERLIN ) THEN
+b$B44E DEFB $09,$2A,$AF,$68,$EE,$BB,$68,$EE
+ $B456 DEFB $2E
+
+; SCHEDULE_EVENT( MERLIN, 0 )
+b$B457 DEFB $06,$92,$68,$EE,$00,$00
+
+; PRINT_PANEL_TEXT( "{PLAYER} casts a spell" )
+b$B45D DEFM $11,$94,$91," casts ",$FE,$06,"spell"
+
+; PRINT_DIALOGUE( "I command you...be still" )
+b$B46E DEFM $17,$95,"I comm",$FE,$19,"you",$FE,$05,"be still"
+
+; SCHEDULE_EVENT( MERLIN, 1 )
+b$B485 DEFB $06,$92,$68,$EE,$00,$01
+
+; SET_VAR( TBL08_$59, CUR_PLAYER )
+b$B48B DEFB $05,$99,$40,$59,$86
+
+; PRINT_DIALOGUE( "Die!" )
+b$B490 DEFM $06,$95,"Die!"
+
+; PRINT_BIG_PANEL( "ARGH" )
+b$B496 DEFM $06,$98,"ARGH"
+
+; SET_GAME_MODE_1(  )
+b$B49C DEFB $02,$A0
+
+; Character block header
+b$B49E DEFM $02,"C"
+
+; Noun: "the mugger"
+b$B4A0 DEFM $0A,"N",$FE,$03,"mugger"
+
+; Display name: "a mugger!"
+b$B4AA DEFM $0B,"D",$FE,$06,"mugger!"
+
+; Examine text: "looks mean"
+b$B4B5 DEFM $08,"X",$FE,$08,"mean"
+
+; Record tag $53 (S)
+b$B4BD DEFB $06,$53,$50,$97,$50,$98
+
+; Character block header
+b$B4C3 DEFM $02,"C"
+
+; Noun: "the librarian"
+b$B4C5 DEFM $0D,"N",$FE,$03,"librarian"
+
+; Display name: "the librarian"
+b$B4D2 DEFM $0D,"D",$FE,$03,"librarian"
+
+; Record tag $4B (K)
+b$B4DF DEFB $46,$4B,$6C,$65,$73,$6C,$65,$79
+ $B4E7 DEFB $2C,$63,$75,$72,$61,$74,$6F,$72
+ $B4EF DEFB $2C,$73,$63,$69,$65,$6E,$74,$69
+ $B4F7 DEFB $73,$74,$2C,$73,$74,$61,$74,$69
+ $B4FF DEFB $6F,$6E,$2C,$73,$74,$72,$65,$65
+ $B507 DEFB $74,$2C,$76,$61,$73,$65,$2C,$72
+ $B50F DEFB $61,$74,$2C,$74,$65,$63,$68,$6E
+ $B517 DEFB $6F,$2C,$66,$75,$73,$6F,$72,$2C
+ $B51F DEFB $6D,$65,$72,$6C,$69,$6E
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$B525 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "Sorry! Can't help you there" )
+b$B52B DEFM $1D,$95,"Sorry! Can't help you there"
+
+; Record tag $4B (K)
+b$B548 DEFB $10,$4B,$65,$64,$69,$74,$6F,$72
+ $B550 DEFB $2C,$74,$72,$75,$6D,$70,$65,$74
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$B558 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "the editor...brook Court" )
+b$B55E DEFM $17,$95,$FE,$03,"editor",$FE,$05,"brook Court"
+
+; Record tag $4B (K)
+b$B575 DEFB $10,$4B,$70,$72,$6F,$66,$65,$73
+ $B57D DEFB $73,$6F,$72,$2C,$70,$72,$6F,$66
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$B585 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "Prof...smallman Street" )
+b$B58B DEFM $17,$95,"Prof",$FE,$05,"smallman Street"
+
+; Record tag $4B (K)
+b$B5A2 DEFB $10,$4B,$70,$6F,$77,$65,$72,$2C
+ $B5AA DEFB $64,$69,$72,$65,$63,$74,$6F,$72
+
+; SCHEDULE_EVENT( THE_LIBRARIAN, 0 )
+b$B5B2 DEFB $06,$92,$68,$F0,$00,$00
+
+; PRINT_DIALOGUE( "the director...oxford Gardens" )
+b$B5B8 DEFM $1C,$95,$FE,$03,"director",$FE,$05,"oxford Gardens"
+
+; Character block header
+b$B5D4 DEFM $02,"C"
+
+; Noun: "the prof,professor"
+b$B5D6 DEFM $12,"N",$FE,$03,"prof,professor"
+
+; Display name: "the professor"
+b$B5E8 DEFM $0D,"D",$FE,$03,"professor"
+
+; Character block header
+b$B5F5 DEFM $02,"C"
+
+; Character block header
+b$B5F7 DEFM $02,"C"
+
+; Character block header
+b$B5F9 DEFM $02,"C"
+
+; Character block header
+b$B5FB DEFM $02,"C"
+
+; Character block header
+b$B5FD DEFM $02,"C"
+
+; Record tag $45 (E)
 b$B5FF DEFB $06,$45,$02,$73,$68,$F5
- $B605 DEFB $06,$99,$40,$56,$68,$E3
- $B60B DEFB $06,$A9,$68,$E4,$40,$58
-; Blocking message - "[<<< Press SPACE to] Start >>>"
- $B611 DEFM $0E,$96,$FE,$15," Start >>>"
- $B61F DEFB $06,$45,$02,$73,$68,$E3
-; [Player] awoke in Hospital
- $B625 DEFM $16,$94,$28,$91," awoke in Hospital"
-; Speech - "How did I get here?"
- $B63B DEFM $16,$95,"How did I get here? "
- $B651 DEFM $13,$94,$29,"He doesn't know!"
- $B664 DEFB $06,$45,$02,$75,$68,$F5
- $B66A DEFB $04,$AD,$40,$56
- $B66E DEFM $1A,$94,"(Suddenly, ",$91," remembers",$FE,$05
- $B688 DEFM $0E,$94,"@     \"KWAH\""
- $B696 DEFB $02,$AE
- $B698 DEFB $05,$93,$86,$00,$02
- $B69D DEFB $03,$2A,$2B
- $B6A0 DEFB $06,$9A,$40,$61,$00,$01
- $B6A6 DEFB $07,$2A,$B3,$40,$61,$00,$03
- $B6AD DEFB $06,$99,$40,$61,$00,$00
- $B6B3 DEFB $06,$45,$02,$76,$68,$F6
- $B6B9 DEFB $05,$93,$86,$00,$01
- $B6BE DEFM $1A,"*+",$B3,$81,"P",$8D,$B3,$81,"P",$8E,$B6,$82,$B3,$81,"P",$97,$B3,$81,"P",$9D,"////-"
- $B6D8 DEFM $04,$AD,"@V"
- $B6DC DEFM $21,$94,$2A,$B3,$81,"P",$96,"-",$B3,$81,"P",$96,$B3,"@b",$00,$02,"./,Time passes",$FE,$05
- $B6FD DEFM $02,$AE
- $B6FF DEFM $03,"*+"
- $B702 DEFM $06,$9A,"@b",$00,$01
- $B708 DEFM $08,"*+",$B3,"@b",$00,$03
- $B710 DEFM $06,$99,"@b",$00,$00
- $B716 DEFM $08,"*+",$B4,"@W",$00,$1C
- $B71E DEFM $06,$99,"@W",$00,$1C
- $B724 DEFM $08,"*+",$B3,"@Vh",$E4
- $B72C DEFM $06,$9B,"@X",$00,$02
- $B732 DEFM $06,$AA,"h",$E4,"@X"
- $B738 DEFM $08,"*+",$B3,"@Vh",$E3
- $B740 DEFM $06,$9A,"@X",$00,$01
- $B746 DEFM $06,$AA,"h",$E4,"@X"
- $B74C DEFM $08,"*+",$B4,"@X",$00,"\""
- $B754 DEFM $06,$99,"@X",$00,"\""
- $B75A DEFM $15,"*+",$B3,"@Vh",$E4,$B3,"@W",$00,$00,$B3,$40,$60,$00,$00,"-.."
- $B76F DEFM $06,$99,$40,$60,$00,$00
- $B775 DEFM $06,$9C,$60,$D6,"X",$A5
- $B77B DEFM $04,$AD,"h",$E4
- $B77F DEFM $05,$9C,"h",$E7,$85
- $B784 DEFM $02,$AE
- $B786 DEFM $04,$AD,"h",$E7
- $B78A DEFM $1A,$95,"Hey! Captain Popularity!"
- $B7A4 DEFM $11,$94,$91," takes ",$FE,$03,"radio"
- $B7B5 DEFM $05,$9C,$86,"X",$B0
- $B7BA DEFM $02,$AE
- $B7BC DEFM $04,$AD,"h",$E4
- $B7C0 DEFM $0A,$94,$FE,$19,"leaves"
- $B7CA DEFM $02,$AE
- $B7CC DEFM $12,"*",$B3,"@X",$00,$00,$B3,"@Vh",$E4,$BB,"h",$E4,"..-"
- $B7DE DEFM $06,$99,"@Z",$00,$00
- $B7E4 DEFM $02,"*"
- $B7E6 DEFM $06,$92,"h",$E4,$00,$00
- $B7EC DEFM $03,"*+"
- $B7EF DEFM $02,$AC
- ; [Player] has no energy!
- $B7F1 DEFM $12,$94,$91," has no energy!"
- $B803 DEFM $06,$98,"KWAH"
- $B809 DEFM $05,$9C,"h",$E3,$85
- $B80E DEFM $06,$9C,"h",$E4,"X",$A5
- $B814 DEFM $06,$99,"@Vh",$E3
- $B81A DEFM $0F,$94,"Kevin returns"
- $B829 DEFM $04,$A7,"h",$E3
- $B82D DEFM $06,"*",$B3,$85,"X",$B1
- $B833 DEFM $04,$A8,"h",$E7
- $B837 DEFM $06,$9C,"h",$E7,"X",$B1
- $B83D DEFM $10,$94,"A guard enters"
- $B84D DEFM $06,$92,"h",$E7,$00,$00
- $B853 DEFM $1C,$95,"You're not ",$FE,$03,"one we jailed"
- $B86F DEFM $06,$9C,"@VX",$B0
- $B875 DEFM $06,$9C,"h",$E7,"X",$B0
- $B87B DEFM $06,$92,"@V",$00,$00
- $B881 DEFM $0B,$95,"I'm free!"
- $B88C DEFM $04,$A7,"h",$E7
- $B890 DEFM $06,"E",$02,"xh",$F2
- $B896 DEFM $06,$93,"h",$F2,$00,$1B
- $B89C DEFM $03,"*+"
- $B89F DEFM $06,$9C,"h",$EF,"X",$A5
- $B8A5 DEFM $06,$99,"@d",$00,$01
- $B8AB DEFM $06,$99,"@eX",$A8
- $B8B1 DEFM $06,"*+",$B9,$00,$0F
- $B8B7 DEFM $06,$99,"@eX",$A6
- $B8BD DEFM $06,"*+",$B9,$00,$19
- $B8C3 DEFM $06,$99,"@eX",$AC
- $B8C9 DEFM $03,"*+"
- $B8CC DEFM $05,$9C,$86,"@e"
- $B8D1 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
- $B8DD DEFM $02,$AC
- $B8DF DEFM $06,$92,"@V",$00,$00
- $B8E5 DEFM $02,$AC
- $B8E7 DEFM $03,"*+"
- $B8EA DEFM $10,$94,"A mugging ",$FE,$17,$90,"!"
- $B8FA DEFM $05,$99,"@Y",$86
- $B8FF DEFM $13,$95,"*",$B3,"@b",$00,$00,",Gimme dat!"
- $B912 DEFM $19,$95,"*",$B3,"@b",$00,$01,",Hands up sucker!"
- $B92B DEFM $16,$95,"*",$B3,"@b",$00,$02,",I'll take ",$FE,$04,"!"
- $B941 DEFM $06,$99,"@Y",$00,$00
- $B947 DEFM $18,$97,"*",$B3,$40,$60,$00,$01,$AF,"@V-.,Mugging",$FE,$05,$90
- $B95F DEFM $02,"*"
- $B961 DEFM $05,$9C,$86,"X",$A5
- $B966 DEFM $06,$9C,"h",$EF,"@e"
- $B96C DEFM $06,$AA,"h",$EF,$00,$04
- $B972 DEFM $06,"E",$02,"}h",$F4
- $B978 DEFM $06,$93,"h",$F4,$00,$1B
- $B97E DEFM $05,"*",$B9,$00,$14
- $B983 DEFM $05,$9C,$86,"@e"
- ; [The ]police arrive
- $B988 DEFM $11,$94,$FE,$03,"police arrive"
- $B999 DEFM $0F,$94,"They book him"
- $B9A8 DEFM $05,$9C,$86,"X",$A5
- $B9AD DEFM $06,$9C,"h",$EF,"X",$A5
- $B9B3 DEFM $06,$9B,"@W",$00,$01
- $B9B9 DEFM $06,$99,"@e",$00,$00
- $B9BF DEFM $06,$99,"@d",$00,$00
- $B9C5 DEFM $06,"E",$02,$81,"h",$F3
- $B9CB DEFM $06,$93,"h",$F3,$00,$1B
- $B9D1 DEFM $09,"*+",$B3,"@e",$00,$00,"-"
- $B9DA DEFM $06,$9C,"h",$EF,"X",$A5
- $B9E0 DEFM $06,$9C,"h",$F3,"@e"
- $B9E6 DEFM $14,$94,"The mugger escapes"
- $B9FA DEFM $06,$9C,"h",$F3,"X",$A5
- $BA00 DEFM $06,$9B,"@W",$00,$03
- $BA06 DEFM $06,"*+",$BB,"h",$E5
- $BA0C DEFM $06,$9C,"h",$E5,"@e"
- $BA12 DEFM $06,$92,"h",$E5,$00,$0C
- $BA18 DEFM $05,$9C,$86,"X",$AB
- $BA1D DEFM $02,"*"
- $BA1F DEFM $04,$A7,"h",$EF
- $BA23 DEFM $06,$9C,"h",$EF,"X",$A5
- $BA29 DEFM $06,$99,"@e",$00,$00
- $BA2F DEFM $06,$99,"@d",$00,$00
- $BA35 DEFM $06,"E",$02,$D0,"h",$EB
- $BA3B DEFM $03,"*+"
- $BA3E DEFM $06,$99,"@eX",$B5
- $BA44 DEFM $06,$99,"@d",$00,$01
- $BA4A DEFM $05,$9C,$86,"@e"
- $BA4F DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
- $BA5B DEFM $02,$AC
- $BA5D DEFM $06,$92,"@V",$00,$00
- $BA63 DEFM $02,$AC
- $BA65 DEFM $02,"*"
- $BA67 DEFM $05,$94,$91,$FE,$1B
- $BA6C DEFM $0D,$95,"No one move"
- $BA79 DEFM $1B,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"robbery",$FE,$05,$90
- $BA94 DEFM $06,$92,"h",$EE,$00,$0D
- $BA9A DEFM $06,$92,"h",$EB,$00,$00
- $BAA0 DEFM $06,"*",$B3,$85,"@e"
- $BAA6 DEFM $06,$95,"Bye!"
- $BAAC DEFM $05,$9C,"h",$E5,$85
- $BAB1 DEFM $05,$9C,$86,"X",$A5
- $BAB6 DEFM $06,$99,"@e",$00,$00
- $BABC DEFM $06,$99,"@d",$00,$00
- $BAC2 DEFM $06,$9B,"@W",$00,$08
- $BAC8 DEFM $06,"E",$03,$17,"h",$EC
- $BACE DEFM $03,"*+"
- $BAD1 DEFM $06,$99,"@eX",$B7
- $BAD7 DEFM $06,$99,"@d",$00,$01
- $BADD DEFM $05,$9C,$86,"@e"
- $BAE2 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
- $BAEE DEFM $02,$AC
- $BAF0 DEFM $06,$92,"@V",$00,$00
- $BAF6 DEFM $02,$AC
- $BAF8 DEFM $02,"*"
- $BAFA DEFM $0B,$94,$91," runs in"
- $BB05 DEFM $0C,$95,"Raise 'em!"
- $BB11 DEFM $18,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"raid",$FE,$05,$90
- $BB29 DEFM $06,$92,"h",$EE,$00,$0D
- $BB2F DEFM $06,$92,"h",$EC,$00,$00
- $BB35 DEFM $06,"*",$B3,$85,"@e"
- $BB3B DEFM $08,$95,"Cheers"
- $BB43 DEFM $05,$9C,"h",$E5,$85
- $BB48 DEFM $05,$9C,$86,"X",$A5
- $BB4D DEFM $06,$99,"@e",$00,$00
- $BB53 DEFM $06,$99,"@d",$00,$00
- $BB59 DEFM $06,$9B,"@W",$00,$08
- $BB5F DEFM $06,"E",$03,"Ch",$ED
- $BB65 DEFM $03,"*+"
- $BB68 DEFM $06,$99,"@eX",$C6
- $BB6E DEFM $06,$99,"@d",$00,$01
- $BB74 DEFM $05,$9C,$86,"@e"
- $BB79 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
- $BB85 DEFM $02,$AC
- $BB87 DEFM $06,$92,"@V",$00,$00
- $BB8D DEFM $02,$AC
- $BB8F DEFM $02,"*"
- $BB91 DEFM $05,$94,$91,$FE,$1B
- $BB96 DEFM $09,$95,"Eeee..!"
- $BB9F DEFM $1C,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"break in",$FE,$05,$90
- $BBBB DEFM $06,$92,"h",$EE,$00,$0D
- $BBC1 DEFM $06,$92,"h",$ED,$00,$00
- $BBC7 DEFM $06,"*",$B3,$85,"@e"
- $BBCD DEFM $0B,$95,"Gnaw",$FE,$05,"bye"
- $BBD8 DEFM $05,$9C,"h",$E5,$85
- $BBDD DEFM $05,$9C,$86,"X",$A5
- $BBE2 DEFM $06,$99,"@e",$00,$00
- $BBE8 DEFM $06,$99,"@d",$00,$00
- $BBEE DEFM $06,$9B,"@W",$00,$08
- $BBF4 DEFM $06,"E",$03,$8C,"h",$E5
- $BBFA DEFM $05,$92,$86,$00,$00
- $BBFF DEFM $03,"*+"
- $BC02 DEFM $06,$9C,"h",$E5,"X",$BC
- $BC08 DEFM $06,$9C,"h",$F1,"X",$BC
- $BC0E DEFM $11,$94,$91," is confronted"
- $BC1F DEFM $10,"*+",$AF,"@V",$B3,$40,$60,$00,$01,$B2,$60,$DC,"./"
- $BC2F DEFM $02,$AC
- $BC31 DEFM $06,$92,"@V",$00,$00
- $BC37 DEFM $02,$AC
- $BC39 DEFM $05,"*",$B2,$60,$DC
- $BC3E DEFM $06,$9C,$60,$DC,"X",$BC
- $BC44 DEFM $12,$94,"She drops ",$FE,$03,"tube"
- $BC56 DEFM $06,$98,"WAIL"
- $BC5C DEFM $1F,$97,"*",$B3,$40,$60,$00,$01,",Siren",$FE,$05,"blackheath lane"
- $BC7B DEFM $06,$9C,"h",$F1,"X",$BD
- $BC81 DEFM $10,$94,$FE,$03,"man runs off"
- $BC91 DEFM $06,"*",$B2,$60,$DC,"-"
- $BC97 DEFM $06,$95,"HELP"
- $BC9D DEFM $0F,$94,$91," is abducted"
- $BCAC DEFM $06,$9C,"h",$F1,"X",$BD
- $BCB2 DEFM $05,$9C,$86,"X",$BD
- $BCB7 DEFM $03,$A8,$86
- $BCBA DEFM $06,"E",$03,$D1,"h",$EE
- $BCC0 DEFM $03,"*+"
- $BCC3 DEFM $06,$99,"@eX",$B3
- $BCC9 DEFM $06,$99,"@d",$00,$01
- $BCCF DEFM $05,$9C,$86,"@e"
- $BCD4 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
- $BCE0 DEFM $02,$AC
- $BCE2 DEFM $06,$92,"@V",$00,$00
- $BCE8 DEFM $02,$AC
- $BCEA DEFM $02,"*"
- $BCEC DEFM $05,$94,$91,$FE,$1B
- $BCF1 DEFM $17,$95,"I comm",$FE,$19,"you",$FE,$05,"be still"
- $BD08 DEFM $19,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"theft",$FE,$05,$90
- $BD21 DEFM $06,$92,"h",$EB,$00,$0D
- $BD27 DEFM $06,$92,"h",$EE,$00,$00
- $BD2D DEFM $06,"*",$B3,$85,"@e"
- $BD33 DEFM $0B,$95,"Au revoir"
- $BD3E DEFM $05,$9C,$86,"X",$A5
- $BD43 DEFM $06,$9C,$60,$D7,"X",$A5
- $BD49 DEFM $06,$99,"@e",$00,$00
- $BD4F DEFM $06,$99,"@d",$00,$00
- $BD55 DEFM $06,$9B,"@W",$00,$08
- $BD5B DEFM $06,"E",$03,$FC,"h",$F5
- $BD61 DEFM $04,$AD,"@V"
- $BD65 DEFM $06,$98,"TICK"
- $BD6B DEFM $06,$98,"TOCK"
- $BD71 DEFM $06,$98,"TICK"
- $BD77 DEFM $06,$98,"BOOM"
- $BD7D DEFM $02,$A0
- $BD7F DEFM $02,"F"
+
+; SET_VAR( TBL08_$56, KEVIN )
+b$B605 DEFB $06,$99,$40,$56,$68,$E3
+
+; GET_CHAR_STAT( REDHAWK, TBL08_$58 )
+b$B60B DEFB $06,$A9,$68,$E4,$40,$58
+
+; BLOCKING_POPUP( "<<< Press SPACE to Start >>>" )
+b$B611 DEFM $0E,$96,$FE,$15," Start >>>"
+
+; Record tag $45 (E)
+b$B61F DEFB $06,$45,$02,$73,$68,$E3
+
+; PRINT_PANEL_TEXT( "({PLAYER} awoke in Hospital" )
+b$B625 DEFM $16,$94,"(",$91," awoke in Hospital"
+
+; PRINT_DIALOGUE( "How did I get here? " )
+b$B63B DEFM $16,$95,"How did I get here? "
+
+; PRINT_PANEL_TEXT( ")He doesn't know!" )
+b$B651 DEFM $13,$94,")He doesn't know!"
+
+; Record tag $45 (E)
+b$B664 DEFB $06,$45,$02,$75,$68,$F5
+
+; SWITCH_PLAYER( TBL08_$56 )
+b$B66A DEFB $04,$AD,$40,$56
+
+; PRINT_PANEL_TEXT( "(Suddenly, {PLAYER} remembers..." )
+b$B66E DEFM $1A,$94,"(Suddenly, ",$91," remembers",$FE,$05
+
+; PRINT_PANEL_TEXT( "@     "KWAH"" )
+b$B688 DEFM $0E,$94,"@     \"KWAH\""
+
+; RESTORE_PREV_PLAYER(  )
+b$B696 DEFB $02,$AE
+
+; SCHEDULE_EVENT( CUR_PLAYER, 2 )
+b$B698 DEFB $05,$93,$86,$00,$02
+
+; IF ALWAYS THEN (continue)
+b$B69D DEFB $03,$2A,$2B
+
+; ADD_VAR( TBL08_$61, 1 )
+b$B6A0 DEFB $06,$9A,$40,$61,$00,$01
+
+; IF EQUALS( TBL08_$61, 3 ) THEN
+b$B6A6 DEFB $07,$2A,$B3,$40,$61,$00,$03
+
+; SET_VAR( TBL08_$61, 0 )
+b$B6AD DEFB $06,$99,$40,$61,$00,$00
+
+; Record tag $45 (E)
+b$B6B3 DEFB $06,$45,$02,$76,$68,$F6
+
+; SCHEDULE_EVENT( CUR_PLAYER, 1 )
+b$B6B9 DEFB $05,$93,$86,$00,$01
+
+; IF NOT ((EQUALS( CMD_VERB, TBL0B_$8D ) OR (EQUALS( CMD_VERB, TBL0B_$8E ) OR
+; (IS_DIRECTION( CMD_OBJ1 ) OR (EQUALS( CMD_VERB, TBL0B_$97 ) OR EQUALS(
+; CMD_VERB, TBL0B_$9D )))))) THEN (continue)
+b$B6BE DEFB $1A,$2A,$2B,$B3,$81,$50,$8D,$B3
+ $B6C6 DEFB $81,$50,$8E,$B6,$82,$B3,$81,$50
+ $B6CE DEFB $97,$B3,$81,$50,$9D,$2F,$2F,$2F
+ $B6D6 DEFB $2F,$2D
+
+; SWITCH_PLAYER( TBL08_$56 )
+b$B6D8 DEFB $04,$AD,$40,$56
+
+; IF (NOT (EQUALS( CMD_VERB, TBL0B_$96 )) OR EQUALS( CMD_VERB, TBL0B_$96 ) AND
+; EQUALS( TBL08_$62, 2 )) THEN PRINT_PANEL_TEXT( "Time passes..." )
+b$B6DC DEFB $21,$94,$2A,$B3,$81,$50,$96,$2D
+ $B6E4 DEFB $B3,$81,$50,$96,$B3,$40,$62,$00
+ $B6EC DEFB $02,$2E,$2F,$2C,$54,$69,$6D,$65
+ $B6F4 DEFB $20,$70,$61,$73,$73,$65,$73,$FE
+ $B6FC DEFB $05
+
+; RESTORE_PREV_PLAYER(  )
+b$B6FD DEFB $02,$AE
+
+; IF ALWAYS THEN (continue)
+b$B6FF DEFB $03,$2A,$2B
+
+; ADD_VAR( TBL08_$62, 1 )
+b$B702 DEFB $06,$9A,$40,$62,$00,$01
+
+; IF EQUALS( TBL08_$62, 3 ) THEN (continue)
+b$B708 DEFB $08,$2A,$2B,$B3,$40,$62,$00,$03
+
+; SET_VAR( TBL08_$62, 0 )
+b$B710 DEFB $06,$99,$40,$62,$00,$00
+
+; IF GREATER_THAN( TBL08_$57, 28 ) THEN (continue)
+b$B716 DEFB $08,$2A,$2B,$B4,$40,$57,$00,$1C
+
+; SET_VAR( TBL08_$57, 28 )
+b$B71E DEFB $06,$99,$40,$57,$00,$1C
+
+; IF EQUALS( TBL08_$56, REDHAWK ) THEN (continue)
+b$B724 DEFB $08,$2A,$2B,$B3,$40,$56,$68,$E4
+
+; SUB_VAR( TBL08_$58, 2 )
+b$B72C DEFB $06,$9B,$40,$58,$00,$02
+
+; SET_CHAR_STAT( REDHAWK, TBL08_$58 )
+b$B732 DEFB $06,$AA,$68,$E4,$40,$58
+
+; IF EQUALS( TBL08_$56, KEVIN ) THEN (continue)
+b$B738 DEFB $08,$2A,$2B,$B3,$40,$56,$68,$E3
+
+; ADD_VAR( TBL08_$58, 1 )
+b$B740 DEFB $06,$9A,$40,$58,$00,$01
+
+; SET_CHAR_STAT( REDHAWK, TBL08_$58 )
+b$B746 DEFB $06,$AA,$68,$E4,$40,$58
+
+; IF GREATER_THAN( TBL08_$58, 34 ) THEN (continue)
+b$B74C DEFB $08,$2A,$2B,$B4,$40,$58,$00,$22
+
+; SET_VAR( TBL08_$58, 34 )
+b$B754 DEFB $06,$99,$40,$58,$00,$22
+
+; IF EQUALS( TBL08_$56, REDHAWK ) AND EQUALS( TBL08_$57, 0 ) AND NOT (EQUALS(
+; TBL08_$60, 0 )) THEN (continue)
+b$B75A DEFB $15,$2A,$2B,$B3,$40,$56,$68,$E4
+ $B762 DEFB $B3,$40,$57,$00,$00,$B3,$40,$60
+ $B76A DEFB $00,$00,$2D,$2E,$2E
+
+; SET_VAR( TBL08_$60, 0 )
+b$B76F DEFB $06,$99,$40,$60,$00,$00
+
+; MOVE_ENTITY( A_POLICE_RADIO, ROOM_00 )
+b$B775 DEFB $06,$9C,$60,$D6,$58,$A5
+
+; SWITCH_PLAYER( REDHAWK )
+b$B77B DEFB $04,$AD,$68,$E4
+
+; MOVE_ENTITY( A_POLICEMAN, CUR_ROOM )
+b$B77F DEFB $05,$9C,$68,$E7,$85
+
+; RESTORE_PREV_PLAYER(  )
+b$B784 DEFB $02,$AE
+
+; SWITCH_PLAYER( A_POLICEMAN )
+b$B786 DEFB $04,$AD,$68,$E7
+
+; PRINT_DIALOGUE( "Hey! Captain Popularity!" )
+b$B78A DEFM $1A,$95,"Hey! Captain Popularity!"
+
+; PRINT_PANEL_TEXT( "{PLAYER} takes the radio" )
+b$B7A4 DEFM $11,$94,$91," takes ",$FE,$03,"radio"
+
+; MOVE_ENTITY( CUR_PLAYER, THE_POLICE_STATION )
+b$B7B5 DEFB $05,$9C,$86,$58,$B0
+
+; RESTORE_PREV_PLAYER(  )
+b$B7BA DEFB $02,$AE
+
+; SWITCH_PLAYER( REDHAWK )
+b$B7BC DEFB $04,$AD,$68,$E4
+
+; PRINT_PANEL_TEXT( "and leaves" )
+b$B7C0 DEFM $0A,$94,$FE,$19,"leaves"
+
+; RESTORE_PREV_PLAYER(  )
+b$B7CA DEFB $02,$AE
+
+; IF NOT (EQUALS( TBL08_$58, 0 ) AND EQUALS( TBL08_$56, REDHAWK ) AND
+; IS_CHAR_ACTIVE( REDHAWK )) THEN
+b$B7CC DEFB $12,$2A,$B3,$40,$58,$00,$00,$B3
+ $B7D4 DEFB $40,$56,$68,$E4,$BB,$68,$E4,$2E
+ $B7DC DEFB $2E,$2D
+
+; SET_VAR( TBL08_$5A, 0 )
+b$B7DE DEFB $06,$99,$40,$5A,$00,$00
+
+; IF ALWAYS THEN
+b$B7E4 DEFB $02,$2A
+
+; SCHEDULE_EVENT( REDHAWK, 0 )
+b$B7E6 DEFB $06,$92,$68,$E4,$00,$00
+
+; IF ALWAYS THEN (continue)
+b$B7EC DEFB $03,$2A,$2B
+
+; SET_NORMAL_TIME(  )
+b$B7EF DEFB $02,$AC
+
+; PRINT_PANEL_TEXT( "{PLAYER} has no energy!" )
+b$B7F1 DEFM $12,$94,$91," has no energy!"
+
+; PRINT_BIG_PANEL( "KWAH" )
+b$B803 DEFM $06,$98,"KWAH"
+
+; MOVE_ENTITY( KEVIN, CUR_ROOM )
+b$B809 DEFB $05,$9C,$68,$E3,$85
+
+; MOVE_ENTITY( REDHAWK, ROOM_00 )
+b$B80E DEFB $06,$9C,$68,$E4,$58,$A5
+
+; SET_VAR( TBL08_$56, KEVIN )
+b$B814 DEFB $06,$99,$40,$56,$68,$E3
+
+; PRINT_PANEL_TEXT( "Kevin returns" )
+b$B81A DEFM $0F,$94,"Kevin returns"
+
+; CLEAR_FLAG_BIT6( KEVIN )
+b$B829 DEFB $04,$A7,$68,$E3
+
+; IF EQUALS( CUR_ROOM, THE_CELLS,CELL ) THEN
+b$B82D DEFB $06,$2A,$B3,$85,$58,$B1
+
+; SET_FLAG_BIT6( A_POLICEMAN )
+b$B833 DEFB $04,$A8,$68,$E7
+
+; MOVE_ENTITY( A_POLICEMAN, THE_CELLS,CELL )
+b$B837 DEFB $06,$9C,$68,$E7,$58,$B1
+
+; PRINT_PANEL_TEXT( "A guard enters" )
+b$B83D DEFM $10,$94,"A guard enters"
+
+; SCHEDULE_EVENT( A_POLICEMAN, 0 )
+b$B84D DEFB $06,$92,$68,$E7,$00,$00
+
+; PRINT_DIALOGUE( "You're not the one we jailed" )
+b$B853 DEFM $1C,$95,"You're not ",$FE,$03,"one we jailed"
+
+; MOVE_ENTITY( TBL08_$56, THE_POLICE_STATION )
+b$B86F DEFB $06,$9C,$40,$56,$58,$B0
+
+; MOVE_ENTITY( A_POLICEMAN, THE_POLICE_STATION )
+b$B875 DEFB $06,$9C,$68,$E7,$58,$B0
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$B87B DEFB $06,$92,$40,$56,$00,$00
+
+; PRINT_DIALOGUE( "I'm free!" )
+b$B881 DEFM $0B,$95,"I'm free!"
+
+; CLEAR_FLAG_BIT6( A_POLICEMAN )
+b$B88C DEFB $04,$A7,$68,$E7
+
+; Record tag $45 (E)
+b$B890 DEFB $06,$45,$02,$78,$68,$F2
+
+; SCHEDULE_EVENT( CHAR_0F, 27 )
+b$B896 DEFB $06,$93,$68,$F2,$00,$1B
+
+; IF ALWAYS THEN (continue)
+b$B89C DEFB $03,$2A,$2B
+
+; MOVE_ENTITY( A_MUGGER!, ROOM_00 )
+b$B89F DEFB $06,$9C,$68,$EF,$58,$A5
+
+; SET_VAR( TBL08_$64, 1 )
+b$B8A5 DEFB $06,$99,$40,$64,$00,$01
+
+; SET_VAR( TBL08_$65, THE_PARK )
+b$B8AB DEFB $06,$99,$40,$65,$58,$A8
+
+; IF RANDOM_PCT( 15 ) THEN (continue)
+b$B8B1 DEFB $06,$2A,$2B,$B9,$00,$0F
+
+; SET_VAR( TBL08_$65, THE_HOSPITAL_GROUNDS,GROUNDS )
+b$B8B7 DEFB $06,$99,$40,$65,$58,$A6
+
+; IF RANDOM_PCT( 25 ) THEN (continue)
+b$B8BD DEFB $06,$2A,$2B,$B9,$00,$19
+
+; SET_VAR( TBL08_$65, TOWN_SQUARE,SQUARE )
+b$B8C3 DEFB $06,$99,$40,$65,$58,$AC
+
+; IF ALWAYS THEN (continue)
+b$B8C9 DEFB $03,$2A,$2B
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
+b$B8CC DEFB $05,$9C,$86,$40,$65
+
+; IF (EQUALS( TBL08_$60, 1 ) OR IS_HERE( TBL08_$56 )) THEN (continue)
+b$B8D1 DEFB $0C,$2A,$2B,$B3,$40,$60,$00,$01
+ $B8D9 DEFB $AF,$40,$56,$2F
+
+; SET_NORMAL_TIME(  )
+b$B8DD DEFB $02,$AC
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$B8DF DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$B8E5 DEFB $02,$AC
+
+; IF ALWAYS THEN (continue)
+b$B8E7 DEFB $03,$2A,$2B
+
+; PRINT_PANEL_TEXT( "A mugging at {ROOM}!" )
+b$B8EA DEFM $10,$94,"A mugging ",$FE,$17,$90,"!"
+
+; SET_VAR( TBL08_$59, CUR_PLAYER )
+b$B8FA DEFB $05,$99,$40,$59,$86
+
+; IF EQUALS( TBL08_$62, 0 ) THEN PRINT_DIALOGUE( "Gimme dat!" )
+b$B8FF DEFB $13,$95,$2A,$B3,$40,$62,$00,$00
+ $B907 DEFB $2C,$47,$69,$6D,$6D,$65,$20,$64
+ $B90F DEFB $61,$74,$21
+
+; IF EQUALS( TBL08_$62, 1 ) THEN PRINT_DIALOGUE( "Hands up sucker!" )
+b$B912 DEFB $19,$95,$2A,$B3,$40,$62,$00,$01
+ $B91A DEFB $2C,$48,$61,$6E,$64,$73,$20,$75
+ $B922 DEFB $70,$20,$73,$75,$63,$6B,$65,$72
+ $B92A DEFB $21
+
+; IF EQUALS( TBL08_$62, 2 ) THEN PRINT_DIALOGUE( "I'll take that!" )
+b$B92B DEFB $16,$95,$2A,$B3,$40,$62,$00,$02
+ $B933 DEFB $2C,$49,$27,$6C,$6C,$20,$74,$61
+ $B93B DEFB $6B,$65,$20,$FE,$04,$21
+
+; SET_VAR( TBL08_$59, 0 )
+b$B941 DEFB $06,$99,$40,$59,$00,$00
+
+; IF EQUALS( TBL08_$60, 1 ) AND NOT (IS_HERE( TBL08_$56 )) THEN SPEECH_BUBBLE(
+; "Mugging...{ROOM}" )
+b$B947 DEFB $18,$97,$2A,$B3,$40,$60,$00,$01
+ $B94F DEFB $AF,$40,$56,$2D,$2E,$2C,$4D,$75
+ $B957 DEFB $67,$67,$69,$6E,$67,$FE,$05,$90
+
+; IF ALWAYS THEN
+b$B95F DEFB $02,$2A
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$B961 DEFB $05,$9C,$86,$58,$A5
+
+; MOVE_ENTITY( A_MUGGER!, TBL08_$65 )
+b$B966 DEFB $06,$9C,$68,$EF,$40,$65
+
+; SET_CHAR_STAT( A_MUGGER!, 4 )
+b$B96C DEFB $06,$AA,$68,$EF,$00,$04
+
+; Record tag $45 (E)
+b$B972 DEFB $06,$45,$02,$7D,$68,$F4
+
+; SCHEDULE_EVENT( CHAR_11, 27 )
+b$B978 DEFB $06,$93,$68,$F4,$00,$1B
+
+; IF RANDOM_PCT( 20 ) THEN
+b$B97E DEFB $05,$2A,$B9,$00,$14
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
+b$B983 DEFB $05,$9C,$86,$40,$65
+
+; PRINT_PANEL_TEXT( "the police arrive" )
+b$B988 DEFM $11,$94,$FE,$03,"police arrive"
+
+; PRINT_PANEL_TEXT( "They book him" )
+b$B999 DEFM $0F,$94,"They book him"
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$B9A8 DEFB $05,$9C,$86,$58,$A5
+
+; MOVE_ENTITY( A_MUGGER!, ROOM_00 )
+b$B9AD DEFB $06,$9C,$68,$EF,$58,$A5
+
+; SUB_VAR( TBL08_$57, 1 )
+b$B9B3 DEFB $06,$9B,$40,$57,$00,$01
+
+; SET_VAR( TBL08_$65, 0 )
+b$B9B9 DEFB $06,$99,$40,$65,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$B9BF DEFB $06,$99,$40,$64,$00,$00
+
+; Record tag $45 (E)
+b$B9C5 DEFB $06,$45,$02,$81,$68,$F3
+
+; SCHEDULE_EVENT( CHAR_10, 27 )
+b$B9CB DEFB $06,$93,$68,$F3,$00,$1B
+
+; IF NOT (EQUALS( TBL08_$65, 0 )) THEN (continue)
+b$B9D1 DEFB $09,$2A,$2B,$B3,$40,$65,$00,$00
+ $B9D9 DEFB $2D
+
+; MOVE_ENTITY( A_MUGGER!, ROOM_00 )
+b$B9DA DEFB $06,$9C,$68,$EF,$58,$A5
+
+; MOVE_ENTITY( CHAR_10, TBL08_$65 )
+b$B9E0 DEFB $06,$9C,$68,$F3,$40,$65
+
+; PRINT_PANEL_TEXT( "The mugger escapes" )
+b$B9E6 DEFM $14,$94,"The mugger escapes"
+
+; MOVE_ENTITY( CHAR_10, ROOM_00 )
+b$B9FA DEFB $06,$9C,$68,$F3,$58,$A5
+
+; SUB_VAR( TBL08_$57, 3 )
+b$BA00 DEFB $06,$9B,$40,$57,$00,$03
+
+; IF IS_CHAR_ACTIVE( LESLEY ) THEN (continue)
+b$BA06 DEFB $06,$2A,$2B,$BB,$68,$E5
+
+; MOVE_ENTITY( LESLEY, TBL08_$65 )
+b$BA0C DEFB $06,$9C,$68,$E5,$40,$65
+
+; SCHEDULE_EVENT( LESLEY, 12 )
+b$BA12 DEFB $06,$92,$68,$E5,$00,$0C
+
+; MOVE_ENTITY( CUR_PLAYER, THE_TRUMPET_OFFICES,TRUMPET )
+b$BA18 DEFB $05,$9C,$86,$58,$AB
+
+; IF ALWAYS THEN
+b$BA1D DEFB $02,$2A
+
+; CLEAR_FLAG_BIT6( A_MUGGER! )
+b$BA1F DEFB $04,$A7,$68,$EF
+
+; MOVE_ENTITY( A_MUGGER!, ROOM_00 )
+b$BA23 DEFB $06,$9C,$68,$EF,$58,$A5
+
+; SET_VAR( TBL08_$65, 0 )
+b$BA29 DEFB $06,$99,$40,$65,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$BA2F DEFB $06,$99,$40,$64,$00,$00
+
+; Record tag $45 (E)
+b$BA35 DEFB $06,$45,$02,$D0,$68,$EB
+
+; IF ALWAYS THEN (continue)
+b$BA3B DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$65, THE_JEWELLERS )
+b$BA3E DEFB $06,$99,$40,$65,$58,$B5
+
+; SET_VAR( TBL08_$64, 1 )
+b$BA44 DEFB $06,$99,$40,$64,$00,$01
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
+b$BA4A DEFB $05,$9C,$86,$40,$65
+
+; IF (EQUALS( TBL08_$60, 1 ) OR IS_HERE( TBL08_$56 )) THEN (continue)
+b$BA4F DEFB $0C,$2A,$2B,$B3,$40,$60,$00,$01
+ $BA57 DEFB $AF,$40,$56,$2F
+
+; SET_NORMAL_TIME(  )
+b$BA5B DEFB $02,$AC
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$BA5D DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$BA63 DEFB $02,$AC
+
+; IF ALWAYS THEN
+b$BA65 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} appears" )
+b$BA67 DEFM $05,$94,$91,$FE,$1B
+
+; PRINT_DIALOGUE( "No one move" )
+b$BA6C DEFM $0D,$95,"No one move"
+
+; IF NOT (IS_HERE( TBL08_$56 )) AND EQUALS( TBL08_$60, 1 ) THEN SPEECH_BUBBLE(
+; "{PLAYER}...robbery...{ROOM}" )
+b$BA79 DEFB $1B,$97,$2A,$AF,$40,$56,$2D,$B3
+ $BA81 DEFB $40,$60,$00,$01,$2E,$2C,$91,$FE
+ $BA89 DEFB $05,$72,$6F,$62,$62,$65,$72,$79
+ $BA91 DEFB $FE,$05,$90
+
+; SCHEDULE_EVENT( MERLIN, 13 )
+b$BA94 DEFB $06,$92,$68,$EE,$00,$0D
+
+; SCHEDULE_EVENT( FUSOR, 0 )
+b$BA9A DEFB $06,$92,$68,$EB,$00,$00
+
+; IF EQUALS( CUR_ROOM, TBL08_$65 ) THEN
+b$BAA0 DEFB $06,$2A,$B3,$85,$40,$65
+
+; PRINT_DIALOGUE( "Bye!" )
+b$BAA6 DEFM $06,$95,"Bye!"
+
+; MOVE_ENTITY( LESLEY, CUR_ROOM )
+b$BAAC DEFB $05,$9C,$68,$E5,$85
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$BAB1 DEFB $05,$9C,$86,$58,$A5
+
+; SET_VAR( TBL08_$65, 0 )
+b$BAB6 DEFB $06,$99,$40,$65,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$BABC DEFB $06,$99,$40,$64,$00,$00
+
+; SUB_VAR( TBL08_$57, 8 )
+b$BAC2 DEFB $06,$9B,$40,$57,$00,$08
+
+; Record tag $45 (E)
+b$BAC8 DEFB $06,$45,$03,$17,$68,$EC
+
+; IF ALWAYS THEN (continue)
+b$BACE DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$65, THE_BANK )
+b$BAD1 DEFB $06,$99,$40,$65,$58,$B7
+
+; SET_VAR( TBL08_$64, 1 )
+b$BAD7 DEFB $06,$99,$40,$64,$00,$01
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
+b$BADD DEFB $05,$9C,$86,$40,$65
+
+; IF (EQUALS( TBL08_$60, 1 ) OR IS_HERE( TBL08_$56 )) THEN (continue)
+b$BAE2 DEFB $0C,$2A,$2B,$B3,$40,$60,$00,$01
+ $BAEA DEFB $AF,$40,$56,$2F
+
+; SET_NORMAL_TIME(  )
+b$BAEE DEFB $02,$AC
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$BAF0 DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$BAF6 DEFB $02,$AC
+
+; IF ALWAYS THEN
+b$BAF8 DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} runs in" )
+b$BAFA DEFM $0B,$94,$91," runs in"
+
+; PRINT_DIALOGUE( "Raise 'em!" )
+b$BB05 DEFM $0C,$95,"Raise 'em!"
+
+; IF NOT (IS_HERE( TBL08_$56 )) AND EQUALS( TBL08_$60, 1 ) THEN SPEECH_BUBBLE(
+; "{PLAYER}...raid...{ROOM}" )
+b$BB11 DEFB $18,$97,$2A,$AF,$40,$56,$2D,$B3
+ $BB19 DEFB $40,$60,$00,$01,$2E,$2C,$91,$FE
+ $BB21 DEFB $05,$72,$61,$69,$64,$FE,$05,$90
+
+; SCHEDULE_EVENT( MERLIN, 13 )
+b$BB29 DEFB $06,$92,$68,$EE,$00,$0D
+
+; SCHEDULE_EVENT( TECHNO, 0 )
+b$BB2F DEFB $06,$92,$68,$EC,$00,$00
+
+; IF EQUALS( CUR_ROOM, TBL08_$65 ) THEN
+b$BB35 DEFB $06,$2A,$B3,$85,$40,$65
+
+; PRINT_DIALOGUE( "Cheers" )
+b$BB3B DEFM $08,$95,"Cheers"
+
+; MOVE_ENTITY( LESLEY, CUR_ROOM )
+b$BB43 DEFB $05,$9C,$68,$E5,$85
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$BB48 DEFB $05,$9C,$86,$58,$A5
+
+; SET_VAR( TBL08_$65, 0 )
+b$BB4D DEFB $06,$99,$40,$65,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$BB53 DEFB $06,$99,$40,$64,$00,$00
+
+; SUB_VAR( TBL08_$57, 8 )
+b$BB59 DEFB $06,$9B,$40,$57,$00,$08
+
+; Record tag $45 (E)
+b$BB5F DEFB $06,$45,$03,$43,$68,$ED
+
+; IF ALWAYS THEN (continue)
+b$BB65 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$65, THE_WAREHOUSE )
+b$BB68 DEFB $06,$99,$40,$65,$58,$C6
+
+; SET_VAR( TBL08_$64, 1 )
+b$BB6E DEFB $06,$99,$40,$64,$00,$01
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
+b$BB74 DEFB $05,$9C,$86,$40,$65
+
+; IF (EQUALS( TBL08_$60, 1 ) OR IS_HERE( TBL08_$56 )) THEN (continue)
+b$BB79 DEFB $0C,$2A,$2B,$B3,$40,$60,$00,$01
+ $BB81 DEFB $AF,$40,$56,$2F
+
+; SET_NORMAL_TIME(  )
+b$BB85 DEFB $02,$AC
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$BB87 DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$BB8D DEFB $02,$AC
+
+; IF ALWAYS THEN
+b$BB8F DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} appears" )
+b$BB91 DEFM $05,$94,$91,$FE,$1B
+
+; PRINT_DIALOGUE( "Eeee..!" )
+b$BB96 DEFM $09,$95,"Eeee..!"
+
+; IF NOT (IS_HERE( TBL08_$56 )) AND EQUALS( TBL08_$60, 1 ) THEN SPEECH_BUBBLE(
+; "{PLAYER}...break in...{ROOM}" )
+b$BB9F DEFB $1C,$97,$2A,$AF,$40,$56,$2D,$B3
+ $BBA7 DEFB $40,$60,$00,$01,$2E,$2C,$91,$FE
+ $BBAF DEFB $05,$62,$72,$65,$61,$6B,$20,$69
+ $BBB7 DEFB $6E,$FE,$05,$90
+
+; SCHEDULE_EVENT( MERLIN, 13 )
+b$BBBB DEFB $06,$92,$68,$EE,$00,$0D
+
+; SCHEDULE_EVENT( THE_RAT, 0 )
+b$BBC1 DEFB $06,$92,$68,$ED,$00,$00
+
+; IF EQUALS( CUR_ROOM, TBL08_$65 ) THEN
+b$BBC7 DEFB $06,$2A,$B3,$85,$40,$65
+
+; PRINT_DIALOGUE( "Gnaw...bye" )
+b$BBCD DEFM $0B,$95,"Gnaw",$FE,$05,"bye"
+
+; MOVE_ENTITY( LESLEY, CUR_ROOM )
+b$BBD8 DEFB $05,$9C,$68,$E5,$85
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$BBDD DEFB $05,$9C,$86,$58,$A5
+
+; SET_VAR( TBL08_$65, 0 )
+b$BBE2 DEFB $06,$99,$40,$65,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$BBE8 DEFB $06,$99,$40,$64,$00,$00
+
+; SUB_VAR( TBL08_$57, 8 )
+b$BBEE DEFB $06,$9B,$40,$57,$00,$08
+
+; Record tag $45 (E)
+b$BBF4 DEFB $06,$45,$03,$8C,$68,$E5
+
+; SCHEDULE_EVENT( CUR_PLAYER, 0 )
+b$BBFA DEFB $05,$92,$86,$00,$00
+
+; IF ALWAYS THEN (continue)
+b$BBFF DEFB $03,$2A,$2B
+
+; MOVE_ENTITY( LESLEY, BLACKHEATH_LANE )
+b$BC02 DEFB $06,$9C,$68,$E5,$58,$BC
+
+; MOVE_ENTITY( THE_PROFESSOR, BLACKHEATH_LANE )
+b$BC08 DEFB $06,$9C,$68,$F1,$58,$BC
+
+; PRINT_PANEL_TEXT( "{PLAYER} is confronted" )
+b$BC0E DEFM $11,$94,$91," is confronted"
+
+; IF (IS_HERE( TBL08_$56 ) OR EQUALS( TBL08_$60, 1 ) AND IS_CARRIED(
+; A_PINK_TUBE )) THEN (continue)
+b$BC1F DEFB $10,$2A,$2B,$AF,$40,$56,$B3,$40
+ $BC27 DEFB $60,$00,$01,$B2,$60,$DC,$2E,$2F
+
+; SET_NORMAL_TIME(  )
+b$BC2F DEFB $02,$AC
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$BC31 DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$BC37 DEFB $02,$AC
+
+; IF IS_CARRIED( A_PINK_TUBE ) THEN
+b$BC39 DEFB $05,$2A,$B2,$60,$DC
+
+; MOVE_ENTITY( A_PINK_TUBE, BLACKHEATH_LANE )
+b$BC3E DEFB $06,$9C,$60,$DC,$58,$BC
+
+; PRINT_PANEL_TEXT( "She drops the tube" )
+b$BC44 DEFM $12,$94,"She drops ",$FE,$03,"tube"
+
+; PRINT_BIG_PANEL( "WAIL" )
+b$BC56 DEFM $06,$98,"WAIL"
+
+; IF EQUALS( TBL08_$60, 1 ) THEN SPEECH_BUBBLE( "Siren...blackheath lane" )
+b$BC5C DEFB $1F,$97,$2A,$B3,$40,$60,$00,$01
+ $BC64 DEFB $2C,$53,$69,$72,$65,$6E,$FE,$05
+ $BC6C DEFB $62,$6C,$61,$63,$6B,$68,$65,$61
+ $BC74 DEFB $74,$68,$20,$6C,$61,$6E,$65
+
+; MOVE_ENTITY( THE_PROFESSOR, THE_REACTOR_COMPLEX )
+b$BC7B DEFB $06,$9C,$68,$F1,$58,$BD
+
+; PRINT_PANEL_TEXT( "the man runs off" )
+b$BC81 DEFM $10,$94,$FE,$03,"man runs off"
+
+; IF NOT (IS_CARRIED( A_PINK_TUBE )) THEN
+b$BC91 DEFB $06,$2A,$B2,$60,$DC,$2D
+
+; PRINT_DIALOGUE( "HELP" )
+b$BC97 DEFM $06,$95,"HELP"
+
+; PRINT_PANEL_TEXT( "{PLAYER} is abducted" )
+b$BC9D DEFM $0F,$94,$91," is abducted"
+
+; MOVE_ENTITY( THE_PROFESSOR, THE_REACTOR_COMPLEX )
+b$BCAC DEFB $06,$9C,$68,$F1,$58,$BD
+
+; MOVE_ENTITY( CUR_PLAYER, THE_REACTOR_COMPLEX )
+b$BCB2 DEFB $05,$9C,$86,$58,$BD
+
+; SET_FLAG_BIT6( CUR_PLAYER )
+b$BCB7 DEFB $03,$A8,$86
+
+; Record tag $45 (E)
+b$BCBA DEFB $06,$45,$03,$D1,$68,$EE
+
+; IF ALWAYS THEN (continue)
+b$BCC0 DEFB $03,$2A,$2B
+
+; SET_VAR( TBL08_$65, THE_GALLERY )
+b$BCC3 DEFB $06,$99,$40,$65,$58,$B3
+
+; SET_VAR( TBL08_$64, 1 )
+b$BCC9 DEFB $06,$99,$40,$64,$00,$01
+
+; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
+b$BCCF DEFB $05,$9C,$86,$40,$65
+
+; IF (EQUALS( TBL08_$60, 1 ) OR IS_HERE( TBL08_$56 )) THEN (continue)
+b$BCD4 DEFB $0C,$2A,$2B,$B3,$40,$60,$00,$01
+ $BCDC DEFB $AF,$40,$56,$2F
+
+; SET_NORMAL_TIME(  )
+b$BCE0 DEFB $02,$AC
+
+; SCHEDULE_EVENT( TBL08_$56, 0 )
+b$BCE2 DEFB $06,$92,$40,$56,$00,$00
+
+; SET_NORMAL_TIME(  )
+b$BCE8 DEFB $02,$AC
+
+; IF ALWAYS THEN
+b$BCEA DEFB $02,$2A
+
+; PRINT_PANEL_TEXT( "{PLAYER} appears" )
+b$BCEC DEFM $05,$94,$91,$FE,$1B
+
+; PRINT_DIALOGUE( "I command you...be still" )
+b$BCF1 DEFM $17,$95,"I comm",$FE,$19,"you",$FE,$05,"be still"
+
+; IF NOT (IS_HERE( TBL08_$56 )) AND EQUALS( TBL08_$60, 1 ) THEN SPEECH_BUBBLE(
+; "{PLAYER}...theft...{ROOM}" )
+b$BD08 DEFB $19,$97,$2A,$AF,$40,$56,$2D,$B3
+ $BD10 DEFB $40,$60,$00,$01,$2E,$2C,$91,$FE
+ $BD18 DEFB $05,$74,$68,$65,$66,$74,$FE,$05
+ $BD20 DEFB $90
+
+; SCHEDULE_EVENT( FUSOR, 13 )
+b$BD21 DEFB $06,$92,$68,$EB,$00,$0D
+
+; SCHEDULE_EVENT( MERLIN, 0 )
+b$BD27 DEFB $06,$92,$68,$EE,$00,$00
+
+; IF EQUALS( CUR_ROOM, TBL08_$65 ) THEN
+b$BD2D DEFB $06,$2A,$B3,$85,$40,$65
+
+; PRINT_DIALOGUE( "Au revoir" )
+b$BD33 DEFM $0B,$95,"Au revoir"
+
+; MOVE_ENTITY( CUR_PLAYER, ROOM_00 )
+b$BD3E DEFB $05,$9C,$86,$58,$A5
+
+; MOVE_ENTITY( A_PAINTING, ROOM_00 )
+b$BD43 DEFB $06,$9C,$60,$D7,$58,$A5
+
+; SET_VAR( TBL08_$65, 0 )
+b$BD49 DEFB $06,$99,$40,$65,$00,$00
+
+; SET_VAR( TBL08_$64, 0 )
+b$BD4F DEFB $06,$99,$40,$64,$00,$00
+
+; SUB_VAR( TBL08_$57, 8 )
+b$BD55 DEFB $06,$9B,$40,$57,$00,$08
+
+; Record tag $45 (E)
+b$BD5B DEFB $06,$45,$03,$FC,$68,$F5
+
+; SWITCH_PLAYER( TBL08_$56 )
+b$BD61 DEFB $04,$AD,$40,$56
+
+; PRINT_BIG_PANEL( "TICK" )
+b$BD65 DEFM $06,$98,"TICK"
+
+; PRINT_BIG_PANEL( "TOCK" )
+b$BD6B DEFM $06,$98,"TOCK"
+
+; PRINT_BIG_PANEL( "TICK" )
+b$BD71 DEFM $06,$98,"TICK"
+
+; PRINT_BIG_PANEL( "BOOM" )
+b$BD77 DEFM $06,$98,"BOOM"
+
+; SET_GAME_MODE_1(  )
+b$BD7D DEFB $02,$A0
+
+; Record tag $46 (F)
+b$BD7F DEFB $02
 
 ; Data table 10
 g$BD81 DEFW $0000
