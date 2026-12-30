@@ -1,9 +1,159 @@
 [Game]
 Game=Redhawk
-Copyright(c) 1986 Melbourne House
+Copyright=(c) 1986 Melbourne House / Silhouette Software (game), 2024-2026 Ritchie Swann (this disassembly)
 
 [Index]
 MemoryMaps
 CommandTypes
 Reference
 
+[Index:Reference:Reference]
+Logic
+
+[Links]
+Logic=Logic
+
+[Page:Logic]
+SectionPrefix=Logic
+SectionType=BulletPoints
+
+[Logic:Intro:Introduction]
+The game is driven by a custom compiled bytecode virtual machine built by
+Silhouette Software. Rather than hard-coding room puzzles, character
+behaviours, and verb responses in Z80 assembly, the game stores all world logic
+as length-prefixed bytecode records across a set of flat data tables.
+Every word, verb, room, object, character, condition predicate, and action
+command in the game is assigned a single global 8-bit vocabulary ID in the
+range #N$09-#N$FF. The base starting ID for each category is stored in the
+offset table at #R$8106, while the starting memory addresses of tables
+#N$05-#N$0F are held in the pointer table at #R$80E8.
+When a command is entered or a game turn ticks, the interpreter at #R$D520
+scans the relevant logic blocks in tables #N$0C-#N$0F, matches command slot
+patterns via #R$D57C, evaluates Reverse Polish Notation (RPN) Boolean
+expressions via #R$D9A9, and executes action opcodes via #R$DAD3.
+
+[Logic:Tables:Data Tables & Global IDs]
+Static game definitions reside in tables #N$05-#N$0F, while dynamic runtime
+locations, character stats, and event timers are maintained in tables
+#N$10-#N$13 (accessed via #R$D6C0):
+#TABLE(default,centre,centre)
+{ =h Table | =h Start | =h Base ID | =h Description }
+{ #N$05 | #R$8124 | #N$3E | Directions (8 entries) }
+{ #N$06 | #R$818B | #N$46 | Adverbs (2 entries) }
+{ #N$07 | #R$81AC | #N$48 | Prepositions (14 entries) }
+{ #N$08 | #R$81FC | #N$56 | User flags and variables (19 entries) }
+{ #N$09 | #R$8248 | #N$69 | Response words and #N$FE text macros (36 entries) }
+{ #N$0A | #R$8391 | #N$8D | Alert / system error messages }
+{ #N$0B | #R$8445 | #N$8D | Verbs (24 entries) }
+{ #N$0C | #R$8711 | #N$A5 | Logic and descriptions for rooms (43 entries) }
+{ #N$0D | #R$AA5E | #N$D0 | Logic and descriptions for objects (19 entries) }
+{ #N$0E | #R$ADF1 | #N$E3 | Logic and descriptions for characters (20 entries) }
+{ #N$0F | #R$B5FF | #N$F7 | Room-specific responses (9 entries) }
+{ #N$10 | - | - | Runtime object locations (paired 1:1 with table #N$0D) }
+{ #N$11 | - | - | Runtime character locations (paired 1:1 with table #N$0E) }
+{ #N$12 | - | - | Runtime character attributes / energy (paired with table #N$0E) }
+{ #N$13 | - | - | Runtime character event timers and script return pointers }
+TABLE#
+
+[Logic:Records:Record Prefixes & Grammar DSL]
+Every record in tables #N$05-#N$0F begins with a total byte length (including
+the length byte itself), followed by a type/tag byte. In tables #N$0C-#N$0E,
+ASCII tag bytes define entity properties and triggers, while bytes with bit 7
+set (#N$92-#N$AE) execute actions:
+#TABLE(default,centre)
+{ =h Tag | =h ASCII | =h Meaning | =h Handler }
+{ #N$2A | * | Conditional branch (RPN Boolean expression) | #R$D9A9 }
+{ #N$43 | C | Character block header (table #N$0E) | #R$CB37 }
+{ #N$44 | D | Display title printed in room/inventory lists | - }
+{ #N$48 | H | How-to syntax template for a verb (table #N$0B) | #R$D103 }
+{ #N$4B | K | Special character event trigger | #R$DE83 }
+{ #N$4C | L | Location / room block header (table #N$0C) | #R$CB37 }
+{ #N$4D | M | Blocking popup message (syntax + #N$2D + text) | #R$D0D9 }
+{ #N$4E | N | Parser noun name (capitalised by #R$D3AC) | #R$D3AC }
+{ #N$53 | S | Status / state block for rooms, objects, or characters | #R$D84C }
+{ #N$54 | T | Command trigger (slot-based word ID matcher) | #R$D57C }
+{ #N$57 | W | Way / exit connection definition for a room | #R$D889 }
+{ #N$58 | X | Examine description text | #R$DD9B }
+TABLE#
+<b>Syntax Templates (#N$48 / #N$4D</b>)
+Syntax templates checked by #R$D120 match single-letter part-of-speech tokens
+against the parsed player input queue at #R$CDA9: #N$44 (<b>D</b>irection),
+#N$4C (<b>L</b>ocation), #N$43 (<b>C</b>haracter), #N$4F (<b>O</b>bject), #N$4E (any
+<b>N</b>oun), and #N$23 (<b>#</b> wildcard). Lowercase letters denote optional
+words, #N$2C (<b>,</b>) separates alternative patterns, and #N$2D (<b>-</b>) marks
+the start of the message payload.
+<b>RPN Boolean Expressions (#N$2A</b>)
+Conditional records (<b>*</b>) are evaluated by #R$D9A9 using a postfix stack:
+#N$2D (<b>-</b>) performs logical NOT, #N$2F (<b>/</b>) performs logical OR,
+#N$2E (<b>.</b>) performs logical AND, #N$2B (<b>+</b>) sets #N$D51F to allow
+fall-through into subsequent branches, and #N$2C (<b>,</b>) terminates the
+expression.
+
+[Logic:Conditions:Condition Predicates ($AF-$BB)]
+Condition opcodes are unpacked by #R$D786 and dispatched through the 13-entry
+jump table at #R$D75B. Arguments with bit 7 set occupy 1 byte (system
+registers #N$81-#N$88 or direct IDs); arguments with bit 7 clear occupy 2 bytes
+(table selector + global ID, or 16-bit integer).
+#TABLE(default,centre,centre)
+{ =h Opcode | =h Routine | =h Instruction | =h Description }
+{ #N$AF | #R$D7B5 | IS_HERE(entity) | True if room equals #R$D758 or object/character is in current location. }
+{ #N$B0 | #R$D7F2 | IS_CHARACTER(arg) | True if argument belongs to table #N$0E (characters). }
+{ #N$B1 | #R$D7FA | IS_OBJECT(arg) | True if argument belongs to table #N$0D (objects). }
+{ #N$B2 | #R$D801 | IS_CARRIED(obj) | True if object is currently held in player inventory. }
+{ #N$B3 | #R$D80D | EQUALS(a, b) | True if 16-bit value <b>a</b> equals <b>b</b>. }
+{ #N$B4 | #R$D825 | GREATER_THAN(a, b) | True if numeric value <b>a</b> is strictly greater than <b>b</b>. }
+{ #N$B5 | #R$D84C | HAS_STATUS_S(entity) | True if entity's #N$53 (<b>S</b>) status record evaluates true via #R$D93E. }
+{ #N$B6 | #R$D877 | IS_DIRECTION(arg) | True if argument belongs to table #N$05 (directions). }
+{ #N$B7 | #R$D880 | IS_ROOM(arg) | True if argument belongs to table #N$0C (rooms). }
+{ #N$B8 | #R$D889 | EXIT_MATCH(dir) | True if current room's #N$57 (<b>W</b>) exit record matches <b>dir</b>. }
+{ #N$B9 | #R$D8D2 | RANDOM_PCT(pct) | Advances PRNG (#N$D779) and returns true with <b>pct</b>% probability. }
+{ #N$BA | #R$D927 | TEST_FLAG(flag) | True if user flag in table #N$08 is non-zero. }
+{ #N$BB | #R$D92A | IS_CHAR_ACTIVE(char) | True if bit 6 of character's status byte is clear. }
+TABLE#
+
+[Logic:Actions:Action Commands ($92-$AE)]
+Action records (byte 1 in #N$92-#N$AE) are executed sequentially by #R$DAB0
+and dispatched through the 29-entry jump table at #R$DAEB:
+#TABLE(default,centre,centre)
+{ =h Opcode | =h Routine | =h Instruction | =h Description }
+{ #N$92 | #R$DBB6 | SCHEDULE_EVENT(char, delay) | Schedules wakeup at #R$CD62 + <b>delay</b> in table #N$13. }
+{ #N$93 | #R$DBB6 | SCHEDULE_EVENT(char, delay) | Alias for #N$92. }
+{ #N$94 | #R$DC07 | PRINT_PANEL_TEXT(msg) | Expands macros via #R$DF5E and updates comic panel text (#R$F3C5). }
+{ #N$95 | #R$DC0F | PRINT_DIALOGUE(msg) | Expands macros and prints dialogue text via #R$F1A2. }
+{ #N$96 | #R$DC17 | BLOCKING_POPUP(msg) | Locks input (#R$CD7B) and shows blocking popup via #R$DB34. }
+{ #N$97 | #R$DC24 | SPEECH_BUBBLE(msg) | Draws large character portrait (#R$EB67) and speech bubble (#R$F1CA). }
+{ #N$98 | #R$DC7E | PRINT_BIG_PANEL(msg) | Expands macros and draws full-width text panel (#R$FCB4). }
+{ #N$99 | #R$DC85 | SET_VAR(var, val) | Sets user flag or variable <b>var</b> to 16-bit value <b>val</b>. }
+{ #N$9A | #R$DCA0 | ADD_VAR(var, delta) | Adds <b>delta</b> to <b>var</b>, clamping to 0 if bits 6-7 overflow. }
+{ #N$9B | #R$DCC4 | SUB_VAR(var, delta) | Subtracts <b>delta</b> from <b>var</b>, clamping to 0 on underflow. }
+{ #N$9C | #R$DCE0 | MOVE_ENTITY(ent, dest) | Moves object (#N$10) or character (#N$11) to room or carrier <b>dest</b>. }
+{ #N$9D | #R$DD31 | TELEPORT_PLAYER_HOME | Moves active player (#R$D757) to saved location #R$D759. }
+{ #N$9E | #R$DD56 | RESTART_GAME | Restarts the game via #R$C920. }
+{ #N$9F | #R$DD59 | SET_GAME_MODE_3 | Sets game state code #R$E151 to #N$03. }
+{ #N$A0 | #R$DD5F | SET_GAME_MODE_1 | Sets game state code #R$E151 to #N$01. }
+{ #N$A1 | #R$DD65 | SAVE_GAME | Saves current game state via #R$CA21. }
+{ #N$A2 | #R$DD6B | SET_GAME_MODE_7 | Sets game state code #R$E151 to #N$07. }
+{ #N$A3 | #R$DD9B | EXAMINE_ENTITY(ent) | Prints all #N$58 (<b>X</b>) examine descriptions for <b>ent</b>. }
+{ #N$A4 | #R$DDCD | HARD_RESET | Executes CALL $0000 to reboot the Spectrum. }
+{ #N$A5 | #R$DDD8 | LIST_CONTENTS(ent) | Lists all characters and objects located inside room or carrier <b>ent</b>. }
+{ #N$A6 | #R$DE83 | TRIGGER_EVENT_K(char) | Evaluates and runs #N$4B (<b>K</b>) event rules for <b>char</b>. }
+{ #N$A7 | #R$DED0 | CLEAR_FLAG_BIT6(var) | Clears bit 6 of target status byte (marks character active). }
+{ #N$A8 | #R$DED9 | SET_FLAG_BIT6(var) | Sets bit 6 of target status byte (marks character inactive). }
+{ #N$A9 | #R$DEE2 | GET_CHAR_STAT(char, flag) | Copies character's table #N$12 attribute into user flag <b>flag</b>. }
+{ #N$AA | #R$DF1B | SET_CHAR_STAT(char, val) | Writes 16-bit value <b>val</b> into character's table #N$12 slot. }
+{ #N$AB | #R$DF52 | SET_FAST_TIME | Sets fast-time flag #R$BFDB to #N$01. }
+{ #N$AC | #R$DF58 | SET_NORMAL_TIME | Sets fast-time flag #R$BFDB to #N$00. }
+{ #N$AD | #R$DD71 | SWITCH_PLAYER(char) | Saves current player to #N$DB33 and switches control to <b>char</b>. }
+{ #N$AE | #R$DD8E | RESTORE_PREV_PLAYER | Restores player control back to character ID #N$DB33. }
+TABLE#
+
+[Logic:Macros:Text & Macro Tokens]
+Strings processed by #R$D2E5 and #R$D30E support inline token expansion:
+#TABLE(default,centre)
+{ =h Token | =h Expansion }
+{ #N$89-#N$8F | Player input words 0-6 from #R$C277 via lookup table #R$CD66. }
+{ #N$90 | Capitalised noun name (#N$4E) of current room (#R$D758) via #R$D3AC. }
+{ #N$91 | Capitalised noun name (#N$4E) of active player (#R$D757) via #R$D3B3. }
+{ #N$FE <b>xx</b> | Recursive substitution of entry <b>xx</b> from table #N$09 (#R$8248) via #R$D352. }
+{ #N$FF <b>xx</b> | Decimal formatted value of user flag <b>xx</b> from table #N$08 (#R$81FC) via #R$D412. }
+TABLE#

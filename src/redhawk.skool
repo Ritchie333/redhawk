@@ -559,7 +559,6 @@ b$6856 DEFB $28,$02,$54,$00,$58,$36,$01,$12
  $686E DEFB $00
 
 ; Room graphics 26
-; Room graphics 26
 b$686F DEFB $28,$02,$54,$00,$58,$36,$01,$12
  $6877 DEFB $64,$08,$64,$58,$FF,$10,$34,$00
  $687F DEFB $18,$20,$12,$30,$08,$30,$58,$FF
@@ -575,7 +574,7 @@ u$689C DEFB $00,$00,$00,$00,$00,$00,$00,$00
 
 ; Kevin large
 ;
-; #CALL:print_udg(#PC,kevin_large,7,7,40)
+; #CALL(print_udg(#PC,kevin_large,7,7,40))
 b$68B7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $68BF DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $68C7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
@@ -628,7 +627,7 @@ b$68B7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
 
 ; Redhawk large
 ;
-; #CALL:print_udg(#PC,redhawk_large,7,7,40)
+; #CALL(print_udg(#PC,redhawk_large,7,7,40))
 b$6A3F DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $6A47 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $6A4F DEFB $00,$00,$00,$00,$00,$00,$00,$00
@@ -686,7 +685,7 @@ b$6BC7 DEFB $28 ; Height
 
 ; Redhawk background R
 ;
-; #CALL:print_udg(#PC,redhawk_background_r,3,5,40)
+; #CALL(print_udg(#PC,redhawk_background_r,3,5,40))
 b$6BCA DEFB $01,$18,$80,$00,$BD,$00,$01,$66
  $6BD2 DEFB $80,$01,$3C,$80,$00,$A5,$00,$02
  $6BDA DEFB $BD,$40,$09,$7E,$90,$07,$DB,$E0
@@ -705,7 +704,7 @@ b$6BCA DEFB $01,$18,$80,$00,$BD,$00,$01,$66
 
 ; The Rat background
 ;
-; #CALL:print_udg(#PC,rat_background,3,5,40)
+; #CALL(print_udg(#PC,rat_background,3,5,40))
 b$6C42 DEFB $00,$40,$80,$00,$20,$80,$00,$11
  $6C4A DEFB $80,$00,$3F,$80,$00,$1F,$80,$00
  $6C52 DEFB $1A,$80,$00,$1F,$00,$00,$3F,$80
@@ -724,7 +723,7 @@ b$6C42 DEFB $00,$40,$80,$00,$20,$80,$00,$11
 
 ; Techno background
 ;
-; #CALL:print_udg(#PC,techno_background,3,5,40)
+; #CALL(print_udg(#PC,techno_background,3,5,40))
 b$6CBA DEFB $00,$00,$00,$00,$18,$00,$00,$24
  $6CC2 DEFB $00,$00,$7E,$40,$00,$24,$40,$07
  $6CCA DEFB $A5,$E0,$02,$DB,$40,$25,$00,$A0
@@ -743,7 +742,7 @@ b$6CBA DEFB $00,$00,$00,$00,$18,$00,$00,$24
 
 ; Merlin background
 ;
-; #CALL:print_udg(#PC,merlin_background,3,5,40)
+; #CALL(print_udg(#PC,merlin_background,3,5,40))
 b$6D32 DEFB $00,$18,$00,$00,$24,$00,$00,$42
  $6D3A DEFB $00,$00,$42,$02,$00,$99,$05,$00
  $6D42 DEFB $BD,$02,$01,$5A,$82,$03,$DB,$C2
@@ -762,7 +761,7 @@ b$6D32 DEFB $00,$18,$00,$00,$24,$00,$00,$42
 
 ; Fusor background
 ;
-; #CALL:print_udg(#PC,fusor_background,3,5,40)
+; #CALL(print_udg(#PC,fusor_background,3,5,40))
 b$6DAA DEFB $00,$50,$00,$00,$2D,$00,$00,$42
  $6DB2 DEFB $00,$00,$9A,$00,$00,$A5,$00,$00
  $6DBA DEFB $66,$00,$00,$99,$00,$01,$FF,$80
@@ -781,7 +780,7 @@ b$6DAA DEFB $00,$50,$00,$00,$2D,$00,$00,$42
 
 ; Lesley background
 ;
-; #CALL:print_udg(#PC,lesley_background,3,5,40)
+; #CALL(print_udg(#PC,lesley_background,3,5,40))
 b$6E22 DEFB $00,$10,$00,$00,$6A,$00,$00,$DB
  $6E2A DEFB $00,$00,$A5,$80,$00,$A5,$00,$00
  $6E32 DEFB $44,$80,$00,$BD,$00,$00,$24,$80
@@ -800,7 +799,7 @@ b$6E22 DEFB $00,$10,$00,$00,$6A,$00,$00,$DB
 
 ; Curator background
 ;
-; #CALL:print_udg(#PC,curator_background,3,5,40)
+; #CALL(print_udg(#PC,curator_background,3,5,40))
 b$6E9A DEFB $00,$00,$00,$00,$18,$00,$00,$24
  $6EA2 DEFB $00,$00,$24,$00,$00,$24,$00,$00
  $6EAA DEFB $24,$00,$00,$18,$00,$00,$24,$00
@@ -819,7 +818,7 @@ b$6E9A DEFB $00,$00,$00,$00,$18,$00,$00,$24
 
 ; Editor background
 ;
-; #CALL:print_udg(#PC,editor_background,3,5,40)
+; #CALL(print_udg(#PC,editor_background,3,5,40))
 b$6F12 DEFB $00,$00,$00,$00,$18,$00,$00,$3C
  $6F1A DEFB $00,$00,$24,$00,$00,$24,$00,$00
  $6F22 DEFB $24,$00,$00,$18,$00,$00,$24,$00
@@ -838,7 +837,7 @@ b$6F12 DEFB $00,$00,$00,$00,$18,$00,$00,$3C
 
 ; Librarian background
 ;
-; #CALL:print_udg(#PC,librarian_background,3,5,40)
+; #CALL(print_udg(#PC,librarian_background,3,5,40))
 b$6F8A DEFB $00,$00,$00,$00,$18,$00,$00,$3C
  $6F92 DEFB $00,$00,$24,$00,$00,$24,$00,$00
  $6F9A DEFB $24,$00,$00,$18,$00,$00,$24,$00
@@ -857,7 +856,7 @@ b$6F8A DEFB $00,$00,$00,$00,$18,$00,$00,$3C
 
 ; Director background
 ;
-; #CALL:print_udg(#PC,director_background,3,5,40)
+; #CALL(print_udg(#PC,director_background,3,5,40))
 b$7002 DEFB $00,$38,$00,$00,$3C,$00,$00,$7E
  $700A DEFB $00,$00,$24,$00,$00,$24,$00,$00
  $7012 DEFB $24,$00,$00,$18,$00,$00,$24,$00
@@ -876,7 +875,7 @@ b$7002 DEFB $00,$38,$00,$00,$3C,$00,$00,$7E
 
 ; Professor background
 ;
-; #CALL:print_udg(#PC,professor_background,3,5,40)
+; #CALL(print_udg(#PC,professor_background,3,5,40))
 b$707A DEFB $00,$14,$00,$00,$59,$00,$00,$2E
  $7082 DEFB $00,$00,$34,$00,$00,$24,$00,$00
  $708A DEFB $24,$00,$10,$18,$00,$00,$24,$00
@@ -895,7 +894,7 @@ b$707A DEFB $00,$14,$00,$00,$59,$00,$00,$2E
 
 ; Cop background
 ;
-; #CALL:print_udg(#PC,cop_background,3,5,40)
+; #CALL(print_udg(#PC,cop_background,3,5,40))
 b$70F2 DEFB $00,$00,$00,$00,$7E,$00,$00,$3C
  $70FA DEFB $00,$00,$3C,$00,$00,$24,$00,$00
  $7102 DEFB $24,$00,$00,$3C,$00,$00,$24,$00
@@ -914,7 +913,7 @@ b$70F2 DEFB $00,$00,$00,$00,$7E,$00,$00,$3C
 
 ; Mugger background
 ;
-; #CALL:print_udg(#PC,mugger_background,3,5,40)
+; #CALL(print_udg(#PC,mugger_background,3,5,40))
 b$716A DEFB $00,$00,$00,$00,$3C,$00,$00,$3C
  $7172 DEFB $00,$00,$24,$00,$00,$3C,$00,$00
  $717A DEFB $24,$00,$00,$3C,$00,$00,$66,$00
@@ -933,7 +932,7 @@ b$716A DEFB $00,$00,$00,$00,$3C,$00,$00,$3C
 
 ; Kevin background R
 ;
-; #CALL:print_udg(#PC,kevin_background_r,3,5,40)
+; #CALL(print_udg(#PC,kevin_background_r,3,5,40))
 b$71E2 DEFB $00,$00,$00,$00,$18,$00,$00,$3C
  $71EA DEFB $00,$00,$24,$00,$00,$24,$00,$00
  $71F2 DEFB $24,$00,$00,$3C,$00,$03,$DB,$C0
@@ -957,7 +956,7 @@ b$725A DEFB $30 ; Height
 
 ; Redhawk foreground
 ;
-; #CALL:print_udg(#PC,redhawk_foreground,4,5,40)
+; #CALL(print_udg(#PC,redhawk_foreground,4,5,40))
 b$725D DEFB $01,$00,$00,$80,$01,$00,$00,$80
  $7265 DEFB $03,$07,$E0,$C0,$07,$0F,$50,$A0
  $726D DEFB $07,$9E,$B9,$60,$07,$9D,$59,$A0
@@ -985,7 +984,7 @@ b$725D DEFB $01,$00,$00,$80,$01,$00,$00,$80
 
 ; Techno foreground
 ;
-; #CALL:print_udg(#PC,techno_foreground,4,5,40)
+; #CALL(print_udg(#PC,techno_foreground,4,5,40))
 b$731D DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $7325 DEFB $00,$00,$00,$00,$00,$07,$E0,$00
  $732D DEFB $00,$18,$18,$00,$00,$19,$88,$00
@@ -1013,7 +1012,7 @@ b$731D DEFB $00,$00,$00,$00,$00,$00,$00,$00
 
 ; Merlin foreground
 ;
-; #CALL:print_udg(#PC,merlin_foreground,4,5,40)
+; #CALL(print_udg(#PC,merlin_foreground,4,5,40))
 b$73DD DEFB $00,$00,$00,$00,$00,$00,$00,$60
  $73E5 DEFB $00,$03,$C0,$90,$00,$0E,$70,$F0
  $73ED DEFB $00,$19,$88,$90,$00,$36,$64,$F0
@@ -1041,7 +1040,7 @@ b$73DD DEFB $00,$00,$00,$00,$00,$00,$00,$60
 
 ; Fusor foreground
 ;
-; #CALL:print_udg(#PC,fusor_foreground,4,5,40)
+; #CALL(print_udg(#PC,fusor_foreground,4,5,40))
 b$749D DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $74A5 DEFB $00,$00,$00,$00,$00,$08,$10,$00
  $74AD DEFB $00,$04,$20,$00,$00,$13,$C8,$00
@@ -1069,7 +1068,7 @@ b$749D DEFB $00,$00,$00,$00,$00,$00,$00,$00
 
 ; The Rat foreground
 ;
-; #CALL:print_udg(#PC,rat_foreground,4,5,40)
+; #CALL(print_udg(#PC,rat_foreground,4,5,40))
 b$755D DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $7565 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $756D DEFB $00,$20,$04,$00,$00,$27,$E4,$00
@@ -1097,7 +1096,7 @@ b$755D DEFB $00,$00,$00,$00,$00,$00,$00,$00
 
 ; Mugger foreground
 ;
-; #CALL:print_udg(#PC,mugger_foreground,4,5,40)
+; #CALL(print_udg(#PC,mugger_foreground,4,5,40))
 b$761D DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $7625 DEFB $00,$0F,$F0,$00,$00,$1F,$F8,$00
  $762D DEFB $00,$1F,$F8,$00,$00,$13,$C8,$00
@@ -1125,7 +1124,7 @@ b$761D DEFB $00,$00,$00,$00,$00,$00,$00,$00
 
 ; Kevin foreground
 ;
-; #CALL:print_udg(#PC,kevin_foreground,4,5,40)
+; #CALL(print_udg(#PC,kevin_foreground,4,5,40))
 ;
 ;
 ;
@@ -1162,7 +1161,7 @@ b$779C DEFB $28 ; Height
 
 ; Kevin walking L
 ;
-; #CALL:print_udg(#PC,kevin_walking_l,3,5,40)
+; #CALL(print_udg(#PC,kevin_walking_l,3,5,40))
 b$779F DEFB $00,$00,$00,$00,$18,$00,$00,$3C
  $77A7 DEFB $00,$00,$2C,$00,$00,$24,$00,$00
  $77AF DEFB $2C,$00,$00,$38,$00,$00,$34,$00
@@ -1181,7 +1180,7 @@ b$779F DEFB $00,$00,$00,$00,$18,$00,$00,$3C
 
 ; Redhawk walking L
 ;
-; #CALL:print_udg(#PC,redhawk_walking_l,3,5,40)
+; #CALL(print_udg(#PC,redhawk_walking_l,3,5,40))
 b$7817 DEFB $00,$E6,$00,$01,$FE,$00,$01,$72
  $781F DEFB $00,$01,$F2,$00,$01,$72,$00,$01
  $7827 DEFB $E4,$00,$00,$EC,$00,$01,$FA,$00
@@ -1200,7 +1199,7 @@ b$7817 DEFB $00,$E6,$00,$01,$FE,$00,$01,$72
 
 ; The Rat walking R
 ;
-; #CALL:print_udg(#PC,rat_walking_r,3,5,40)
+; #CALL(print_udg(#PC,rat_walking_r,3,5,40))
 b$788F DEFB $00,$20,$00,$00,$18,$00,$00,$14
  $7897 DEFB $00,$00,$12,$00,$00,$2A,$00,$00
  $789F DEFB $3F,$00,$00,$3D,$00,$00,$1F,$00
@@ -1219,7 +1218,7 @@ b$788F DEFB $00,$20,$00,$00,$18,$00,$00,$14
 
 ; Techno walking R
 ;
-; #CALL:print_udg(#PC,tecno_walking_r,3,5,40)
+; #CALL(print_udg(#PC,tecno_walking_r,3,5,40))
 b$7907 DEFB $00,$00,$00,$00,$18,$00,$00,$24
  $790F DEFB $00,$00,$34,$00,$00,$25,$00,$00
  $7917 DEFB $25,$00,$01,$5B,$00,$00,$FF,$80
@@ -1238,7 +1237,7 @@ b$7907 DEFB $00,$00,$00,$00,$18,$00,$00,$24
 
 ; Merlin walking R
 ;
-; #CALL:print_udg(#PC,merlin_walking_r,3,5,40)
+; #CALL(print_udg(#PC,merlin_walking_r,3,5,40))
 b$797F DEFB $00,$0C,$00,$00,$12,$00,$00,$11
  $7987 DEFB $02,$00,$10,$85,$00,$10,$43,$00
  $798F DEFB $20,$C2,$00,$21,$82,$00,$29,$84
@@ -1257,7 +1256,7 @@ b$797F DEFB $00,$0C,$00,$00,$12,$00,$00,$11
 
 ; Fusor walking R
 ;
-; #CALL:print_udg(#PC,fusor_walking_r,3,5,40)
+; #CALL(print_udg(#PC,fusor_walking_r,3,5,40))
 b$79F7 DEFB $00,$10,$00,$00,$28,$00,$00,$44
  $79FF DEFB $00,$00,$98,$00,$02,$A6,$00,$04
  $7A07 DEFB $64,$00,$03,$96,$00,$00,$58,$00
@@ -1276,7 +1275,7 @@ b$79F7 DEFB $00,$10,$00,$00,$28,$00,$00,$44
 
 ; Mugger walking R
 ;
-; #CALL:print_udg(#PC,mugger_walking_r,3,5,40)
+; #CALL(print_udg(#PC,mugger_walking_r,3,5,40))
 b$7A6F DEFB $00,$00,$00,$00,$1E,$00,$00,$3E
  $7A77 DEFB $00,$00,$3A,$00,$00,$3A,$00,$00
  $7A7F DEFB $36,$00,$00,$3A,$00,$00,$16,$00
@@ -1295,392 +1294,392 @@ b$7A6F DEFB $00,$00,$00,$00,$1E,$00,$00,$3E
 
 ; Character set (small)
 ;
-; #CALL:print_udg(#PC,small_20,1,1,7)
+; #CALL(print_udg(#PC,small_20,1,1,7))
 b$7AE7 DEFB $00,$00,$00,$00,$00,$00,$00,$00
-; #CALL:print_udg(#PC,small_21,1,1,7)
+; #CALL(print_udg(#PC,small_21,1,1,7))
  $7AEF DEFB $00,$80,$80,$80,$80,$00,$80,$00
-; #CALL:print_udg(#PC,small_22,1,1,7)
+; #CALL(print_udg(#PC,small_22,1,1,7))
  $7AF7 DEFB $00,$A0,$A0,$00,$00,$00,$00,$00
-; #CALL:print_udg(#PC,small_23,1,1,7)
+; #CALL(print_udg(#PC,small_23,1,1,7))
  $7AFF DEFB $00,$00,$A0,$E0,$A0,$E0,$A0,$00
-; #CALL:print_udg(#PC,small_24,1,1,7)
+; #CALL(print_udg(#PC,small_24,1,1,7))
  $7B07 DEFB $00,$40,$60,$80,$40,$20,$C0,$40
-; #CALL:print_udg(#PC,small_25,1,1,7)
+; #CALL(print_udg(#PC,small_25,1,1,7))
  $7B0F DEFB $00,$00,$80,$20,$40,$80,$20,$00
-; #CALL:print_udg(#PC,small_26,1,1,7)
+; #CALL(print_udg(#PC,small_26,1,1,7))
  $7B17 DEFB $00,$10,$28,$10,$2A,$44,$3A,$00
-; #CALL:print_udg(#PC,small_27,1,1,7)
+; #CALL(print_udg(#PC,small_27,1,1,7))
  $7B1F DEFB $00,$40,$80,$00,$00,$00,$00,$00
-; #CALL:print_udg(#PC,small_28,1,1,7)
+; #CALL(print_udg(#PC,small_28,1,1,7))
  $7B27 DEFB $00,$40,$80,$80,$80,$80,$40,$00
-; #CALL:print_udg(#PC,small_29,1,1,7)
+; #CALL(print_udg(#PC,small_29,1,1,7))
  $7B2F DEFB $00,$40,$20,$20,$20,$20,$40,$00
-; #CALL:print_udg(#PC,small_2A,1,1,7)
+; #CALL(print_udg(#PC,small_2A,1,1,7))
  $7B37 DEFB $00,$00,$00,$A0,$40,$A0,$00,$00
-; #CALL:print_udg(#PC,small_2B,1,1,7)
+; #CALL(print_udg(#PC,small_2B,1,1,7))
  $7B3F DEFB $00,$00,$00,$40,$E0,$40,$00,$00
-; #CALL:print_udg(#PC,small_2C,1,1,7)
+; #CALL(print_udg(#PC,small_2C,1,1,7))
  $7B47 DEFB $00,$00,$00,$00,$00,$40,$40,$80
-; #CALL:print_udg(#PC,small_2D,1,1,7)
+; #CALL(print_udg(#PC,small_2D,1,1,7))
  $7B4F DEFB $00,$00,$00,$00,$E0,$00,$00,$00
-; #CALL:print_udg(#PC,small_2E,1,1,7)
+; #CALL(print_udg(#PC,small_2E,1,1,7))
  $7B57 DEFB $00,$00,$00,$00,$00,$00,$80,$00
-; #CALL:print_udg(#PC,small_2F,1,1,7)
+; #CALL(print_udg(#PC,small_2F,1,1,7))
  $7B5F DEFB $00,$80,$40,$40,$40,$40,$20,$00
-; #CALL:print_udg(#PC,small_30,1,1,7)
+; #CALL(print_udg(#PC,small_30,1,1,7))
  $7B67 DEFB $00,$00,$E0,$A0,$A0,$A0,$E0,$00
-; #CALL:print_udg(#PC,small_31,1,1,7)
+; #CALL(print_udg(#PC,small_31,1,1,7))
  $7B6F DEFB $00,$00,$40,$C0,$40,$40,$E0,$00
-; #CALL:print_udg(#PC,small_32,1,1,7)
+; #CALL(print_udg(#PC,small_32,1,1,7))
  $7B77 DEFB $00,$00,$C0,$20,$40,$80,$E0,$00
-; #CALL:print_udg(#PC,small_33,1,1,7)
+; #CALL(print_udg(#PC,small_33,1,1,7))
  $7B7F DEFB $00,$00,$C0,$20,$C0,$20,$C0,$00
-; #CALL:print_udg(#PC,small_34,1,1,7) 
+; #CALL(print_udg(#PC,small_34,1,1,7)) 
  $7B87 DEFB $00,$00,$20,$60,$A0,$E0,$20,$00
-; #CALL:print_udg(#PC,small_35,1,1,7)
+; #CALL(print_udg(#PC,small_35,1,1,7))
  $7B8F DEFB $00,$00,$E0,$80,$C0,$20,$C0,$00
-; #CALL:print_udg(#PC,small_36,1,1,7)
+; #CALL(print_udg(#PC,small_36,1,1,7))
  $7B97 DEFB $00,$00,$40,$80,$C0,$A0,$40,$00
-; #CALL:print_udg(#PC,small_37,1,1,7)
+; #CALL(print_udg(#PC,small_37,1,1,7))
  $7B9F DEFB $00,$00,$E0,$20,$40,$80,$80,$00
-; #CALL:print_udg(#PC,small_38,1,1,7)
+; #CALL(print_udg(#PC,small_38,1,1,7))
  $7BA7 DEFB $00,$00,$40,$A0,$40,$A0,$40,$00
-; #CALL:print_udg(#PC,small_39,1,1,7)
+; #CALL(print_udg(#PC,small_39,1,1,7))
  $7BAF DEFB $00,$00,$60,$A0,$60,$20,$20,$00
-; #CALL:print_udg(#PC,small_3A,1,1,7)
+; #CALL(print_udg(#PC,small_3A,1,1,7))
  $7BB7 DEFB $00,$00,$00,$40,$00,$40,$00,$00
-; #CALL:print_udg(#PC,small_3B,1,1,7)
+; #CALL(print_udg(#PC,small_3B,1,1,7))
  $7BBF DEFB $00,$00,$00,$40,$00,$40,$40,$80
-; #CALL:print_udg(#PC,small_3C,1,1,7)
+; #CALL(print_udg(#PC,small_3C,1,1,7))
  $7BC7 DEFB $00,$00,$20,$40,$80,$40,$20,$00
-; #CALL:print_udg(#PC,small_3D,1,1,7)
+; #CALL(print_udg(#PC,small_3D,1,1,7))
  $7BCF DEFB $00,$00,$00,$E0,$00,$E0,$00,$00
-; #CALL:print_udg(#PC,small_3E,1,1,7)
+; #CALL(print_udg(#PC,small_3E,1,1,7))
  $7BD7 DEFB $00,$00,$80,$40,$20,$40,$80,$00
-; #CALL:print_udg(#PC,small_3F,1,1,7)
+; #CALL(print_udg(#PC,small_3F,1,1,7))
  $7BDF DEFB $00,$40,$A0,$A0,$20,$40,$00,$40
-; #CALL:print_udg(#PC,small_40,1,1,7)
+; #CALL(print_udg(#PC,small_40,1,1,7))
  $7BE7 DEFB $00,$00,$60,$A0,$E0,$80,$60,$00
-; #CALL:print_udg(#PC,small_41,1,1,7)
+; #CALL(print_udg(#PC,small_41,1,1,7))
  $7BEF DEFB $00,$40,$A0,$E0,$A0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_42,1,1,7)
+; #CALL(print_udg(#PC,small_42,1,1,7))
  $7BF7 DEFB $00,$C0,$A0,$C0,$A0,$A0,$C0,$00
-; #CALL:print_udg(#PC,small_43,1,1,7)
+; #CALL(print_udg(#PC,small_43,1,1,7))
  $7BFF DEFB $00,$40,$A0,$80,$80,$A0,$40,$00
-; #CALL:print_udg(#PC,small_44,1,1,7)
+; #CALL(print_udg(#PC,small_44,1,1,7))
  $7C07 DEFB $00,$C0,$A0,$A0,$A0,$A0,$C0,$00
-; #CALL:print_udg(#PC,small_45,1,1,7)
+; #CALL(print_udg(#PC,small_45,1,1,7))
  $7C0F DEFB $00,$E0,$80,$E0,$80,$80,$E0,$00
-; #CALL:print_udg(#PC,small_46,1,1,7)
+; #CALL(print_udg(#PC,small_46,1,1,7))
  $7C17 DEFB $00,$E0,$80,$C0,$80,$80,$80,$00
-; #CALL:print_udg(#PC,small_47,1,1,7)
+; #CALL(print_udg(#PC,small_47,1,1,7))
  $7C1F DEFB $00,$40,$A0,$80,$E0,$A0,$40,$00
-; #CALL:print_udg(#PC,small_48,1,1,7)
+; #CALL(print_udg(#PC,small_48,1,1,7))
  $7C27 DEFB $00,$A0,$A0,$E0,$A0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_49,1,1,7)
+; #CALL(print_udg(#PC,small_49,1,1,7))
  $7C2F DEFB $00,$E0,$40,$40,$40,$40,$E0,$00
-; #CALL:print_udg(#PC,small_4A,1,1,7)
+; #CALL(print_udg(#PC,small_4A,1,1,7))
  $7C37 DEFB $00,$20,$20,$20,$A0,$A0,$40,$00
-; #CALL:print_udg(#PC,small_4B,1,1,7)
+; #CALL(print_udg(#PC,small_4B,1,1,7))
  $7C3F DEFB $00,$80,$A0,$C0,$A0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_4C,1,1,7)
+; #CALL(print_udg(#PC,small_4C,1,1,7))
  $7C47 DEFB $00,$80,$80,$80,$80,$80,$E0,$00
-; #CALL:print_udg(#PC,small_4D,1,1,7)
+; #CALL(print_udg(#PC,small_4D,1,1,7))
  $7C4F DEFB $00,$A0,$E0,$E0,$E0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_4E,1,1,7)
+; #CALL(print_udg(#PC,small_4E,1,1,7))
  $7C57 DEFB $00,$40,$A0,$A0,$A0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_4F,1,1,7)
+; #CALL(print_udg(#PC,small_4F,1,1,7))
  $7C5F DEFB $00,$40,$A0,$A0,$A0,$A0,$40,$00
-; #CALL:print_udg(#PC,small_50,1,1,7)
+; #CALL(print_udg(#PC,small_50,1,1,7))
  $7C67 DEFB $00,$C0,$A0,$C0,$80,$80,$80,$00
-; #CALL:print_udg(#PC,small_51,1,1,7)
+; #CALL(print_udg(#PC,small_51,1,1,7))
  $7C6F DEFB $00,$40,$A0,$A0,$A0,$A0,$40,$60
-; #CALL:print_udg(#PC,small_52,1,1,7)
+; #CALL(print_udg(#PC,small_52,1,1,7))
  $7C77 DEFB $00,$C0,$A0,$A0,$C0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_53,1,1,7)
+; #CALL(print_udg(#PC,small_53,1,1,7))
  $7C7F DEFB $00,$60,$80,$40,$20,$A0,$40,$00
-; #CALL:print_udg(#PC,small_54,1,1,7)
+; #CALL(print_udg(#PC,small_54,1,1,7))
  $7C87 DEFB $00,$E0,$40,$40,$40,$40,$40,$00
-; #CALL:print_udg(#PC,small_55,1,1,7)
+; #CALL(print_udg(#PC,small_55,1,1,7))
  $7C8F DEFB $00,$A0,$A0,$A0,$A0,$A0,$E0,$00
-; #CALL:print_udg(#PC,small_56,1,1,7)
+; #CALL(print_udg(#PC,small_56,1,1,7))
  $7C97 DEFB $00,$A0,$A0,$A0,$A0,$A0,$40,$00
-; #CALL:print_udg(#PC,small_57,1,1,7)
+; #CALL(print_udg(#PC,small_57,1,1,7))
  $7C9F DEFB $00,$A0,$A0,$E0,$E0,$E0,$A0,$00
-; #CALL:print_udg(#PC,small_58,1,1,7)
+; #CALL(print_udg(#PC,small_58,1,1,7))
  $7CA7 DEFB $00,$A0,$A0,$40,$A0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_59,1,1,7)
+; #CALL(print_udg(#PC,small_59,1,1,7))
  $7CAF DEFB $00,$A0,$A0,$40,$40,$40,$40,$00
-; #CALL:print_udg(#PC,small_5A,1,1,7)
+; #CALL(print_udg(#PC,small_5A,1,1,7))
  $7CB7 DEFB $00,$E0,$20,$40,$40,$80,$E0,$00
-; #CALL:print_udg(#PC,small_5B,1,1,7)
+; #CALL(print_udg(#PC,small_5B,1,1,7))
  $7CBF DEFB $00,$C0,$80,$80,$80,$80,$C0,$00
-; #CALL:print_udg(#PC,small_5C,1,1,7)
+; #CALL(print_udg(#PC,small_5C,1,1,7))
  $7CC7 DEFB $00,$80,$40,$40,$40,$40,$20,$00
-; #CALL:print_udg(#PC,small_5D,1,1,7) 
+; #CALL(print_udg(#PC,small_5D,1,1,7)) 
  $7CCF DEFB $00,$C0,$40,$40,$40,$40,$C0,$00
-; #CALL:print_udg(#PC,small_5E,1,1,7)
+; #CALL(print_udg(#PC,small_5E,1,1,7))
  $7CD7 DEFB $00,$00,$40,$E0,$40,$40,$40,$00
-; #CALL:print_udg(#PC,small_5F,1,1,7)
+; #CALL(print_udg(#PC,small_5F,1,1,7))
  $7CDF DEFB $00,$00,$00,$00,$00,$00,$00,$E0
-; #CALL:print_udg(#PC,small_60,1,1,7) 
+; #CALL(print_udg(#PC,small_60,1,1,7)) 
  $7CE7 DEFB $00,$60,$40,$E0,$40,$40,$E0,$00
-; #CALL:print_udg(#PC,small_61,1,1,7)
+; #CALL(print_udg(#PC,small_61,1,1,7))
  $7CEF DEFB $00,$00,$C0,$20,$E0,$A0,$E0,$00
-; #CALL:print_udg(#PC,small_62,1,1,7)
+; #CALL(print_udg(#PC,small_62,1,1,7))
  $7CF7 DEFB $00,$00,$80,$80,$C0,$A0,$C0,$00
-; #CALL:print_udg(#PC,small_63,1,1,7)
+; #CALL(print_udg(#PC,small_63,1,1,7))
  $7CFF DEFB $00,$00,$40,$A0,$80,$A0,$40,$00
-; #CALL:print_udg(#PC,small_64,1,1,7)
+; #CALL(print_udg(#PC,small_64,1,1,7))
  $7D07 DEFB $00,$00,$20,$20,$60,$A0,$60,$00
-; #CALL:print_udg(#PC,small_65,1,1,7)
+; #CALL(print_udg(#PC,small_65,1,1,7))
  $7D0F DEFB $00,$00,$40,$A0,$E0,$80,$E0,$00
-; #CALL:print_udg(#PC,small_66,1,1,7)
+; #CALL(print_udg(#PC,small_66,1,1,7))
  $7D17 DEFB $00,$00,$60,$80,$C0,$80,$80,$00
-; #CALL:print_udg(#PC,small_67,1,1,7)
+; #CALL(print_udg(#PC,small_67,1,1,7))
  $7D1F DEFB $00,$00,$60,$A0,$A0,$60,$20,$C0
-; #CALL:print_udg(#PC,small_68,1,1,7)
+; #CALL(print_udg(#PC,small_68,1,1,7))
  $7D27 DEFB $00,$00,$80,$80,$E0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_69,1,1,7)
+; #CALL(print_udg(#PC,small_69,1,1,7))
  $7D2F DEFB $00,$40,$00,$C0,$40,$40,$E0,$00
-; #CALL:print_udg(#PC,small_6A,1,1,7)
+; #CALL(print_udg(#PC,small_6A,1,1,7))
  $7D37 DEFB $00,$20,$00,$20,$20,$20,$A0,$40
-; #CALL:print_udg(#PC,small_6B,1,1,7)
+; #CALL(print_udg(#PC,small_6B,1,1,7))
  $7D3F DEFB $00,$00,$80,$A0,$C0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_6C,1,1,7)
+; #CALL(print_udg(#PC,small_6C,1,1,7))
  $7D47 DEFB $00,$00,$80,$80,$80,$80,$40,$00
-; #CALL:print_udg(#PC,small_6D,1,1,7)
+; #CALL(print_udg(#PC,small_6D,1,1,7))
  $7D4F DEFB $00,$00,$A0,$E0,$E0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_6E,1,1,7)
+; #CALL(print_udg(#PC,small_6E,1,1,7))
  $7D57 DEFB $00,$00,$40,$A0,$A0,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_6F,1,1,7)
+; #CALL(print_udg(#PC,small_6F,1,1,7))
  $7D5F DEFB $00,$00,$40,$A0,$A0,$A0,$40,$00
-; #CALL:print_udg(#PC,small_70,1,1,7)
+; #CALL(print_udg(#PC,small_70,1,1,7))
  $7D67 DEFB $00,$00,$C0,$A0,$A0,$C0,$80,$80
-; #CALL:print_udg(#PC,small_71,1,1,7)
+; #CALL(print_udg(#PC,small_71,1,1,7))
  $7D6F DEFB $00,$00,$60,$A0,$A0,$60,$20,$20
-; #CALL:print_udg(#PC,small_72,1,1,7)
+; #CALL(print_udg(#PC,small_72,1,1,7))
  $7D77 DEFB $00,$00,$40,$A0,$80,$80,$80,$00
-; #CALL:print_udg(#PC,small_73,1,1,7)
+; #CALL(print_udg(#PC,small_73,1,1,7))
  $7D7F DEFB $00,$00,$60,$80,$40,$20,$C0,$00
-; #CALL:print_udg(#PC,small_74,1,1,7)
+; #CALL(print_udg(#PC,small_74,1,1,7))
  $7D87 DEFB $00,$00,$40,$E0,$40,$40,$20,$00
-; #CALL:print_udg(#PC,small_75,1,1,7)
+; #CALL(print_udg(#PC,small_75,1,1,7))
  $7D8F DEFB $00,$00,$A0,$A0,$A0,$A0,$E0,$00
-; #CALL:print_udg(#PC,small_76,1,1,7)
+; #CALL(print_udg(#PC,small_76,1,1,7))
  $7D97 DEFB $00,$00,$A0,$A0,$A0,$40,$40,$00
-; #CALL:print_udg(#PC,small_77,1,1,7)
+; #CALL(print_udg(#PC,small_77,1,1,7))
  $7D9F DEFB $00,$00,$A0,$A0,$E0,$E0,$A0,$00
-; #CALL:print_udg(#PC,small_78,1,1,7)
+; #CALL(print_udg(#PC,small_78,1,1,7))
  $7DA7 DEFB $00,$00,$A0,$A0,$40,$A0,$A0,$00
-; #CALL:print_udg(#PC,small_79,1,1,7)
+; #CALL(print_udg(#PC,small_79,1,1,7))
  $7DAF DEFB $00,$00,$A0,$A0,$A0,$60,$20,$C0
-; #CALL:print_udg(#PC,small_7A,1,1,7)
+; #CALL(print_udg(#PC,small_7A,1,1,7))
  $7DB7 DEFB $00,$00,$E0,$20,$40,$80,$E0,$00
 
 ; Character set (large)
 ;
-; #CALL:print_udg(#PC,large_20,1,1,56)
+; #CALL(print_udg(#PC,large_20,1,1,56))
 b$7DBF DEFB $00,$00,$00,$00,$00,$00,$00,$00
-; #CALL:print_udg(#PC,large_21,1,1,56)
+; #CALL(print_udg(#PC,large_21,1,1,56))
  $7DC7 DEFB $00,$18,$18,$18,$18,$00,$18,$00
-; #CALL:print_udg(#PC,large_22,1,1,56)
+; #CALL(print_udg(#PC,large_22,1,1,56))
  $7DCF DEFB $00,$24,$24,$00,$00,$00,$00,$00
-; #CALL:print_udg(#PC,large_23,1,1,56)
+; #CALL(print_udg(#PC,large_23,1,1,56))
  $7DD7 DEFB $00,$0F,$1F,$37,$3B,$38,$30,$3F
-; #CALL:print_udg(#PC,large_24,1,1,56)
+; #CALL(print_udg(#PC,large_24,1,1,56))
  $7DDF DEFB $00,$F0,$F8,$FC,$9C,$1C,$0C,$FC
-; #CALL:print_udg(#PC,large_25,1,1,56) 
+; #CALL(print_udg(#PC,large_25,1,1,56)) 
  $7DE7 DEFB $31,$2E,$10,$10,$10,$09,$08,$07
-; #CALL:print_udg(#PC,large_26,1,1,56) 
+; #CALL(print_udg(#PC,large_26,1,1,56)) 
  $7DEF DEFB $8C,$74,$08,$08,$08,$90,$10,$E0
-; #CALL:print_udg(#PC,large_27,1,1,56) 
+; #CALL(print_udg(#PC,large_27,1,1,56)) 
  $7DF7 DEFB $00,$08,$10,$00,$00,$00,$00,$00
-; #CALL:print_udg(#PC,large_28,1,1,56) 
+; #CALL(print_udg(#PC,large_28,1,1,56)) 
  $7DFF DEFB $00,$00,$0C,$18,$30,$18,$0C,$00
-; #CALL:print_udg(#PC,large_29,1,1,56) 
+; #CALL(print_udg(#PC,large_29,1,1,56)) 
  $7E07 DEFB $00,$00,$30,$18,$0C,$18,$30,$00
-; #CALL:print_udg(#PC,large_2A,1,1,56) 
+; #CALL(print_udg(#PC,large_2A,1,1,56)) 
  $7E0F DEFB $00,$00,$14,$08,$3E,$08,$14,$00
-; #CALL:print_udg(#PC,large_2B,1,1,56) 
+; #CALL(print_udg(#PC,large_2B,1,1,56)) 
  $7E17 DEFB $00,$00,$08,$08,$3E,$08,$08,$00
-; #CALL:print_udg(#PC,large_2C,1,1,56) 
+; #CALL(print_udg(#PC,large_2C,1,1,56)) 
  $7E1F DEFB $00,$00,$00,$00,$00,$08,$08,$10
-; #CALL:print_udg(#PC,large_2D,1,1,56) 
+; #CALL(print_udg(#PC,large_2D,1,1,56)) 
  $7E27 DEFB $00,$00,$00,$00,$3C,$00,$00,$00
-; #CALL:print_udg(#PC,large_2E,1,1,56) 
+; #CALL(print_udg(#PC,large_2E,1,1,56)) 
  $7E2F DEFB $00,$00,$00,$00,$00,$18,$18,$00
-; #CALL:print_udg(#PC,large_2F,1,1,56) 
+; #CALL(print_udg(#PC,large_2F,1,1,56)) 
  $7E37 DEFB $00,$00,$06,$0C,$18,$30,$60,$00
-; #CALL:print_udg(#PC,large_30,1,1,56) 
+; #CALL(print_udg(#PC,large_30,1,1,56)) 
  $7E3F DEFB $00,$3C,$66,$6E,$76,$66,$3C,$00
-; #CALL:print_udg(#PC,large_31,1,1,56) 
+; #CALL(print_udg(#PC,large_31,1,1,56)) 
  $7E47 DEFB $00,$18,$38,$18,$18,$18,$3C,$00
-; #CALL:print_udg(#PC,large_32,1,1,56) 
+; #CALL(print_udg(#PC,large_32,1,1,56)) 
  $7E4F DEFB $00,$3C,$46,$06,$3C,$60,$7E,$00
-; #CALL:print_udg(#PC,large_33,1,1,56) 
+; #CALL(print_udg(#PC,large_33,1,1,56)) 
  $7E57 DEFB $00,$3C,$66,$0C,$06,$66,$3C,$00
-; #CALL:print_udg(#PC,large_34,1,1,56) 
+; #CALL(print_udg(#PC,large_34,1,1,56)) 
  $7E5F DEFB $00,$0C,$1C,$3C,$6C,$7E,$0C,$00
-; #CALL:print_udg(#PC,large_35,1,1,56) 
+; #CALL(print_udg(#PC,large_35,1,1,56)) 
  $7E67 DEFB $00,$7E,$60,$7C,$06,$66,$3C,$00
-; #CALL:print_udg(#PC,large_36,1,1,56) 
+; #CALL(print_udg(#PC,large_36,1,1,56)) 
  $7E6F DEFB $00,$3C,$60,$7C,$66,$66,$3C,$00
-; #CALL:print_udg(#PC,large_37,1,1,56) 
+; #CALL(print_udg(#PC,large_37,1,1,56)) 
  $7E77 DEFB $00,$7E,$06,$0C,$18,$30,$30,$00
-; #CALL:print_udg(#PC,large_38,1,1,56) 
+; #CALL(print_udg(#PC,large_38,1,1,56)) 
  $7E7F DEFB $00,$3C,$66,$3C,$66,$66,$3C,$00
-; #CALL:print_udg(#PC,large_39,1,1,56) 
+; #CALL(print_udg(#PC,large_39,1,1,56)) 
  $7E87 DEFB $00,$3C,$66,$66,$3E,$06,$3C,$00
-; #CALL:print_udg(#PC,large_3A,1,1,56) 
+; #CALL(print_udg(#PC,large_3A,1,1,56)) 
  $7E8F DEFB $00,$18,$18,$00,$00,$18,$18,$00
-; #CALL:print_udg(#PC,large_3B,1,1,56) 
+; #CALL(print_udg(#PC,large_3B,1,1,56)) 
  $7E97 DEFB $00,$00,$10,$00,$00,$10,$10,$20
-; #CALL:print_udg(#PC,large_3C,1,1,56) 
+; #CALL(print_udg(#PC,large_3C,1,1,56)) 
  $7E9F DEFB $00,$00,$0C,$18,$30,$18,$0C,$00
-; #CALL:print_udg(#PC,large_3D,1,1,56) 
+; #CALL(print_udg(#PC,large_3D,1,1,56)) 
  $7EA7 DEFB $00,$00,$00,$3E,$00,$3E,$00,$00
-; #CALL:print_udg(#PC,large_3E,1,1,56) 
+; #CALL(print_udg(#PC,large_3E,1,1,56)) 
  $7EAF DEFB $00,$00,$30,$18,$0C,$18,$30,$00
-; #CALL:print_udg(#PC,large_3F,1,1,56) 
+; #CALL(print_udg(#PC,large_3F,1,1,56)) 
  $7EB7 DEFB $00,$3C,$66,$0C,$18,$00,$18,$00
-; #CALL:print_udg(#PC,large_40,1,1,56) 
+; #CALL(print_udg(#PC,large_40,1,1,56)) 
  $7EBF DEFB $00,$3C,$4A,$56,$5E,$40,$3C,$00
-; #CALL:print_udg(#PC,large_41,1,1,56) 
+; #CALL(print_udg(#PC,large_41,1,1,56)) 
  $7EC7 DEFB $00,$3C,$66,$66,$7E,$66,$66,$00
-; #CALL:print_udg(#PC,large_42,1,1,56) 
+; #CALL(print_udg(#PC,large_42,1,1,56)) 
  $7ECF DEFB $00,$7C,$66,$7C,$66,$66,$7C,$00
-; #CALL:print_udg(#PC,large_43,1,1,56)  
+; #CALL(print_udg(#PC,large_43,1,1,56))  
  $7ED7 DEFB $00,$3C,$66,$60,$60,$66,$3C,$00
-; #CALL:print_udg(#PC,large_44,1,1,56)  
+; #CALL(print_udg(#PC,large_44,1,1,56))  
  $7EDF DEFB $00,$78,$6C,$66,$66,$6C,$78,$00
-; #CALL:print_udg(#PC,large_45,1,1,56)  
+; #CALL(print_udg(#PC,large_45,1,1,56))  
  $7EE7 DEFB $00,$7E,$60,$7C,$60,$60,$7E,$00
-; #CALL:print_udg(#PC,large_46,1,1,56)  
+; #CALL(print_udg(#PC,large_46,1,1,56))  
  $7EEF DEFB $00,$7E,$60,$7C,$60,$60,$60,$00
-; #CALL:print_udg(#PC,large_47,1,1,56)  
+; #CALL(print_udg(#PC,large_47,1,1,56))  
  $7EF7 DEFB $00,$3C,$66,$60,$6E,$66,$3C,$00
-; #CALL:print_udg(#PC,large_48,1,1,56)  
+; #CALL(print_udg(#PC,large_48,1,1,56))  
  $7EFF DEFB $00,$66,$66,$7E,$66,$66,$66,$00
-; #CALL:print_udg(#PC,large_49,1,1,56)  
+; #CALL(print_udg(#PC,large_49,1,1,56))  
  $7F07 DEFB $00,$3C,$18,$18,$18,$18,$3C,$00
-; #CALL:print_udg(#PC,large_4A,1,1,56)  
+; #CALL(print_udg(#PC,large_4A,1,1,56))  
  $7F0F DEFB $00,$06,$06,$06,$66,$66,$3C,$00
-; #CALL:print_udg(#PC,large_4B,1,1,56)  
+; #CALL(print_udg(#PC,large_4B,1,1,56))  
  $7F17 DEFB $00,$6C,$78,$70,$78,$6C,$66,$00
-; #CALL:print_udg(#PC,large_4C,1,1,56)  
+; #CALL(print_udg(#PC,large_4C,1,1,56))  
  $7F1F DEFB $00,$60,$60,$60,$60,$60,$7E,$00
-; #CALL:print_udg(#PC,large_4D,1,1,56)  
+; #CALL(print_udg(#PC,large_4D,1,1,56))  
  $7F27 DEFB $00,$42,$66,$7E,$66,$66,$66,$00
-; #CALL:print_udg(#PC,large_4E,1,1,56)  
+; #CALL(print_udg(#PC,large_4E,1,1,56))  
  $7F2F DEFB $00,$66,$66,$76,$6E,$66,$66,$00
-; #CALL:print_udg(#PC,large_4F,1,1,56)  
+; #CALL(print_udg(#PC,large_4F,1,1,56))  
  $7F37 DEFB $00,$3C,$66,$66,$66,$66,$3C,$00
-; #CALL:print_udg(#PC,large_50,1,1,56)  
+; #CALL(print_udg(#PC,large_50,1,1,56))  
  $7F3F DEFB $00,$7C,$66,$66,$7C,$60,$60,$00
-; #CALL:print_udg(#PC,large_51,1,1,56)  
+; #CALL(print_udg(#PC,large_51,1,1,56))  
  $7F47 DEFB $00,$3C,$66,$66,$76,$6E,$3C,$00
-; #CALL:print_udg(#PC,large_52,1,1,56)  
+; #CALL(print_udg(#PC,large_52,1,1,56))  
  $7F4F DEFB $00,$7C,$66,$66,$7C,$6C,$66,$00
-; #CALL:print_udg(#PC,large_53,1,1,56)  
+; #CALL(print_udg(#PC,large_53,1,1,56))  
  $7F57 DEFB $00,$3C,$60,$3C,$06,$66,$3C,$00
-; #CALL:print_udg(#PC,large_54,1,1,56)  
+; #CALL(print_udg(#PC,large_54,1,1,56))  
  $7F5F DEFB $00,$7E,$18,$18,$18,$18,$18,$00
-; #CALL:print_udg(#PC,large_55,1,1,56)  
+; #CALL(print_udg(#PC,large_55,1,1,56))  
  $7F67 DEFB $00,$66,$66,$66,$66,$66,$3C,$00
-; #CALL:print_udg(#PC,large_56,1,1,56)  
+; #CALL(print_udg(#PC,large_56,1,1,56))  
  $7F6F DEFB $00,$66,$66,$66,$66,$3C,$18,$00
-; #CALL:print_udg(#PC,large_57,1,1,56)  
+; #CALL(print_udg(#PC,large_57,1,1,56))  
  $7F77 DEFB $00,$66,$66,$66,$66,$7E,$24,$00
-; #CALL:print_udg(#PC,large_58,1,1,56)  
+; #CALL(print_udg(#PC,large_58,1,1,56))  
  $7F7F DEFB $00,$66,$3C,$18,$18,$3C,$66,$00
-; #CALL:print_udg(#PC,large_59,1,1,56)  
+; #CALL(print_udg(#PC,large_59,1,1,56))  
  $7F87 DEFB $00,$66,$3C,$18,$18,$18,$18,$00
-; #CALL:print_udg(#PC,large_5A,1,1,56)  
+; #CALL(print_udg(#PC,large_5A,1,1,56))  
  $7F8F DEFB $00,$7E,$06,$0C,$18,$30,$7E,$00
-; #CALL:print_udg(#PC,large_5B,1,1,56)  
+; #CALL(print_udg(#PC,large_5B,1,1,56))  
  $7F97 DEFB $00,$07,$0F,$1E,$1D,$1E,$1F,$1B
-; #CALL:print_udg(#PC,large_5C,1,1,56)  
+; #CALL(print_udg(#PC,large_5C,1,1,56))  
  $7F9F DEFB $00,$E0,$50,$B8,$58,$A8,$78,$D8
-; #CALL:print_udg(#PC,large_5D,1,1,56)  
+; #CALL(print_udg(#PC,large_5D,1,1,56))  
  $7FA7 DEFB $19,$1F,$1C,$08,$08,$09,$0C,$07
-; #CALL:print_udg(#PC,large_5E,1,1,56)  
+; #CALL(print_udg(#PC,large_5E,1,1,56))  
  $7FAF DEFB $98,$F8,$38,$10,$10,$90,$30,$E0
-; #CALL:print_udg(#PC,large_5F,1,1,56)  
+; #CALL(print_udg(#PC,large_5F,1,1,56))  
  $7FB7 DEFB $00,$00,$00,$00,$00,$00,$00,$FF
-; #CALL:print_udg(#PC,large_60,1,1,56)  
+; #CALL(print_udg(#PC,large_60,1,1,56))  
  $7FBF DEFB $00,$1C,$36,$78,$30,$30,$7E,$00
-; #CALL:print_udg(#PC,large_61,1,1,56)  
+; #CALL(print_udg(#PC,large_61,1,1,56))  
  $7FC7 DEFB $00,$18,$3C,$66,$66,$7E,$66,$66
-; #CALL:print_udg(#PC,large_62,1,1,56)  
+; #CALL(print_udg(#PC,large_62,1,1,56))  
  $7FCF DEFB $00,$FC,$66,$66,$7C,$66,$66,$FC
-; #CALL:print_udg(#PC,large_63,1,1,56)  
+; #CALL(print_udg(#PC,large_63,1,1,56))  
  $7FD7 DEFB $00,$3C,$66,$C0,$C0,$C0,$66,$3C
-; #CALL:print_udg(#PC,large_64,1,1,56)  
+; #CALL(print_udg(#PC,large_64,1,1,56))  
  $7FDF DEFB $00,$F8,$6C,$66,$66,$66,$6C,$F8
-; #CALL:print_udg(#PC,large_65,1,1,56)  
+; #CALL(print_udg(#PC,large_65,1,1,56))  
  $7FE7 DEFB $00,$FE,$62,$68,$78,$68,$62,$FE
-; #CALL:print_udg(#PC,large_66,1,1,56)  
+; #CALL(print_udg(#PC,large_66,1,1,56))  
  $7FEF DEFB $00,$FE,$62,$68,$78,$68,$60,$F0
-; #CALL:print_udg(#PC,large_67,1,1,56)  
+; #CALL(print_udg(#PC,large_67,1,1,56))  
  $7FF7 DEFB $00,$3C,$66,$C0,$C0,$CE,$66,$3E
-; #CALL:print_udg(#PC,large_68,1,1,56)  
+; #CALL(print_udg(#PC,large_68,1,1,56))  
  $7FFF DEFB $00,$66,$66,$66,$7E,$66,$66,$66
-; #CALL:print_udg(#PC,large_69,1,1,56)  
+; #CALL(print_udg(#PC,large_69,1,1,56))  
  $8007 DEFB $00,$7E,$18,$18,$18,$18,$18,$7E
-; #CALL:print_udg(#PC,large_6A,1,1,56)  
+; #CALL(print_udg(#PC,large_6A,1,1,56))  
  $800F DEFB $00,$1E,$0C,$0C,$0C,$CC,$CC,$78
-; #CALL:print_udg(#PC,large_6B,1,1,56)  
+; #CALL(print_udg(#PC,large_6B,1,1,56))  
  $8017 DEFB $00,$E6,$66,$6C,$78,$6C,$66,$E6
-; #CALL:print_udg(#PC,large_6C,1,1,56)  
+; #CALL(print_udg(#PC,large_6C,1,1,56))  
  $801F DEFB $00,$F0,$60,$60,$60,$62,$66,$FE
-; #CALL:print_udg(#PC,large_6D,1,1,56)  
+; #CALL(print_udg(#PC,large_6D,1,1,56))  
  $8027 DEFB $00,$C6,$EE,$FE,$FE,$D6,$C6,$C6
-; #CALL:print_udg(#PC,large_6E,1,1,56)  
+; #CALL(print_udg(#PC,large_6E,1,1,56))  
  $802F DEFB $00,$C6,$E6,$F6,$DE,$CE,$C6,$C6
-; #CALL:print_udg(#PC,large_6F,1,1,56)  
+; #CALL(print_udg(#PC,large_6F,1,1,56))  
  $8037 DEFB $00,$38,$6C,$C6,$C6,$C6,$6C,$38
-; #CALL:print_udg(#PC,large_70,1,1,56)  
+; #CALL(print_udg(#PC,large_70,1,1,56))  
  $803F DEFB $00,$FC,$66,$66,$7C,$60,$60,$F0
-; #CALL:print_udg(#PC,large_71,1,1,56)  
+; #CALL(print_udg(#PC,large_71,1,1,56))  
  $8047 DEFB $00,$38,$6C,$C6,$C6,$DA,$CC,$76
-; #CALL:print_udg(#PC,large_72,1,1,56)  
+; #CALL(print_udg(#PC,large_72,1,1,56))  
  $804F DEFB $00,$FC,$66,$66,$7C,$6C,$66,$E6
-; #CALL:print_udg(#PC,large_73,1,1,56)  
+; #CALL(print_udg(#PC,large_73,1,1,56))  
  $8057 DEFB $00,$3C,$66,$60,$3C,$06,$66,$3C
-; #CALL:print_udg(#PC,large_74,1,1,56)  
+; #CALL(print_udg(#PC,large_74,1,1,56))  
  $805F DEFB $00,$7E,$5A,$18,$18,$18,$18,$3C
-; #CALL:print_udg(#PC,large_75,1,1,56)  
+; #CALL(print_udg(#PC,large_75,1,1,56))  
  $8067 DEFB $00,$66,$66,$66,$66,$66,$66,$3C
-; #CALL:print_udg(#PC,large_76,1,1,56)  
+; #CALL(print_udg(#PC,large_76,1,1,56))  
  $806F DEFB $00,$66,$66,$66,$66,$66,$3C,$18
-; #CALL:print_udg(#PC,large_77,1,1,56)  
+; #CALL(print_udg(#PC,large_77,1,1,56))  
  $8077 DEFB $00,$C6,$C6,$C6,$D6,$FE,$EE,$C6
-; #CALL:print_udg(#PC,large_78,1,1,56)  
+; #CALL(print_udg(#PC,large_78,1,1,56))  
  $807F DEFB $00,$C6,$6C,$38,$38,$6C,$C6,$C6
-; #CALL:print_udg(#PC,large_79,1,1,56)  
+; #CALL(print_udg(#PC,large_79,1,1,56))  
  $8087 DEFB $00,$66,$66,$66,$3C,$18,$18,$3C
-; #CALL:print_udg(#PC,large_7A,1,1,56)  
+; #CALL(print_udg(#PC,large_7A,1,1,56))  
  $808F DEFB $00,$FE,$C6,$8C,$18,$32,$66,$FE
-; #CALL:print_udg(#PC,large_7B,1,1,56)  
+; #CALL(print_udg(#PC,large_7B,1,1,56))  
  $8097 DEFB $00,$7E,$46,$4A,$56,$66,$7E,$00
-; #CALL:print_udg(#PC,large_7C,1,1,56)  
+; #CALL(print_udg(#PC,large_7C,1,1,56))  
  $809F DEFB $00,$08,$08,$08,$18,$18,$18,$00
-; #CALL:print_udg(#PC,large_7D,1,1,56)  
+; #CALL(print_udg(#PC,large_7D,1,1,56))  
  $80A7 DEFB $00,$7E,$42,$02,$7E,$60,$7E,$00
-; #CALL:print_udg(#PC,large_7E,1,1,56)  
+; #CALL(print_udg(#PC,large_7E,1,1,56))  
  $80AF DEFB $00,$7C,$44,$1E,$06,$46,$7E,$00
-; #CALL:print_udg(#PC,large_7F,1,1,56)  
+; #CALL(print_udg(#PC,large_7F,1,1,56))  
  $80B7 DEFB $00,$7C,$44,$44,$44,$7E,$0C,$00
-; #CALL:print_udg(#PC,large_80,1,1,56)  
+; #CALL(print_udg(#PC,large_80,1,1,56))  
  $80BF DEFB $00,$7E,$40,$7E,$06,$46,$7E,$00
-; #CALL:print_udg(#PC,large_81,1,1,56)  
+; #CALL(print_udg(#PC,large_81,1,1,56))  
  $80C7 DEFB $00,$7E,$40,$7E,$46,$46,$7E,$00
-; #CALL:print_udg(#PC,large_82,1,1,56)  
+; #CALL(print_udg(#PC,large_82,1,1,56))  
  $80CF DEFB $00,$7C,$04,$04,$0C,$0C,$0C,$00
-; #CALL:print_udg(#PC,large_83,1,1,56)  
+; #CALL(print_udg(#PC,large_83,1,1,56))  
  $80D7 DEFB $00,$3C,$24,$7E,$46,$46,$7E,$00
-; #CALL:print_udg(#PC,large_84,1,1,56) 
+; #CALL(print_udg(#PC,large_84,1,1,56)) 
  $80DF DEFB $00,$7E,$42,$42,$7E,$06,$06,$00
 
 ;Unused
@@ -1696,9 +1695,9 @@ b$80E8 DEFW $8124   ; Table 05 : Directions
  $80F0 DEFW $8248   ; Table 09 : Response words
  $80F2 DEFW $8391   ; Table 0A : Alert words
  $80F4 DEFW $8445   ; Table 0B : Verbs
- $80F6 DEFW $8711   ; Table 0C : Responses
- $80F8 DEFW $AA5E   ; Table 0D : Nouns
- $80FA DEFW $ADF1   ; Table 0E : Character responses
+ $80F6 DEFW $8711   ; Table 0C : Logic for rooms
+ $80F8 DEFW $AA5E   ; Table 0D : Logic for objects
+ $80FA DEFW $ADF1   ; Table 0E : Logic for characters
  $80FC DEFW $B5FF   ; Table 0F : Room specific responses
 
 ; Pointers to data tables
@@ -1711,10 +1710,10 @@ b$80FE DEFW $BD81   ; Table 10
 
 ; Offset difference table
 b$8106 DEFB $09,$12,$2F,$3C,$3E,$46,$48,$56
- $810E DEFB $69,$8D,$8D,$A5,$D0,$E3,$F7
+ $810E DEFB $69,$8D,$8D,$A5,$D0,$E3,$F7,$00
 
 ; Unused
-u$8115 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+u$8116 DEFB $00,$00,$00,$00,$00,$00,$00
  $811D DEFB $00,$00,$00,$00,$00,$00,$00
 
 ; Data table 05
@@ -1818,7 +1817,7 @@ b$8248 DEFM $06,"what " ; Entry 00
  $8271 DEFM $07,"looks " ; Entry 08
  $8278 DEFM $08,$91," goes " ; Entry 09
  $8280 DEFM $09,$91," flies " ; Entry 0A
- $8289 DEFM $10,"(",$91," ",$FE,$08,"for ",$FE,$06,"way " ; Entry 0B
+ $8289 DEFM $10,$28,$91," ",$FE,$08,"for ",$FE,$06,"way " ; Entry 0B
  $8299 DEFM $06,"north" ; Entry 0C
  $829F DEFM $06,"south" ; Entry 0D
  $82A5 DEFM $05,"east" ; Entry 0E
@@ -1847,15 +1846,15 @@ b$8248 DEFM $06,"what " ; Entry 00
 ; Data table 0A
 ;
 ; Contains assorted general syntax / semantic errors
-b$8391 DEFM $14,"M#X,-\"",$8F,"\" confuses ",$91
- $83A5 DEFM $13,"M#N#C#,-Do ",$FE,$00,"to ",$8D,"?"
- $83B8 DEFM $11,"M#C#,-Do ",$FE,$00,"to ",$8B,"?"
- $83C9 DEFM $15,"M#O#,-Do ",$FE,$00,"with ",$FE,$03,$8B,"?"
- $83DE DEFM $0E,"M#A#,-",$89," do ",$FE,$01
- $83EC DEFM $1E,"M#A#A,#V#V,#N#N#N,#P#P,-What?"
- $840A DEFM $09,"MV,-",$8A," ",$FE,$01
- $8413 DEFM $19,"M#V#,-Try to rephrase ",$FE,$04
- $842C DEFM $19,"M#,-",$91," doesn't understand"
+b$8391 DEFM $14,"M#X,-\"",$8F,"\" confuses ",$91 ; Entry 24
+ $83A5 DEFM $13,"M#N#C#,-Do ",$FE,$00,"to ",$8D,"?" ; Entry 25
+ $83B8 DEFM $11,"M#C#,-Do ",$FE,$00,"to ",$8B,"?" ; Entry 26
+ $83C9 DEFM $15,"M#O#,-Do ",$FE,$00,"with ",$FE,$03,$8B,"?" ; Entry 27
+ $83DE DEFM $0E,"M#A#,-",$89," do ",$FE,$01 ; Entry 28
+ $83EC DEFM $1E,"M#A#A,#V#V,#N#N#N,#P#P,-What?" ; Entry 29
+ $840A DEFM $09,"MV,-",$8A," ",$FE,$01 ; Entry 2A
+ $8413 DEFM $19,"M#V#,-Try to rephrase ",$FE,$04 ; Entry 2B
+ $842C DEFM $19,"M#,-",$91," doesn't understand" ; Entry 2C
 
 ; Data table 0B
 b$8445 DEFM $0D,"Vgo,walk,run"
@@ -1935,7 +1934,7 @@ b$8445 DEFM $0D,"Vgo,walk,run"
  $8703 DEFM $0B,"Vquit game"
  $870E DEFB $03,$48,$56
 
-; Data table 0C
+; Data table 0C - Logic for rooms
 b$8711 DEFM $02,"L"
  $8713 DEFM $02,"T"
  $8715 DEFM $0B,"*",$B3,$82,$00,$00,"-",$B3,$82,$84,"."
@@ -1946,43 +1945,43 @@ b$8711 DEFM $02,"L"
  $8735 DEFM $06,$AA,"h",$E4,"@X"
  $873B DEFM $0B,"T",$02,$BE,$BF,$C0,$C1,$C2,$C3,$C4,$C5
  $8746 DEFM $1A,"*",$B3,$81,$00,$00,$B3,$83,$00,$00,$B3,$84,$00,$00,"..",$B3,$81,"P",$8D,"/",$B8,$BC,$82,"-."
- $8760 DEFM $0B,$94,"*",$B3,$82,$BE,",",$FE,$0B,$FE,$0C
- $876B DEFM $0B,$94,"*",$B3,$82,$BF,",",$FE,$0B,$FE,$0D
- $8776 DEFM $0B,$94,"*",$B3,$82,$C0,",",$FE,$0B,$FE,$0E
- $8781 DEFM $0B,$94,"*",$B3,$82,$C1,",",$FE,$0B,$FE,$0F
- $878C DEFM $0B,$94,"*",$B3,$82,$C2,",",$FE,$0B,$FE,$10
- $8797 DEFM $0B,$94,"*",$B3,$82,$C3,",",$FE,$0B,$FE,$11
- $87A2 DEFM $0B,$94,"*",$B3,$82,$C4,",",$FE,$0B,$FE,$12
- $87AD DEFM $0B,$94,"*",$B3,$82,$C5,",",$FE,$0B,$FE,$13
+ $8760 DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$0B,$FE,$0C
+ $876B DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$0B,$FE,$0D
+ $8776 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$0B,$FE,$0E
+ $8781 DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$0B,$FE,$0F
+ $878C DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$0B,$FE,$10
+ $8797 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$0B,$FE,$11
+ $87A2 DEFM $0B,$94,$2A,$B3,$82,$C4,",",$FE,$0B,$FE,$12
+ $87AD DEFM $0B,$94,$2A,$B3,$82,$C5,",",$FE,$0B,$FE,$13
  $87B8 DEFM $11,$94,"@but ",$FE,$07,"find one"
- $87C9 DEFM $0F,$94,"*",$B3,$85,"X",$CE,$B3,$85,"X",$CF,"/,",$FE,$16
+ $87C9 DEFM $0F,$94,$2A,$B3,$85,"X",$CE,$B3,$85,"X",$CF,"/,",$FE,$16
  $87D8 DEFM $14,"*",$B3,$81,$00,$00,$B3,$83,$00,$00,$B3,$84,$00,$00,$B8,$BC,$82,"..."
- $87EC DEFM $0B,$94,"*",$B3,$82,$BE,",",$FE,$09,$FE,$0C
- $87F7 DEFM $0B,$94,"*",$B3,$82,$BF,",",$FE,$09,$FE,$0D
- $8802 DEFM $0B,$94,"*",$B3,$82,$C0,",",$FE,$09,$FE,$0E
- $880D DEFM $0B,$94,"*",$B3,$82,$C1,",",$FE,$09,$FE,$0F
- $8818 DEFM $0B,$94,"*",$B3,$82,$C2,",",$FE,$09,$FE,$10
- $8823 DEFM $0B,$94,"*",$B3,$82,$C3,",",$FE,$09,$FE,$11
- $882E DEFM $0B,$94,"*",$B3,$82,$C4,",",$FE,$09,$FE,$12
- $8839 DEFM $0B,$94,"*",$B3,$82,$C5,",",$FE,$09,$FE,$13
+ $87EC DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$09,$FE,$0C
+ $87F7 DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$09,$FE,$0D
+ $8802 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$09,$FE,$0E
+ $880D DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$09,$FE,$0F
+ $8818 DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$09,$FE,$10
+ $8823 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$09,$FE,$11
+ $882E DEFM $0B,$94,$2A,$B3,$82,$C4,",",$FE,$09,$FE,$12
+ $8839 DEFM $0B,$94,$2A,$B3,$82,$C5,",",$FE,$09,$FE,$13
  $8844 DEFM $02,$AB
  $8846 DEFM $04,$92,$86,$88
  $884A DEFM $02,$AC
  $884C DEFM $02,$9D
  $884E DEFM $04,$94,$FE,$1C
- $8852 DEFM $04,$94,"@",$90
- $8856 DEFM $08,$94,"*",$BA,$85,",",$FE,"\""
+ $8852 DEFM $04,$94,$40,$90
+ $8856 DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
  $885E DEFM $03,$A5,$85
  $8861 DEFM $04,"TP",$8D
  $8865 DEFM $09,"*",$B8,$BC,$82,"-",$B7,$82,"."
- $886E DEFM $11,$94,"(",$91," ",$FE,$08,"all around"
+ $886E DEFM $11,$94,$28,$91," ",$FE,$08,"all around"
  $887F DEFM $12,$94,"@but ",$FE,$07,"see ",$FE,$03,"way"
- $8891 DEFM $0F,$94,"*",$B3,$85,"X",$CE,$B3,$85,"X",$CF,"/,",$FE,$16
+ $8891 DEFM $0F,$94,$2A,$B3,$85,"X",$CE,$B3,$85,"X",$CF,"/,",$FE,$16
  $88A0 DEFM $03,"*+"
  $88A3 DEFM $05,$99,"@[",$88
  $88A8 DEFM $04,"TP",$8E
  $88AC DEFM $07,"*",$B3,$86,"h",$E4,"-"
- $88B3 DEFM $13,$94,"(",$91," flaps his arms"
+ $88B3 DEFM $13,$94,$28,$91," flaps his arms"
  $88C6 DEFM $0D,$95,"Tweet tweet"
  $88D3 DEFM $0F,$94,"Wh",$FE,$17,$FE,$06,"turkey!"
  $88E2 DEFM $09,"*",$B3,$82,$C4,$B3,$82,$C5,"/"
@@ -2017,31 +2016,31 @@ b$8711 DEFM $02,"L"
  $89C6 DEFM $05,$99,"@\\",$85
  $89CB DEFM $05,$9C,$86,"@Z"
  $89D0 DEFM $0A,"*+",$B6,$82,$B3,$81,"P",$8D,"."
- $89DA DEFM $0B,$94,"*",$B3,$82,$BE,",",$FE,$09,$FE,$0C
- $89E5 DEFM $0B,$94,"*",$B3,$82,$BF,",",$FE,$09,$FE,$0D
- $89F0 DEFM $0B,$94,"*",$B3,$82,$C0,",",$FE,$09,$FE,$0E
- $89FB DEFM $0B,$94,"*",$B3,$82,$C1,",",$FE,$09,$FE,$0F
- $8A06 DEFM $0B,$94,"*",$B3,$82,$C2,",",$FE,$09,$FE,$10
- $8A11 DEFM $0B,$94,"*",$B3,$82,$C3,",",$FE,$09,$FE,$11
- $8A1C DEFM $0B,$94,"*",$B3,$82,$C4,",",$FE,$09,$FE,$12
- $8A27 DEFM $0B,$94,"*",$B3,$82,$C5,",",$FE,$09,$FE,$13
+ $89DA DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$09,$FE,$0C
+ $89E5 DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$09,$FE,$0D
+ $89F0 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$09,$FE,$0E
+ $89FB DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$09,$FE,$0F
+ $8A06 DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$09,$FE,$10
+ $8A11 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$09,$FE,$11
+ $8A1C DEFM $0B,$94,$2A,$B3,$82,$C4,",",$FE,$09,$FE,$12
+ $8A27 DEFM $0B,$94,$2A,$B3,$82,$C5,",",$FE,$09,$FE,$13
  $8A32 DEFM $0B,"*+",$B6,$82,$B3,$81,"P",$8D,"-."
- $8A3D DEFM $0B,$94,"*",$B3,$82,$BE,",",$FE,$0A,$FE,$0C
- $8A48 DEFM $0B,$94,"*",$B3,$82,$BF,",",$FE,$0A,$FE,$0D
- $8A53 DEFM $0B,$94,"*",$B3,$82,$C0,",",$FE,$0A,$FE,$0E
- $8A5E DEFM $0B,$94,"*",$B3,$82,$C1,",",$FE,$0A,$FE,$0F
- $8A69 DEFM $0B,$94,"*",$B3,$82,$C2,",",$FE,$0A,$FE,$10
- $8A74 DEFM $0B,$94,"*",$B3,$82,$C3,",",$FE,$0A,$FE,$11
+ $8A3D DEFM $0B,$94,$2A,$B3,$82,$BE,",",$FE,$0A,$FE,$0C
+ $8A48 DEFM $0B,$94,$2A,$B3,$82,$BF,",",$FE,$0A,$FE,$0D
+ $8A53 DEFM $0B,$94,$2A,$B3,$82,$C0,",",$FE,$0A,$FE,$0E
+ $8A5E DEFM $0B,$94,$2A,$B3,$82,$C1,",",$FE,$0A,$FE,$0F
+ $8A69 DEFM $0B,$94,$2A,$B3,$82,$C2,",",$FE,$0A,$FE,$10
+ $8A74 DEFM $0B,$94,$2A,$B3,$82,$C3,",",$FE,$0A,$FE,$11
  $8A7F DEFM $02,"*"
- $8A81 DEFM $10,$94,"*",$B7,$82,",",$91," leaves ",$90
+ $8A81 DEFM $10,$94,$2A,$B7,$82,",",$91," leaves ",$90
  $8A91 DEFM $02,$AB
  $8A93 DEFM $05,$92,$86,"@["
  $8A98 DEFM $02,$AC
  $8A9A DEFM $05,$9C,$86,"@\\"
- $8A9F DEFM $0A,$94,"*",$B3,$81,"P",$8D,",",$FE,$1C
- $8AA9 DEFM $13,$94,"*",$B3,$81,"P",$8E,",(",$91," lands at"
- $8ABC DEFM $04,$94,"@",$90
- $8AC0 DEFM $08,$94,"*",$BA,$85,",",$FE,"\""
+ $8A9F DEFM $0A,$94,$2A,$B3,$81,"P",$8D,",",$FE,$1C
+ $8AA9 DEFM $13,$94,$2A,$B3,$81,"P",$8E,",(",$91," lands at"
+ $8ABC DEFM $04,$94,$40,$90
+ $8AC0 DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
  $8AC8 DEFM $03,$A5,$85
  $8ACB DEFM $07,"TP",$90,$02,$60,$D5
  $8AD2 DEFM $10,"*",$B3,$85,"X",$AE,$B3,$85,"X",$AB,$B3,$85,"X",$B0,"//"
@@ -2102,7 +2101,7 @@ b$8711 DEFM $02,"L"
 ; Blocking message
  $8C70 DEFM $0A,$96,$91," is ",$FE,$17,$90 
  $8C7A DEFM $0C,"*",$B4,"@Z@]",$B2,$60,$D3,"-/"
- $8C86 DEFM $1A,$94,"(",$91," doesn't have ",$60,$FF,$04," fare"
+ $8C86 DEFM $1A,$94,$28,$91," doesn't have ",$60,$FF,$04," fare"
  $8CA0 DEFM $08,"*+",$B3,"@Z@]"
  $8CA8 DEFM $0E,$95,"My last ",$60,$FF,$04,"!"
  $8CB6 DEFM $06,$9C,$60,$D3,"X",$A5
@@ -2117,8 +2116,8 @@ b$8711 DEFM $02,"L"
  $8CE8 DEFM $02,$AC
  $8CEA DEFM $05,$9C,$86,"@f"
  $8CEF DEFM $04,$94,$FE,$1C
- $8CF3 DEFM $04,$94,"@",$90
- $8CF7 DEFM $08,$94,"*",$BA,$85,",",$FE,"\""
+ $8CF3 DEFM $04,$94,$40,$90
+ $8CF7 DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
  $8CFF DEFM $03,$A5,$85
  $8D02 DEFM $07,"TP",$90,$02,$60,$D2
  $8D09 DEFM $06,"*",$B2,$60,$D0,"-"
@@ -2127,56 +2126,56 @@ b$8711 DEFM $02,"L"
  $8D21 DEFM $06,"*",$B2,$60,$D1,"-"
  $8D27 DEFM $0F,$95,"Rats! No film"
  $8D36 DEFM $0D,"*",$B3,"@d",$00,$00,$B3,"@e",$85,"-/"
- $8D43 DEFM $1D,$94,"(",$91," considers taking ",$FE,$06,"photo"
+ $8D43 DEFM $1D,$94,$28,$91," considers taking ",$FE,$06,"photo"
  $8D60 DEFM $18,$95,"No, nothing worthwhile"
- $8D78 DEFM $02,"*"
+ $8D78 DEFM $02,$2A
  $8D7A DEFM $08,$95,"Smile!"
  $8D82 DEFM $06,$98,"SNAP"
  $8D88 DEFM $06,$9A,"@c",$00,$14
  $8D8E DEFM $06,$99,"@d",$00,$00
  $8D94 DEFM $07,"TP",$90,$03,$C9,$CC
- $8D9B DEFM $05,"*",$B1,$82,"-"
+ $8D9B DEFM $05,$2A,$B1,$82,"-"
 ; Blocking message
  $8DA0 DEFM $06,$96,$8A," ",$FE,$01 
- $8DA6 DEFM $05,"*",$B0,$84,"-"
+ $8DA6 DEFM $05,$2A,$B0,$84,"-"
 ; Blocking message
  $8DAB DEFM $0E,$96,$8A," ",$FE,$03,$8B," ",$8C," who?" 
- $8DB9 DEFM $02,"*"
+ $8DB9 DEFM $02,$2A
  $8DBB DEFM $0C,$95,$FE,$03,$8B," please"
  $8DC7 DEFM $05,$92,$84,$00,$00
- $8DCC DEFM $04,"*",$BB,$84
+ $8DCC DEFM $04,$2A,$BB,$84
  $8DD0 DEFM $0A,$95,"Get off!"
  $8DDA DEFM $05,"*",$B2,$82,"-"
  $8DDF DEFM $12,$95,"I don't have ",$FE,$03,$8B
- $8DF1 DEFM $02,"*"
+ $8DF1 DEFM $02,$2A
  $8DF3 DEFM $04,$95,"OK"
  $8DF7 DEFM $05,$9C,$82,"@V"
  $8DFC DEFM $04,"TP",$90
- $8E00 DEFM $11,"*",$B6,$82,$B3,$82,$C2,"-.",$B6,$84,$B3,$84,$C2,"-./"
+ $8E00 DEFM $11,$2A,$B6,$82,$B3,$82,$C2,"-.",$B6,$84,$B3,$84,$C2,"-./"
 ; Blocking message
  $8E11 DEFM $06,$96,$8A," ",$FE,$01 
  $8E17 DEFM $0A,"*+",$B3,$84,$00,$00,$B6,$84,"/"
- $8E21 DEFM $05,$99,"@",$5E,$82
+ $8E21 DEFM $05,$99,$40,$5E,$82
  $8E26 DEFM $05,"*+",$B6,$82
- $8E2B DEFM $05,$99,"@",$5E,$84
+ $8E2B DEFM $05,$99,$40,$5E,$84
  $8E30 DEFM $04,"TP",$90
- $8E34 DEFM $05,"*",$B2,"@",$5E
+ $8E34 DEFM $05,$2A,$B2,$40,$5E
 ; Blocking message
- $8E39 DEFM $0B,$96,"*",$B3,"@",$5E,$82,",",$FE,$1E,$8B 
+ $8E39 DEFM $0B,$96,$2A,$B3,$40,$5E,$82,",",$FE,$1E,$8B 
 ; Blocking message
- $8E44 DEFM $0B,$96,"*",$B3,"@",$5E,$84,",",$FE,$1E,$8D 
- $8E4F DEFM $06,"*",$AF,"@",$5E,"-"
+ $8E44 DEFM $0B,$96,$2A,$B3,$40,$5E,$84,",",$FE,$1E,$8D 
+ $8E4F DEFM $06,"*",$AF,$40,$5E,"-"
 ; Blocking message
- $8E55 DEFM $0B,$96,"*",$B3,"@",$5E,$82,",",$FE,$1F,$8B
+ $8E55 DEFM $0B,$96,"*",$B3,$40,$5E,$82,",",$FE,$1F,$8B
 ; Blocking message
- $8E60 DEFM $0B,$96,"*",$B3,"@",$5E,$84,",",$FE,$1F,$8D 
- $8E6B DEFM $05,"*",$B5,"@",$5E
+ $8E60 DEFM $0B,$96,"*",$B3,$40,$5E,$84,",",$FE,$1F,$8D 
+ $8E6B DEFM $05,"*",$B5,$40,$5E
  $8E70 DEFM $0D,$95,"I ",$FE,$07,"get ",$FE,$04,"!"
  $8E7D DEFM $02,"*"
- $8E7F DEFM $10,$94,"*",$B3,$84,$00,$00,",",$91," ",$8A,"s ",$FE,$03,$8B
- $8E8F DEFM $10,$94,"*",$B6,$82,",",$91," ",$8A,"s ",$8B," ",$FE,$03,$8D
- $8E9F DEFM $10,$94,"*",$B6,$84,",",$91," ",$8A,"s ",$FE,$03,$8B," ",$8D
- $8EAF DEFM $05,$9C,"@",$5E,$86
+ $8E7F DEFM $10,$94,$2A,$B3,$84,$00,$00,",",$91," ",$8A,"s ",$FE,$03,$8B
+ $8E8F DEFM $10,$94,$2A,$B6,$82,",",$91," ",$8A,"s ",$8B," ",$FE,$03,$8D
+ $8E9F DEFM $10,$94,$2A,$B6,$84,",",$91," ",$8A,"s ",$FE,$03,$8B," ",$8D
+ $8EAF DEFM $05,$9C,$40,$5E,$86
  $8EB4 DEFM $0A,"TP",$91,"P",$95,"P",$92,"P",$94
  $8EBE DEFM $08,"*",$B2,$82,"-",$AF,$82,"."
 ; Blocking message
@@ -2219,21 +2218,21 @@ b$8711 DEFM $02,"L"
  $8FDC DEFM $04,$9C,$82,$85
  $8FE0 DEFM $06,"TP",$93,"P",$95
  $8FE6 DEFM $03,"*+"
- $8FE9 DEFM $06,$99,"@",$5E,$00,$00
+ $8FE9 DEFM $06,$99,$40,$5E,$00,$00
  $8FEF DEFM $08,"*+",$B1,$82,$B6,$84,"."
- $8FF7 DEFM $05,$99,"@",$5E,$82
+ $8FF7 DEFM $05,$99,$40,$5E,$82
  $8FFC DEFM $08,"*+",$B1,$84,$B6,$82,"."
- $9004 DEFM $05,$99,"@",$5E,$84
- $9009 DEFM $0D,"*",$B2,"@",$5E,"-",$B3,"@",$5E,$00,$00,"-."
+ $9004 DEFM $05,$99,$40,$5E,$84
+ $9009 DEFM $0D,"*",$B2,$40,$5E,"-",$B3,$40,$5E,$00,$00,"-."
 ; Blocking message
  $9016 DEFM $13,$96,$91," doesn't have it" 
  $9029 DEFM $0C,"*+",$B3,$82,$60,$D8,$B3,$84,$60,$D8,"/"
  $9035 DEFM $06,$99,"@g",$00,$00
- $903B DEFM $08,"*",$B3,"@",$5E,$00,$00,"-"
- $9043 DEFM $0A,$94,"(",$91," ",$8A,"s ",$FE,$03
- $904D DEFM $0A,$94,"*",$B1,$82,",@",$8B," ",$8D
- $9057 DEFM $0A,$94,"*",$B1,$84,",@",$8D," ",$8B
- $9061 DEFM $05,$9C,"@",$5E,$85
+ $903B DEFM $08,"*",$B3,$40,$5E,$00,$00,"-"
+ $9043 DEFM $0A,$94,$28,$91," ",$8A,"s ",$FE,$03
+ $904D DEFM $0A,$94,$2A,$B1,$82,",@",$8B," ",$8D
+ $9057 DEFM $0A,$94,$2A,$B1,$84,",@",$8D," ",$8B
+ $9061 DEFM $05,$9C,$40,$5E,$85
  $9066 DEFM $08,"TP",$93,"P",$95,"P",$94
  $906E DEFM $05,"*",$AF,$84,"-"
 ; Blocking message
@@ -2247,18 +2246,18 @@ b$8711 DEFM $02,"L"
  $90AF DEFM $06,$99,"@g",$00,$00
  $90B5 DEFM $06,"TP",$95,$03,$D4
  $90BB DEFM $03,"*+"
- $90BE DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
+ $90BE DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
  $90C9 DEFM $04,$9C,$82,$85
  $90CD DEFM $06,"*",$B3,$82,$60,$E2
  $90D3 DEFM $06,$98,"SMSH"
  $90D9 DEFM $05,$9C,$82,"X",$A5
  $90DE DEFM $05,"*",$B9,$00,$1E
- $90E3 DEFM $0D,$94,"*",$B0,$84,",@",$FE,$19,$FE,$1D," ",$8D
- $90F0 DEFM $10,$94,"*",$B0,$84,"-,@",$FE,$19,$FE,$1D," ",$FE,$03,$8D
+ $90E3 DEFM $0D,$94,$2A,$B0,$84,",@",$FE,$19,$FE,$1D," ",$8D
+ $90F0 DEFM $10,$94,$2A,$B0,$84,"-,@",$FE,$19,$FE,$1D," ",$FE,$03,$8D
  $9100 DEFM $05,"*",$B0,$84,"-"
  $9105 DEFM $09,$94,"@Boing!"
  $910E DEFM $05,"*",$B9,$00,"2"
- $9113 DEFM $11,$94,"@",$8D," ducks. It ",$FE,$1D
+ $9113 DEFM $11,$94,$40,$8D," ducks. It ",$FE,$1D
  $9124 DEFM $03,"*+"
  $9127 DEFM $06,$98,"THUD"
  $912D DEFM $05,$99,"@Y",$84
@@ -2268,14 +2267,14 @@ b$8711 DEFM $02,"L"
  $914C DEFM $11,$95,"No, Silly idea!"
  $915D DEFM $08,"TP",$94,"P",$95,$03,$D2
  $9165 DEFM $03,"*+"
- $9168 DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
+ $9168 DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
  $9173 DEFM $0A,"*",$B3,$81,"P",$94,$B9,$00,$1E,"."
  $917D DEFM $05,$92,$84,$00,$00
  $9182 DEFM $08,$95,"No t",$FE,$1A
- $918A DEFM $0F,$94,"@",$8D," refuses it"
+ $918A DEFM $0F,$94,$40,$8D," refuses it"
  $9199 DEFM $03,"*+"
- $919C DEFM $14,$94,"*",$B3,$81,"P",$94,",",$8D," takes it",$FE,$05
- $91B0 DEFM $16,$94,"*",$B3,$81,"P",$95,",",$8D," catches it",$FE,$05
+ $919C DEFM $14,$94,$2A,$B3,$81,"P",$94,",",$8D," takes it",$FE,$05
+ $91B0 DEFM $16,$94,$2A,$B3,$81,"P",$95,",",$8D," catches it",$FE,$05
  $91C6 DEFM $05,"*",$B9,$00,"2"
  $91CB DEFM $05,$92,$84,$00,$00
  $91D0 DEFM $11,$95,"T",$FE,$1A,", but no t",$FE,$1A
@@ -2302,9 +2301,9 @@ b$8711 DEFM $02,"L"
 ; Blocking message
  $9251 DEFM $08,$96,$8A," ",$FE,$00,$8B,"?" 
  $9259 DEFM $03,"*+"
- $925C DEFM $0D,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
+ $925C DEFM $0D,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
  $9269 DEFM $05,"*",$B5,$82,"-"
- $926E DEFM $0C,$94,"@",$FE,$00,$FE,$06,"goon!"
+ $926E DEFM $0C,$94,$40,$FE,$00,$FE,$06,"goon!"
  $927A DEFM $02,"*"
  $927C DEFM $03,$A3,$82
  $927F DEFM $0F,"TP",$98,"P",$9A,$02,$60,$DD,$60,$DE,$60,$DF,$60,$E0
@@ -2346,7 +2345,7 @@ b$8711 DEFM $02,"L"
  $9427 DEFM $17,$95,"Get off! I'm innocent"
  $943E DEFM $05,$9C,"h",$E7,$85
  $9443 DEFM $06,$92,"h",$E7,$00,$00
- $9449 DEFM $12,$94,"(",$FE,$03,"police arrive"
+ $9449 DEFM $12,$94,$28,$FE,$03,"police arrive"
  $945B DEFM $06,$99,"@Y",$00,$00
  $9461 DEFM $0E,$95,"Come with me"
  $946F DEFM $06,$9C,"h",$E7,"X",$B0
@@ -2381,22 +2380,24 @@ b$8711 DEFM $02,"L"
  $955B DEFM $17,$95,"*",$B3,"@a",$00,$01,",Mega! Redhorse"
  $9572 DEFM $19,$95,"*",$B3,"@a",$00,$02,",Good show Redbus"
  $958B DEFM $04,$A7,"h",$E4
- $958F DEFM $0B,"*",$B3,"@",$60,$00,$01,$BB,$82,"-."
+ $958F DEFM $0B,"*",$B3,$40,$60,$00,$01,$BB,$82,"-."
  $959A DEFM $03,$A7,$82
- $959D DEFM $0B,"*",$B3,"@",$60,$00,$00,$BB,$82,"-."
+ $959D DEFM $0B,"*",$B3,$40,$60,$00,$00,$BB,$82,"-."
  $95A8 DEFM $03,$A7,$82
+ ; Speech - Have this radio
  $95AB DEFM $11,$95,"Have this radio"
- $95BC DEFM "\"",$94,"(Recognition as ",$FE,$06,"crime fighter!"
- $95DE DEFM $06,$99,"@",$60,$00,$01
+ ; Recognition as [a ]crime fighter!
+ $95BC DEFM $22,$94,$28,"Recognition as ",$FE,$06,"crime fighter!"
+ $95DE DEFM $06,$99,$40,$60,$00,$01
  $95E4 DEFM $06,$9C,$60,$D6,"h",$E4
  $95EA DEFM $04,"TP",$98
- $95EE DEFM $04,"*",$B7,$82
+ $95EE DEFM $04,$2A,$B7,$82
  $95F2 DEFM $0E,$94,$91," searches ",$90
  $9600 DEFM $02,$AB
- $9602 DEFM $05,$92,$86,"@["
+ $9602 DEFM $05,$92,$86,$40,$5B
  $9607 DEFM $02,$AC
  $9609 DEFM $03,$A3,$85
- $960C DEFM $08,$94,"*",$BA,$85,",",$FE,"\""
+ $960C DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
  $9614 DEFM $03,$A5,$85
  $9617 DEFM $04,"*",$B1,$82
  $961B DEFM $0A,$94,$91," ",$8A,"s ",$FE,$03,$8B
@@ -2404,7 +2405,7 @@ b$8711 DEFM $02,"L"
  $9628 DEFM $0B,"*",$AF,"h",$E3,$B5,$82,$BB,$82,"./"
  $9633 DEFM $05,$92,$82,$00,$00
  $9638 DEFM $14,$95,"Get off you wally!"
- $964C DEFM $0C,$94,"(",$91," refuses"
+ $964C DEFM $0C,$94,$28,$91," refuses"
  $9658 DEFM $11,$94,"@to be searched"
  $9669 DEFM $06,"*+",$B5,$82,"-"
  $966F DEFM $06,$9B,"@W",$00,$02
@@ -2412,7 +2413,7 @@ b$8711 DEFM $02,"L"
  $9677 DEFM $16,$94,$91," does ",$FE,$06,"body search"
  $968D DEFM $0D,$95,"*",$B3,$82,$86,",Kinky!"
  $969A DEFM $0E,$95,"*",$BA,$82,"-,Nothing"
- $96A8 DEFM $11,$94,"*",$BA,$82,",=(",$91," finds",$FE,$05
+ $96A8 DEFM $11,$94,$2A,$BA,$82,",=(",$91," finds",$FE,$05
  $96B9 DEFM $03,$A5,$82
  $96BC DEFM $04,"TP",$9A
  $96C0 DEFM $03,"*+"
@@ -2420,7 +2421,7 @@ b$8711 DEFM $02,"L"
  $96C9 DEFM $10,"*+",$B3,$82,$00,$00,$B3,$83,$00,$00,$B3,$83,$C8,"/."
  $96D9 DEFM $0E,$94,$91," ",$FE,$08,"around",$FE,$05
  $96E7 DEFM $03,$94,$90
- $96EA DEFM $08,$94,"*",$BA,$85,",",$FE,"\""
+ $96EA DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
  $96F2 DEFM $03,$A5,$85
  $96F5 DEFM $06,$99,"@Z",$00,$01
  $96FB DEFM $0C,"*",$B3,"@Z",$00,$01,$B3,$80,$C7,"-."
@@ -2443,7 +2444,7 @@ b$8711 DEFM $02,"L"
  $9753 DEFM $05,$92,$86,"@["
  $9758 DEFM $02,$AC
  $975A DEFM $03,$A3,$85
- $975D DEFM $08,$94,"*",$BA,$85,",",$FE,"\""
+ $975D DEFM $08,$94,$2A,$BA,$85,",",$FE,"\""
  $9765 DEFM $03,$A5,$85
  $9768 DEFM $05,"*",$AF,$82,"-"
 ; Blocking message
@@ -2451,12 +2452,12 @@ b$8711 DEFM $02,"L"
 ; Blocking message
  $977C DEFM $0C,$96,"*",$B0,$82,",",$8B,$FE,$18,$FE,$17,$90 
  $9788 DEFM $02,"*"
- $978A DEFM $11,$94,"*",$B0,$82,"-,",$91," ",$8A,"s ",$8C," ",$FE,$03,$8B
- $979B DEFM $0D,$94,"*",$B0,$82,",",$91," ",$FE,$08,$FE,$17,$8B
+ $978A DEFM $11,$94,$2A,$B0,$82,"-,",$91," ",$8A,"s ",$8C," ",$FE,$03,$8B
+ $979B DEFM $0D,$94,$2A,$B0,$82,",",$91," ",$FE,$08,$FE,$17,$8B
  $97A8 DEFM $03,$A3,$82
  $97AB DEFM $04,"TP",$9B
  $97AF DEFM $05,"*",$BA,$86,"-"
- $97B4 DEFM $12,$94,"(",$91," ",$FE,$08,$FE,$17,"his hands"
+ $97B4 DEFM $12,$94,$28,$91," ",$FE,$08,$FE,$17,"his hands"
  $97C6 DEFM $14,$94,"then on his person"
  $97DA DEFM $17,$95,"*",$B3,"@a",$00,$00,",Not a sausage!"
  $97F1 DEFM "'",$95,"*",$B3,"@a",$00,$01,",Jumping Jelly Beans - nothing!"
@@ -2493,14 +2494,14 @@ b$8711 DEFM $02,"L"
  $994A DEFM $17,$96,$91," must get ",$FE,$03,$8D," first!"
  $9961 DEFM $05,"*+",$B0,$82
  $9966 DEFM $05,$99,"@Y",$82
- $996B DEFM $0B,$94,"(",$91," ",$8A,"s ",$8B,$FE,$05
- $9976 DEFM $08,$94,"@",$8C," ",$FE,$03,$8D
+ $996B DEFM $0B,$94,$28,$91," ",$8A,"s ",$8B,$FE,$05
+ $9976 DEFM $08,$94,$40,$8C," ",$FE,$03,$8D
  $997E DEFM $0E,$95,"Take this ",$8B,"!"
  $998C DEFM $05,$98,"POW"
  $9991 DEFM $0B,$98,"*",$B9,$00,"<,WACK"
  $999C DEFM $0B,$98,"*",$B9,$00,$1E,",WANG"
  $99A7 DEFM $05,"*",$B0,$82,"-"
- $99AC DEFM $12,$94,"*",$B0,$82,"-,(",$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
+ $99AC DEFM $12,$94,$2A,$B0,$82,"-,(",$91," ",$8A,"s ",$FE,$03,$8B,$FE,$05
  $99BE DEFM $06,$98,"OUCH"
  $99C4 DEFM $08,$94,"Silly!"
  $99CC DEFM $04,"TP",$9C
@@ -2561,9 +2562,9 @@ b$8711 DEFM $02,"L"
  $9B1C DEFM $09,$94,"Woops",$FE,$05
  $9B25 DEFM $06,"*+",$BB,"@Y"
  $9B2B DEFM $04,$AD,"@Y"
- $9B2F DEFM $15,$94,"*",$B3,"@a",$00,$00,",",$91," gets rough"
- $9B44 DEFM $13,$94,"*",$B3,"@a",$00,$01,",",$91," is angry"
- $9B57 DEFM $11,$94,"*",$B3,"@a",$00,$02,",Trouble!"
+ $9B2F DEFM $15,$94,$2A,$B3,"@a",$00,$00,",",$91," gets rough"
+ $9B44 DEFM $13,$94,$2A,$B3,"@a",$00,$01,",",$91," is angry"
+ $9B57 DEFM $11,$94,$2A,$B3,"@a",$00,$02,",Trouble!"
  $9B68 DEFM $02,$AE
  $9B6A DEFM $0D,$98,"*",$B3,"@b",$00,$00,",WHAM"
  $9B77 DEFM $0D,$98,"*",$B3,"@b",$00,$01,",WACK"
@@ -2666,7 +2667,7 @@ b$8711 DEFM $02,"L"
  $9EA6 DEFM $1D,$95,"WANTED - CRIME PHOTOGRAPHER" 
  $9EC3 DEFM $06,$92,"h",$E6,$00,$00
  $9EC9 DEFM $06,$9C,"h",$E6,"X",$AB
- $9ECF DEFM $12,$94,"*",$AF,"h",$E6,"-,",$91," enters",$FE,$05
+ $9ECF DEFM $12,$94,$2A,$AF,"h",$E6,"-,",$91," enters",$FE,$05
 ; Speech
  $9EE1 DEFM "\"",$95,$FE,$03,"job's yours! Say wh",$FE,$17,"you need?" 
  $9F03 DEFM $06,$99,"@_",$00,$01
@@ -2830,8 +2831,8 @@ b$8711 DEFM $02,"L"
  $A3AC DEFM $0C,"TP",$94,$02,$60,$E2,$03,$D2,$04,"h",$EA
  $A3B8 DEFM $05,"*",$B2,$60,$E2
  $A3BD DEFM $06,$9C,$60,$E2,"X",$A5
- $A3C3 DEFM $0E,$94,"(",$91," gives ",$FE,$03,$8B
- $A3D1 DEFM $08,$94,"@",$8C," ",$FE,$03,$8D
+ $A3C3 DEFM $0E,$94,$28,$91," gives ",$FE,$03,$8B
+ $A3D1 DEFM $08,$94,$40,$8C," ",$FE,$03,$8D
  $A3D9 DEFM $06,$92,"h",$EA,$00,$00
 ; Speech
  $A3DF DEFM $10,$95,$FE,$03,"stolen vase!"
@@ -3056,7 +3057,7 @@ b$8711 DEFM $02,"L"
  $AA51 DEFM $09,"N",$FE,$03,"train"
  $AA5A DEFM $04,"X",$FE," "
 
-; Data table 0D
+; Data table 0D - Logic for objects
 b$AA5E DEFM $02,"O"
  $AA60 DEFM $08,"Ncamera"
  $AA68 DEFM $16,"D*",$B2,$60,$D1,",",$FE,$06,"loaded camera"
@@ -3136,7 +3137,7 @@ b$AA5E DEFM $02,"O"
  $ADDA DEFM $08,"D",$FE,$06,"vase"
  $ADE2 DEFM $0F,"Xlooks ancient"
 
-; Data table 0E
+; Data table 0E - Logic for characters
 b$ADF1 DEFM $02,"C"
  $ADF3 DEFM $07,"Nkevin"
  $ADFA DEFM $07,"DKEVIN"
@@ -3182,8 +3183,8 @@ b$ADF1 DEFM $02,"C"
  $AF62 DEFB $DC,$03,$D2,$04,$68,$E5
  $AF68 DEFM $09,"*",$B2,$60,$DC,$AF,"h",$E5,"."
  $AF71 DEFM $06,$9C,$60,$DC,"h",$E5
- $AF77 DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
- $AF82 DEFM $06,$94,"@",$8C," ",$8D
+ $AF77 DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
+ $AF82 DEFM $06,$94,$40,$8C," ",$8D
  $AF88 DEFM $06,$92,"h",$E5,$00,$00
  $AF8E DEFM $16,$95,"A handbag siren! Ta!"
  $AFA4 DEFM $02,"C"
@@ -3208,8 +3209,8 @@ b$ADF1 DEFM $02,"C"
  $B07E DEFM $15,$94,$91," hands over ",$FE,$03,"film"
  $B093 DEFM $06,$92,"h",$E6,$00,$00
  $B099 DEFM $09,$95,"Scoops!"
- $B0A2 DEFM $0D,$94,"(",$91," pays ",$60,$FF,$0D
- $B0AF DEFM $16,$94,"@",$FE,$19,"issues ",$FE,$06,"new film"
+ $B0A2 DEFM $0D,$94,$28,$91," pays ",$60,$FF,$0D
+ $B0AF DEFM $16,$94,$40,$FE,$19,"issues ",$FE,$06,"new film"
  $B0C5 DEFM $06,$9C,$60,$D3,"h",$E3
  $B0CB DEFM $06,$9A,"@]@c"
  $B0D1 DEFM $06,$99,"@c",$00,$00
@@ -3239,7 +3240,7 @@ b$ADF1 DEFM $02,"C"
  $B1AB DEFB $02,$54
  $B1AD DEFM $0E,"*",$AF,"h",$EB,$B3,"@g",$86,$BB,"h",$EB,".."
  $B1BB DEFM $05,$98,"ZAP"
- $B1C0 DEFM $0D,$94,"(",$91," is saved"
+ $B1C0 DEFM $0D,$94,$28,$91," is saved"
  $B1CD DEFM $0D,$94,"@by ",$FE,$03,"boots"
  $B1DA DEFM $06,$92,"h",$EB,$00,$00
  $B1E0 DEFM $08,$95,"Blast!"
@@ -3260,8 +3261,8 @@ b$ADF1 DEFM $02,"C"
  $B262 DEFB $DB,$03,$D2,$D4,$04,$68,$EC
  $B269 DEFM $0D,"*",$AF,"h",$EC,$B2,$60,$DB,$BB,"h",$EC,".."
  $B276 DEFM $06,$98,"DING"
- $B27C DEFM $0B,$94,"(",$91," ",$8A,"s ",$FE,$03,$8B
- $B287 DEFM $06,$94,"@",$8C," ",$8D
+ $B27C DEFM $0B,$94,$28,$91," ",$8A,"s ",$FE,$03,$8B
+ $B287 DEFM $06,$94,$40,$8C," ",$8D
  $B28D DEFM $06,$92,"h",$EC,$00,$00
  $B293 DEFM $0B,$95,"Nooo oo o"
  $B29E DEFM $12,$94,$91," is immobilised"
@@ -3301,8 +3302,8 @@ b$ADF1 DEFM $02,"C"
  $B3D6 DEFM $06,"SP",$97,"P",$98
  $B3DC DEFM $06,"Kkwah"
  $B3E2 DEFM $0A,"*+",$AF,"h",$EE,$BB,"h",$EE,"."
- $B3EC DEFM $06,$94,"(",$91,$FE,$1B
- $B3F2 DEFM $1C,$94,"@",$FE,$03,"spell's target has gone"
+ $B3EC DEFM $06,$94,$28,$91,$FE,$1B
+ $B3F2 DEFM $1C,$94,$40,$FE,$03,"spell's target has gone"
  $B40E DEFM $06,$92,"h",$EE,$00,$00
  $B414 DEFM $15,$94,"it affects ",$FE,$03,"caster"
  $B429 DEFM $08,$95,"Oh n",$FE,$05
@@ -3351,13 +3352,14 @@ b$ADF1 DEFM $02,"C"
  $B5FB DEFM $02,"C"
  $B5FD DEFM $02,"C"
 
-; Data table 0F
+; Data table 0F - Logic for timed actions
 b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B605 DEFB $06,$99,$40,$56,$68,$E3
  $B60B DEFB $06,$A9,$68,$E4,$40,$58
 ; Blocking message - "[<<< Press SPACE to] Start >>>"
  $B611 DEFM $0E,$96,$FE,$15," Start >>>"
  $B61F DEFB $06,$45,$02,$73,$68,$E3
+; [Player] awoke in Hospital
  $B625 DEFM $16,$94,$28,$91," awoke in Hospital"
 ; Speech - "How did I get here?"
  $B63B DEFM $16,$95,"How did I get here? "
@@ -3376,7 +3378,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B6B9 DEFB $05,$93,$86,$00,$01
  $B6BE DEFM $1A,"*+",$B3,$81,"P",$8D,$B3,$81,"P",$8E,$B6,$82,$B3,$81,"P",$97,$B3,$81,"P",$9D,"////-"
  $B6D8 DEFM $04,$AD,"@V"
- $B6DC DEFM $21,$94,"*",$B3,$81,"P",$96,"-",$B3,$81,"P",$96,$B3,"@b",$00,$02,"./,Time passes",$FE,$05
+ $B6DC DEFM $21,$94,$2A,$B3,$81,"P",$96,"-",$B3,$81,"P",$96,$B3,"@b",$00,$02,"./,Time passes",$FE,$05
  $B6FD DEFM $02,$AE
  $B6FF DEFM $03,"*+"
  $B702 DEFM $06,$9A,"@b",$00,$01
@@ -3392,8 +3394,8 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B746 DEFM $06,$AA,"h",$E4,"@X"
  $B74C DEFM $08,"*+",$B4,"@X",$00,"\""
  $B754 DEFM $06,$99,"@X",$00,"\""
- $B75A DEFM $15,"*+",$B3,"@Vh",$E4,$B3,"@W",$00,$00,$B3,"@",$60,$00,$00,"-.."
- $B76F DEFM $06,$99,"@",$60,$00,$00
+ $B75A DEFM $15,"*+",$B3,"@Vh",$E4,$B3,"@W",$00,$00,$B3,$40,$60,$00,$00,"-.."
+ $B76F DEFM $06,$99,$40,$60,$00,$00
  $B775 DEFM $06,$9C,$60,$D6,"X",$A5
  $B77B DEFM $04,$AD,"h",$E4
  $B77F DEFM $05,$9C,"h",$E7,$85
@@ -3412,6 +3414,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B7E6 DEFM $06,$92,"h",$E4,$00,$00
  $B7EC DEFM $03,"*+"
  $B7EF DEFM $02,$AC
+ ; [Player] has no energy!
  $B7F1 DEFM $12,$94,$91," has no energy!"
  $B803 DEFM $06,$98,"KWAH"
  $B809 DEFM $05,$9C,"h",$E3,$85
@@ -3442,7 +3445,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B8C3 DEFM $06,$99,"@eX",$AC
  $B8C9 DEFM $03,"*+"
  $B8CC DEFM $05,$9C,$86,"@e"
- $B8D1 DEFM $0C,"*+",$B3,"@",$60,$00,$01,$AF,"@V/"
+ $B8D1 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
  $B8DD DEFM $02,$AC
  $B8DF DEFM $06,$92,"@V",$00,$00
  $B8E5 DEFM $02,$AC
@@ -3453,7 +3456,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B912 DEFM $19,$95,"*",$B3,"@b",$00,$01,",Hands up sucker!"
  $B92B DEFM $16,$95,"*",$B3,"@b",$00,$02,",I'll take ",$FE,$04,"!"
  $B941 DEFM $06,$99,"@Y",$00,$00
- $B947 DEFM $18,$97,"*",$B3,"@",$60,$00,$01,$AF,"@V-.,Mugging",$FE,$05,$90
+ $B947 DEFM $18,$97,"*",$B3,$40,$60,$00,$01,$AF,"@V-.,Mugging",$FE,$05,$90
  $B95F DEFM $02,"*"
  $B961 DEFM $05,$9C,$86,"X",$A5
  $B966 DEFM $06,$9C,"h",$EF,"@e"
@@ -3462,6 +3465,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $B978 DEFM $06,$93,"h",$F4,$00,$1B
  $B97E DEFM $05,"*",$B9,$00,$14
  $B983 DEFM $05,$9C,$86,"@e"
+ ; [The ]police arrive
  $B988 DEFM $11,$94,$FE,$03,"police arrive"
  $B999 DEFM $0F,$94,"They book him"
  $B9A8 DEFM $05,$9C,$86,"X",$A5
@@ -3491,14 +3495,14 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $BA3E DEFM $06,$99,"@eX",$B5
  $BA44 DEFM $06,$99,"@d",$00,$01
  $BA4A DEFM $05,$9C,$86,"@e"
- $BA4F DEFM $0C,"*+",$B3,"@",$60,$00,$01,$AF,"@V/"
+ $BA4F DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
  $BA5B DEFM $02,$AC
  $BA5D DEFM $06,$92,"@V",$00,$00
  $BA63 DEFM $02,$AC
  $BA65 DEFM $02,"*"
  $BA67 DEFM $05,$94,$91,$FE,$1B
  $BA6C DEFM $0D,$95,"No one move"
- $BA79 DEFM $1B,$97,"*",$AF,"@V-",$B3,"@",$60,$00,$01,".,",$91,$FE,$05,"robbery",$FE,$05,$90
+ $BA79 DEFM $1B,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"robbery",$FE,$05,$90
  $BA94 DEFM $06,$92,"h",$EE,$00,$0D
  $BA9A DEFM $06,$92,"h",$EB,$00,$00
  $BAA0 DEFM $06,"*",$B3,$85,"@e"
@@ -3513,14 +3517,14 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $BAD1 DEFM $06,$99,"@eX",$B7
  $BAD7 DEFM $06,$99,"@d",$00,$01
  $BADD DEFM $05,$9C,$86,"@e"
- $BAE2 DEFM $0C,"*+",$B3,"@",$60,$00,$01,$AF,"@V/"
+ $BAE2 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
  $BAEE DEFM $02,$AC
  $BAF0 DEFM $06,$92,"@V",$00,$00
  $BAF6 DEFM $02,$AC
  $BAF8 DEFM $02,"*"
  $BAFA DEFM $0B,$94,$91," runs in"
  $BB05 DEFM $0C,$95,"Raise 'em!"
- $BB11 DEFM $18,$97,"*",$AF,"@V-",$B3,"@",$60,$00,$01,".,",$91,$FE,$05,"raid",$FE,$05,$90
+ $BB11 DEFM $18,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"raid",$FE,$05,$90
  $BB29 DEFM $06,$92,"h",$EE,$00,$0D
  $BB2F DEFM $06,$92,"h",$EC,$00,$00
  $BB35 DEFM $06,"*",$B3,$85,"@e"
@@ -3535,14 +3539,14 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $BB68 DEFM $06,$99,"@eX",$C6
  $BB6E DEFM $06,$99,"@d",$00,$01
  $BB74 DEFM $05,$9C,$86,"@e"
- $BB79 DEFM $0C,"*+",$B3,"@",$60,$00,$01,$AF,"@V/"
+ $BB79 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
  $BB85 DEFM $02,$AC
  $BB87 DEFM $06,$92,"@V",$00,$00
  $BB8D DEFM $02,$AC
  $BB8F DEFM $02,"*"
  $BB91 DEFM $05,$94,$91,$FE,$1B
  $BB96 DEFM $09,$95,"Eeee..!"
- $BB9F DEFM $1C,$97,"*",$AF,"@V-",$B3,"@",$60,$00,$01,".,",$91,$FE,$05,"break in",$FE,$05,$90
+ $BB9F DEFM $1C,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"break in",$FE,$05,$90
  $BBBB DEFM $06,$92,"h",$EE,$00,$0D
  $BBC1 DEFM $06,$92,"h",$ED,$00,$00
  $BBC7 DEFM $06,"*",$B3,$85,"@e"
@@ -3558,7 +3562,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $BC02 DEFM $06,$9C,"h",$E5,"X",$BC
  $BC08 DEFM $06,$9C,"h",$F1,"X",$BC
  $BC0E DEFM $11,$94,$91," is confronted"
- $BC1F DEFM $10,"*+",$AF,"@V",$B3,"@",$60,$00,$01,$B2,$60,$DC,"./"
+ $BC1F DEFM $10,"*+",$AF,"@V",$B3,$40,$60,$00,$01,$B2,$60,$DC,"./"
  $BC2F DEFM $02,$AC
  $BC31 DEFM $06,$92,"@V",$00,$00
  $BC37 DEFM $02,$AC
@@ -3566,7 +3570,7 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $BC3E DEFM $06,$9C,$60,$DC,"X",$BC
  $BC44 DEFM $12,$94,"She drops ",$FE,$03,"tube"
  $BC56 DEFM $06,$98,"WAIL"
- $BC5C DEFM $1F,$97,"*",$B3,"@",$60,$00,$01,",Siren",$FE,$05,"blackheath lane"
+ $BC5C DEFM $1F,$97,"*",$B3,$40,$60,$00,$01,",Siren",$FE,$05,"blackheath lane"
  $BC7B DEFM $06,$9C,"h",$F1,"X",$BD
  $BC81 DEFM $10,$94,$FE,$03,"man runs off"
  $BC91 DEFM $06,"*",$B2,$60,$DC,"-"
@@ -3580,14 +3584,14 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
  $BCC3 DEFM $06,$99,"@eX",$B3
  $BCC9 DEFM $06,$99,"@d",$00,$01
  $BCCF DEFM $05,$9C,$86,"@e"
- $BCD4 DEFM $0C,"*+",$B3,"@",$60,$00,$01,$AF,"@V/"
+ $BCD4 DEFM $0C,"*+",$B3,$40,$60,$00,$01,$AF,"@V/"
  $BCE0 DEFM $02,$AC
  $BCE2 DEFM $06,$92,"@V",$00,$00
  $BCE8 DEFM $02,$AC
  $BCEA DEFM $02,"*"
  $BCEC DEFM $05,$94,$91,$FE,$1B
  $BCF1 DEFM $17,$95,"I comm",$FE,$19,"you",$FE,$05,"be still"
- $BD08 DEFM $19,$97,"*",$AF,"@V-",$B3,"@",$60,$00,$01,".,",$91,$FE,$05,"theft",$FE,$05,$90
+ $BD08 DEFM $19,$97,"*",$AF,"@V-",$B3,$40,$60,$00,$01,".,",$91,$FE,$05,"theft",$FE,$05,$90
  $BD21 DEFM $06,$92,"h",$EB,$00,$0D
  $BD27 DEFM $06,$92,"h",$EE,$00,$00
  $BD2D DEFM $06,"*",$B3,$85,"@e"
@@ -3814,7 +3818,7 @@ b$BF07 DEFB $00
 
 ; Status bar graphics
 ;
-; #CALL:print_udg(#PC,status_bar,3,4,56)
+; #CALL(print_udg(#PC,status_bar,3,4,56))
 b$BF08 DEFB $FF,$FF,$FF,$FF,$FF,$FF,$00,$00
  $BF10 DEFB $00,$FF,$FF,$FF,$00,$00,$00,$FF
  $BF18 DEFB $FF,$FF,$00,$00,$00,$39,$CF,$FF
@@ -3923,6 +3927,8 @@ b$BFB0 DEFB $01         ; Set to 1 to enable interrupts or 0 to disable
 g$BFC5 DEFB $00
 
 ; Current time (in minutes)
+;
+; Initialized by the routine at #R$E186, updated by the routine at #R$BFDC, read by the routine at #R$E252
 g$BFC6 DEFW $0000
 
 ; Current time (in digits)
@@ -4170,7 +4176,7 @@ g$C2C7 DEFB $00
 ; Nth index for current command
 g$C2C8 DEFB $01
 
-; Game status buffer entry at C2C9
+; Character position for current command
 g$C2C9 DEFB $00
 
 ; Cursor position in command window
@@ -4265,9 +4271,9 @@ c$C326 LD ($C2D0),A  ; Set the last printed character to this one
  $C35D LD A,C        ;
  $C35E CP $1F        ;
  $C360 JP NZ,$C448   ;
- $C363 LD HL,($C2C8) ;
+ $C363 LD HL,($C2C8) ; { Set character position of the current command to 0
  $C366 LD L,$00      ;
- $C368 LD ($C2C8),HL ;
+ $C368 LD ($C2C8),HL ; }
  $C36B LD BC,($C2CA) ; { Increase the cursor by 2 characters
  $C36F LD C,$02      ;
  $C371 LD ($C2CA),BC ; }
@@ -4406,77 +4412,80 @@ c$C448 LD BC,($C2CA) ; Get the cursor position
 ; and #R$C5E0.
 ;
 ; H Index of command in history
+; L Character position in the command
 ; HL On exit, points to the command data
-c$C475 PUSH HL       ;
- $C476 PUSH HL       ;
- $C477 POP BC        ;
- $C478 LD HL,$C155   ;
- $C47B LD A,B        ;
- $C47C CP $00        ;
- $C47E JR Z,$C486    ;
- $C480 LD DE,$001D   ;
+c$C475 PUSH HL       ; Store the index and position
+ $C476 PUSH HL       ; { Put the index in #REGb
+ $C477 POP BC        ; }
+ $C478 LD HL,$C155   ; Point #REGhl at the command history (#R$C155)
+ $C47B LD A,B        ; { Have we got to the right command?
+ $C47C CP $00        ; }
+ $C47E JR Z,$C486    ; Jump forward if so
+ $C480 LD DE,$001D   ; { Otherwise, skip to the next one
 *$C483 ADD HL,DE     ;
- $C484 DJNZ $C483    ;
-*$C486 POP DE        ;
- $C487 LD D,$00      ;
- $C489 ADD HL,DE     ;
- $C48A RET           ;
+ $C484 DJNZ $C483    ; }
+; At this point, #REGhl is pointing to the right command
+*$C486 POP DE        ; Restore the command position
+ $C487 LD D,$00      ; { Add it to the start of this command
+ $C489 ADD HL,DE     ; and return
+ $C48A RET           ; }
 
-; Data block at C48B
+; Temporary storage for copying command screen data
 b$C48B DEFB $00,$00
 
-; Routine at C48D
+; Copy command screen data (?)
 ;
 ; Used by the routine at #R$C3A8.
-c$C48D LD BC,$1302   ;
-*$C490 PUSH BC       ;
+c$C48D LD BC,$1302   ; { Set co-ordinate 02,#N$13}
+*$C490 PUSH BC       ; Store this
  $C491 CALL $C78C    ; Convert co-ordinates to a screen address
- $C494 LD HL,($BF6A) ;
- $C497 LD DE,$0020   ;
- $C49A SBC HL,DE     ;
- $C49C EX DE,HL      ;
- $C49D LD HL,($BF6A) ;
- $C4A0 LD A,$08      ;
-*$C4A2 LD ($C48B),A  ;
- $C4A5 LD BC,$001D   ;
- $C4A8 PUSH HL       ;
+ $C494 LD HL,($BF6A) ; Get the current display address (#R$BF6A)
+ $C497 LD DE,$0020   ; { Move up a row
+ $C49A SBC HL,DE     ; }
+ $C49C EX DE,HL      ; Store this in #REGde
+ $C49D LD HL,($BF6A) ; Get the current display address (#R$BF6A)
+ $C4A0 LD A,$08      ; { Set 8 rows to copy
+*$C4A2 LD ($C48B),A  ; }
+ $C4A5 LD BC,$001D   ; #N$1D bytes to copy
+ $C4A8 PUSH HL       ; { Copy the screen
  $C4A9 PUSH DE       ;
- $C4AA LDIR          ;
+ $C4AA LDIR          ; 
  $C4AC POP DE        ;
- $C4AD POP HL        ;
- $C4AE INC H         ;
- $C4AF INC D         ;
- $C4B0 LD A,($C48B)  ;
- $C4B3 SUB $01       ;
- $C4B5 CP $00        ;
- $C4B7 JR NZ,$C4A2   ;
- $C4B9 POP BC        ;
- $C4BA INC B         ;
- $C4BB LD A,B        ;
- $C4BC CP $16        ;
- $C4BE JR Z,$C4C2    ;
- $C4C0 JR $C490      ;
+ $C4AD POP HL        ; }
+ $C4AE INC H         ; { Move forward a row
+ $C4AF INC D         ; }
+ $C4B0 LD A,($C48B)  ; { Decrement row count
+ $C4B3 SUB $01       ; }
+ $C4B5 CP $00        ; { Loop if there is more to do
+ $C4B7 JR NZ,$C4A2   ; }
+ $C4B9 POP BC        ; Restore base co-ordinate
+ $C4BA INC B         ; Increment the current column
+ $C4BB LD A,B        ; { Has the column count reached #N$16?
+ $C4BC CP $16        ; }
+ $C4BE JR Z,$C4C2    ; Jump forward if it has
+ $C4C0 JR $C490      ; Otherwise, loop back to copy more
+; At this point, all screen data has been copied
 *$C4C2 LD HL,($C2C8) ;
  $C4C5 LD L,$00      ;
  $C4C7 CALL $C475    ;
  $C4CA PUSH HL       ;
  $C4CB POP IY        ;
- $C4CD LD BC,$1502   ;
+ $C4CD LD BC,$1502   ; { Set co-ordinate 02, #N$15 }
  $C4D0 CALL $C78C    ; Convert co-ordinates to a screen address
  $C4D3 CALL $C77D    ;
  $C4D6 RET           ;
 
-; Routine at C4D7
+; Copy command screen data (?)
 ;
 ; Used by the routine at #R$C3FF.
-c$C4D7 LD BC,$1402   ;
+c$C4D7 LD BC,$1402   ; { Set co-ordinate 02, #N$14 }
 *$C4DA PUSH BC       ;
  $C4DB CALL $C78C    ; Convert co-ordinates to a screen address
- $C4DE LD HL,($BF6A) ;
+ $C4DE LD HL,($BF6A) ; Get the current display address (#R$BF6A)
  $C4E1 LD DE,$0020   ;
  $C4E4 ADD HL,DE     ;
  $C4E5 EX DE,HL      ;
- $C4E6 LD HL,($BF6A) ;
+ $C4E6 LD HL,($BF6A) ; Get the current display address (#R$BF6A)
  $C4E9 LD A,$08      ;
 *$C4EB LD ($C48B),A  ;
  $C4EE LD BC,$001D   ;
@@ -4502,7 +4511,7 @@ c$C4D7 LD BC,$1402   ;
  $C510 CALL $C475    ;
  $C513 PUSH HL       ;
  $C514 POP IY        ;
- $C516 LD BC,$1202   ;
+ $C516 LD BC,$1202   ; { Set co-ordinate 02, #N$12 }
  $C519 CALL $C78C    ; Convert co-ordinates to a screen address
  $C51C CALL $C77D    ;
  $C51F RET           ;
@@ -4638,9 +4647,9 @@ c$C5E0 LD A,($C2C7)  ;
  $C616 PUSH DE       ;
  $C617 POP HL        ;
  $C618 LD DE,$C277   ; Set the destination to the input buffer #R$C277
- $C61B LDIR          ;
- $C61D LD A,$0D      ;
- $C61F LD (DE),A     ;
+ $C61B LDIR          ; Copy it
+ $C61D LD A,$0D      ; { Ensure the command is terminated with a newline charater
+ $C61F LD (DE),A     ; }
  $C620 CALL $C42B    ;
  $C623 LD HL,($C2C8) ;
  $C626 CALL $C475    ;
@@ -4666,6 +4675,8 @@ c$C5E0 LD A,($C2C7)  ;
  $C65C RET           ;
 
 ; Shortcut command names
+; 
+; Referred to the table at #R$C69F, used by the routine at #R$C6B3
 t$C65D DEFM "GET ",$00
  $C662 DEFM "DROP ",$00
  $C668 DEFM "SAY \"",$00
@@ -4678,16 +4689,18 @@ t$C65D DEFM "GET ",$00
  $C698 DEFM "RECALL",$00
 
 ; Shortcut command jump table
-b$C69F DEFW $C698
- $C6A1 DEFW $C65D
- $C6A3 DEFW $C662
- $C6A5 DEFW $C668
- $C6A7 DEFW $C66E
- $C6A9 DEFW $C674
- $C6AB DEFW $C67D
- $C6AD DEFW $C683
- $C6AF DEFW $C68A
- $C6B1 DEFW $C692
+;
+; Used by the routine at #R$C6B3
+b$C69F DEFW $C698 ; 0 - RECALL
+ $C6A1 DEFW $C65D ; 1 - GET
+ $C6A3 DEFW $C662 ; 2 - DROP
+ $C6A5 DEFW $C668 ; 3 - SAY "
+ $C6A7 DEFW $C66E ; 4 - KWAH"
+ $C6A9 DEFW $C674 ; 5 - EXAMINE
+ $C6AB DEFW $C67D ; 6 - WAIT
+ $C6AD DEFW $C683 ; 7 - UNTIL
+ $C6AF DEFW $C68A ; 8 - FLY TO
+ $C6B1 DEFW $C692 ; 9 - STORE
 
 ; Handle a keypress when SYMBOL SHIFT is held
 ;
@@ -5172,9 +5185,9 @@ g$C905 DEFB $00
 ; Initialize game flags
 ;
 ; Used by the routine at #R$E186.
-c$C906 LD A,($8114)  ;
- $C909 LD HL,$8113   ;
- $C90C SUB (HL)      ;
+c$C906 LD A,($8114)  ; Set #REGa to #N$F7
+ $C909 LD HL,$8113   ; { Subtract #N$E3 to get #N$14
+ $C90C SUB (HL)      ; }
  $C90D LD ($C8C8),A  ;
  $C910 LD A,($8113)  ;
  $C913 LD HL,$8112   ;
@@ -5589,8 +5602,8 @@ c$CBBF LD A,($C8CC)  ;
  $CBC2 PUSH AF       ;
  $CBC3 LD A,($C8EA)  ;
  $CBC6 PUSH AF       ;
- $CBC7 LD IX,($CD7C) ;
- $CBCB PUSH IX       ;
+ $CBC7 LD IX,($CD7C) ; Put the position in the input buffer (#N$CD7C) into #REGix
+ $CBCB PUSH IX       ; Store this
  $CBCD LD A,($CD7B)  ;
  $CBD0 PUSH AF       ;
  $CBD1 LD A,$00      ;
@@ -5649,9 +5662,9 @@ c$CBBF LD A,($C8CC)  ;
  $CC4C LD D,$00      ; }
  $CC4E LD IX,$C277   ; Point #REGix at the input buffer (#R$C277)
  $CC52 ADD IX,DE     ; Add the offset
- $CC54 LD ($CD7C),IX ;
- $CC58 LD A,$00      ;
- $CC5A LD ($CD7B),A  ;
+ $CC54 LD ($CD7C),IX ; Store this as the current position (#N$CD7C)
+ $CC58 LD A,$00      ; { Set to no blocking input
+ $CC5A LD ($CD7B),A  ; }
  $CC5D CALL $CDB6    ;
  $CC60 JP $CBBF      ;
 *$CC63 LD A,($C8EC)  ;
@@ -5666,7 +5679,7 @@ c$CBBF LD A,($C8CC)  ;
 *$CC72 POP AF        ;
  $CC73 LD ($CD7B),A  ;
  $CC76 POP IX        ;
- $CC78 LD ($CD7C),IX ;
+ $CC78 LD ($CD7C),IX ; Store this as the current position (#N$CD7C)
  $CC7C POP AF        ;
  $CC7D LD ($C8EA),A  ;
  $CC80 POP AF        ;
@@ -5676,9 +5689,9 @@ c$CBBF LD A,($C8CC)  ;
  $CC89 JR Z,$CCA3    ;
  $CC8B LD DE,($C8CC) ;
  $CC8F LD D,$00      ;
- $CC91 LD IX,$C277   ;
+ $CC91 LD IX,$C277   ; Point #REGix at the start of the input buffer
  $CC95 ADD IX,DE     ;
- $CC97 LD ($CD7C),IX ;
+ $CC97 LD ($CD7C),IX ; Store this as the current position (#N$CD7C)
  $CC9B LD A,$00      ;
  $CC9D LD ($CD7B),A  ;
  $CCA0 CALL $CDB6    ;
@@ -5704,7 +5717,7 @@ c$CCA6 LD HL,$8106   ; Point #REGhl at the offset buffer
  $CCB5 CALL $CB37    ; Look up the table data and point to it in #REGix.
 *$CCB8 CALL $CBBF    ; Was a match found?
  $CCBB JR C,$CCCE    ; Jump forward if so
- $CCBD CALL $CB96    ;
+ $CCBD CALL $CB96    ; Get the next text entry to display
  $CCC0 LD HL,$C8EF   ;
  $CCC3 INC (HL)      ;
  $CCC4 LD HL,$C8EE   ;
@@ -5722,6 +5735,8 @@ c$CCA6 LD HL,$8106   ; Point #REGhl at the offset buffer
 ;
 ; A Value to search for
 ; C Data table ID
+; F Returns with the carry flag set if the entry was found, or reset if it wasn't
+; IX On a successful lookup, points to the next table entry to use
 c$CCD2 LD ($C8F0),A  ; Put the value to search to #R$C8F0
  $CCD5 LD HL,$C8E9   ; Point #REGhl at the command table entries starting from #R$C8E9
  $CCD8 PUSH BC       ; Store #REGbc
@@ -5772,7 +5787,7 @@ c$CD15 LD B,$00      ;
  $CD23 JR C,$CD50    ;
 *$CD25 LD A,($C8F0)  ;
  $CD28 CP $56        ; Is this a verb directive? (#N$56)
- $CD2A JR NZ,$CD30   ;
+ $CD2A JR NZ,$CD30   ; Jump forward if it isn't
  $CD2C LD HL,$C8EF   ;
  $CD2F INC (HL)      ;
 *$CD30 CALL $CCF5    ;
@@ -5801,14 +5816,21 @@ b$CD54 DEFB $00,$00,$00,$00,$00,$00,$00,$00
 g$CD60 DEFW $0000
  
 ; Time snapshot 
+; 
+; Set by the routine at #R$E252, used by the routines at #R$DBB6 and #R$E30D
 b$CD62 DEFW $0000
  
 ; Data block at CD64
 b$CD64 DEFB $00,$00
 
-; Data block at CD66
-b$CD66 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $CD6E DEFB $00,$00,$00,$00,$00,$00
+; Macro lookup table
+b$CD66 DEFW $0000
+ $CD68 DEFW $0000
+ $CD6A DEFW $0000
+ $CD6C DEFW $0000
+ $CD6E DEFW $0000
+ $CD70 DEFW $0000
+ $CD72 DEFW $0000
 
 ; Data block at CD74
 b$CD74 DEFB $44,$41,$50,$56,$4C,$4F,$43
@@ -5819,6 +5841,8 @@ b$CD74 DEFB $44,$41,$50,$56,$4C,$4F,$43
 g$CD7B DEFB $00
 
 ; Current position in the input buffer
+;
+; Derived as an address after #R$C277
 w$CD7C DEFW $0000
 
 ; Data block at CD7E
@@ -5831,12 +5855,12 @@ b$CD7E DEFB $12,$74,$68,$65,$2C,$74,$68,$65
 ; Data block at CDA0
 b$CDA0 DEFB $02,$00,$03,$01,$02,$02,$02
 
-; Pointer to queue (?)
+; Pointer to current command processing buffer position
 ;
 ; This points to a location in the buffer at #R$CDA9
 w$CDA7 DEFW $0000
 
-; Data block at CDA9
+; Command processing buffer
 b$CDA9 DEFB $00,$00,$00,$00,$00,$00,$00,$00
  $CDB1 DEFB $00,$00,$00,$00,$00
  
@@ -5919,8 +5943,8 @@ c$CDB6 LD A,($CD7B)  ; { Is input blocked?
 ; The input buffer has been read
 *$CE3F LD A,$FF      ; { Block input (#R$CD7B)
  $CE41 LD ($CD7B),A  ; }
- $CE44 LD A,$00      ;
- $CE46 RET           ;
+ $CE44 LD A,$00      ; { Return signalling data was read
+ $CE46 RET           ; }
 ; Handle comma
 *$CE47 LD A,$26      ;
 ; Handle full stop
@@ -5935,7 +5959,7 @@ c$CDB6 LD A,($CD7B)  ; { Is input blocked?
  $CE5B INC IX        ;
  $CE5D PUSH IX       ;
  $CE5F POP HL        ;
- $CE60 LD DE,$C277   ;
+ $CE60 LD DE,$C277   ; Point #REGde at the start of the input buffer
  $CE63 SCF           ;
  $CE64 CCF           ;
  $CE65 SBC HL,DE     ;
@@ -5959,7 +5983,7 @@ c$CDB6 LD A,($CD7B)  ; { Is input blocked?
  $CE8B INC IX        ;
  $CE8D JR $CE6E      ;
 *$CE8F DEC IX        ;
-*$CE91 LD ($CD7C),IX ; 
+*$CE91 LD ($CD7C),IX ; Set this as the position in the input buffer (#N$CD7C)
  $CE95 LD A,($CD71)  ;
  $CE98 CP $00        ;
  $CE9A JR NZ,$CEA3   ;
@@ -6014,7 +6038,7 @@ c$CEAA LD A,($CD59)  ;
  $CEF5 LD (HL),D     ;
  $CEF6 INC HL        ;
  $CEF7 LD (HL),E     ;
- $CEF8 LD ($CD7C),IX ;
+ $CEF8 LD ($CD7C),IX ; Set this as the position in the input buffer (#N$CD7C)
  $CEFC LD A,$FF      ;
 *$CEFE PUSH AF       ;
  $CEFF LD A,$54      ;
@@ -6066,14 +6090,16 @@ c$CF46 LD HL,$C8EC   ; { Increment running count of characters
  $CF4F LD A,(IX+$00) ;
  $CF52 JR $CF46      ; }
 
-; Routine at CF54
+; Set an offset in the command processing buffer
 ;
 ; Used by the routines at #R$CDB6, #R$CEAA and #R$CFCA.
-c$CF54 LD HL,($CDA7) ;
- $CF57 LD (HL),A     ;
- $CF58 LD HL,$CDA7   ;
+;
+; A The low byte of the address to set, minus 1
+c$CF54 LD HL,($CDA7) ; Point #REGhl at the offset pointer
+ $CF57 LD (HL),A     ; Set the value
+ $CF58 LD HL,$CDA7   ; { Increment it and return
  $CF5B INC (HL)      ;
- $CF5C RET           ;
+ $CF5C RET           ; }
 
 ; Set up a command for processing
 ;
@@ -6100,14 +6126,16 @@ c$CF5D LD A,($CD7B)  ; { Check the blocking flag (#R$CD7B)
  $CF8D JR Z,$CF81    ; }
  $CF8F JR NZ,$CF9B   ; If not, jump forward to exit the routine
 ; A word was read from the buffer
-*$CF91 CALL $CFCA    ;
- $CF94 CP $00        ;
+*$CF91 CALL $CFCA    ; Process a word
+ $CF94 CP $00        ; 
  $CF96 JR Z,$CF81    ;
  $CF98 JP P,$CFC9    ;
 *$CF9B RET           ; All done
 
-; Data block at CF9C
-b$CF9C DEFB $4C,$45,$58,$20,$42,$45,$49,$4E
+; Unused
+;
+; "LEX BEING REU      SED" / "WORD       NOT FOUND!"
+u$CF9C DEFB $4C,$45,$58,$20,$42,$45,$49,$4E
  $CFA4 DEFB $47,$20,$52,$45,$55,$20,$20,$20
  $CFAC DEFB $20,$20,$20,$53,$45,$44,$0D,$57
  $CFB4 DEFB $4F,$52,$44,$20,$20,$20,$20,$20
@@ -6185,11 +6213,11 @@ c$CFCA LD A,$00      ;
  $D05C LD E,A        ;
  $D05D JR $D07B      ;
 ; An entry has been found in tables B - F
-*$D05F LD BC,($CDB3) ;
- $D063 LD HL,$8105   ;
- $D066 ADD HL,BC     ;
- $D067 ADD A,(HL)    ;
- $D068 LD ($C8BB),A  ;
+*$D05F LD BC,($CDB3) ; Put the table type in #REGbc
+ $D063 LD HL,$8105   ; { Add the base address of the offset table (#R$8106)
+ $D066 ADD HL,BC     ; }
+ $D067 ADD A,(HL)    ; { Add the offset found to the entry and store it
+ $D068 LD ($C8BB),A  ; }
  $D06B PUSH AF       ;
  $D06C LD HL,$8114   ;
  $D06F ADD HL,BC     ;
@@ -6234,10 +6262,10 @@ c$CFCA LD A,$00      ;
  $D0B1 LD A,($C8BB)  ;
  $D0B4 INC HL        ;
  $D0B5 LD (HL),A     ;
- $D0B6 LD HL,$CD66   ;
+ $D0B6 LD HL,$CD66   ; Point #REGhl at the macro lookup table (#R$CD66)
  $D0B9 ADD HL,BC     ;
  $D0BA LD A,($C8CC)  ;
- $D0BD LD (HL),A     ;
+ $D0BD LD (HL),A     ; Set it
  $D0BE INC HL        ;
  $D0BF LD A,($C8EA)  ;
  $D0C2 LD (HL),A     ;
@@ -6264,26 +6292,27 @@ c$D0D9 LD A,$0D      ; { Put an empty string in the text buffer (#R$D1E3)
  $D0DE LD A,$4D      ; { Check for a buffer entry starting with #N$4D (denoting blocking message)
  $D0E0 CALL $CCD2    ; }
  $D0E3 JR NC,$D102   ; If none found, then no blocking message needed
- $D0E5 CALL $D103    ;
- $D0E8 JR C,$D0F4    ;
-*$D0EA CALL $CCF5    ;
- $D0ED JR NC,$D102   ;
- $D0EF CALL $D103    ;
- $D0F2 JR NC,$D0EA   ;
-*$D0F4 CALL $CB10    ;
- $D0F7 CP $2D        ;
- $D0F9 JR NZ,$D0F4   ;
+ $D0E5 CALL $D103    ; Check the condition for the logic
+ $D0E8 JR C,$D0F4    ; If the logic is TRUE, jump forward
+*$D0EA CALL $CCF5    ; Otherwise scan for another matching entry
+ $D0ED JR NC,$D102   ; Exit if no more were found
+ $D0EF CALL $D103    ; Check the condition for the logic
+ $D0F2 JR NC,$D0EA   ; If the logic is FALSE, jump back and look again
+; A matching blocking message has been found
+*$D0F4 CALL $CB10    ; Get the next character in the logic
+ $D0F7 CP $2D        ; { Continue until the end marker #N2D is found (?)
+ $D0F9 JR NZ,$D0F4   ; }
  $D0FB CALL $D2E5    ; Expand any macros
  $D0FE CALL $DB34    ; Print a blocking message
- $D101 SCF           ;
-*$D102 RET           ;
+ $D101 SCF           ; Set the carry flag to indicate success
+*$D102 RET           ; All done
 
 ; Check the syntax on a command
 ;
 ; Used by the routines at #R$D0D9 and #R$D4CC.
 ;.
 ; On return, the carry flag is set if the syntax is okay
-c$D103 CALL $D120    ;
+c$D103 CALL $D120    ; Check that the parameter match
  $D106 JR C,$D11F    ;
  $D108 LD A,($C8CE)  ;
  $D10B CP $00        ;
@@ -6303,15 +6332,15 @@ c$D103 CALL $D120    ;
 ; Used by the routine at #R$D103
 ;.
 ; Returns with the carry flag set if the parameters are okay
-c$D120 LD HL,($CDA7) ;
- $D123 LD DE,$CDA9   ;
+c$D120 LD HL,($CDA7) ; Point #REGhl at the current place in the command buffer
+ $D123 LD DE,$CDA9   ; Point #REGde at the sart of the command buffer
  $D126 JR NC,$D129   ;
  $D128 CCF           ;
 *$D129 SBC HL,DE     ;
  $D12B JR Z,$D177    ;
  $D12D LD A,$00      ;
  $D12F LD ($D1E2),A  ;
- $D132 LD IY,$CDA9   ;
+ $D132 LD IY,$CDA9   ; Point #REGiy at the start of the command buffer
 *$D136 LD A,($C8CE)  ;
  $D139 CP $00        ;
  $D13B JR NZ,$D185   ;
@@ -6470,33 +6499,35 @@ c$D2E5 LD IX,$D1E3   ; Point #REGix at the text buffer (#R$D1E3)
 c$D30E CP $FE        ; Is this a text substitution? (#N$FE / #N$FF)
  $D310 JR NC,$D352   ; Jump forward if it is
  $D312 AND $7F       ; Switch off bit 7
- $D314 LD HL,$8106   ; { Subtract 9 to get the real macro definition
+ $D314 LD HL,$8106   ; { Subtract 9 to get the real macro definition (see #R$8106)
  $D317 SUB (HL)      ; }
  $D318 CP $07        ;
  $D31A JP Z,$D3AC    ;
  $D31D CP $08        ;
  $D31F JP Z,$D3B3    ;
- $D322 SLA A         ;
- $D324 LD E,A        ;
- $D325 LD D,$00      ;
- $D327 LD IY,$CD66   ;
- $D32B ADD IY,DE     ;
- $D32D LD A,(IY+$01) ;
- $D330 LD ($D2E4),A  ;
- $D333 CP $00        ;
- $D335 JR Z,$D303    ;
- $D337 LD A,(IY+$00) ;
- $D33A LD E,A        ;
- $D33B LD IY,$C277   ;
- $D33F ADD IY,DE     ;
-*$D341 LD A,(IY+$00) ;
- $D344 INC IY        ;
- $D346 LD (IX+$00),A ;
- $D349 INC IX        ;
- $D34B LD HL,$D2E4   ;
- $D34E DEC (HL)      ;
- $D34F JR NZ,$D341   ;
- $D351 RET           ;
+; This is a custom macro based on a command
+ $D322 SLA A         ; otherwise double it to get a word offset
+ $D324 LD E,A        ; { Put this in #REGde
+ $D325 LD D,$00      ; }
+ $D327 LD IY,$CD66   ; Point #REGiy to the macro lookups (#R$CD66)
+ $D32B ADD IY,DE     ; Add the appropriate offset
+ $D32D LD A,(IY+$01) ; { Get the second byte found (length) and store it
+ $D330 LD ($D2E4),A  ; }
+ $D333 CP $00        ; Is there an action here?
+ $D335 JR Z,$D303    ; Jump back if there isn't
+; A macro has been found, and should be processed
+ $D337 LD A,(IY+$00) ; Get the first byte
+ $D33A LD E,A        ; Put this in #REGde
+ $D33B LD IY,$C277   ; { Add the base address of the input buffer (#R$C277)
+ $D33F ADD IY,DE     ; }
+*$D341 LD A,(IY+$00) ; Get the byte found
+ $D344 INC IY        ; Move to the next place in the input buffer
+ $D346 LD (IX+$00),A ; Store this in the output buffer
+ $D349 INC IX        ; Move to the next place in the output buffer
+ $D34B LD HL,$D2E4   ; { Decrement the count of bytes processed
+ $D34E DEC (HL)      ; }
+ $D34F JR NZ,$D341   ; Jump back while there is more to do
+ $D351 RET           ; Otherwise done
 
 ; Substitute macro text from data table 9
 ;
@@ -6555,12 +6586,13 @@ g$D3AA DEFW $0000
 ; Used by the routine at #R$D2E5.
 ;
 ; IX Buffer for output text
-c$D3AC LD C,$0C      ; Use text table #N$0C
- $D3AE LD A,($D758)  ;
- $D3B1 JR $D3B8      ;
+c$D3AC LD C,$0C      ; Use data table #N$0C - Logic for rooms
+ $D3AE LD A,($D758)  ; Put the current room in #REGa
+ $D3B1 JR $D3B8      ; Jump forward
 ; This entry point is used by the routine at #R$D2E5.
-*$D3B3 LD C,$0E      ; Use text table #N$0E
+*$D3B3 LD C,$0E      ; Use data table #N$0E - Logic for characters
  $D3B5 LD A,($D757)  ; Put the current player in #REGa
+; Having selected the right table and offset, get the appropriate text
 *$D3B8 LD ($D3AA),IX ; Store the current position of the output string
  $D3BC LD B,A        ; Use data item based on the player
  $D3BD CALL $D711    ; Push local variables onto the stack
@@ -6715,10 +6747,10 @@ c$D4CC CALL $CF5D    ; Set up the buffers
  $D4F2 JR NC,$D4F9   ; Jump forward if it was not found
  $D4F4 CALL $D103    ; Check the syntax of the command
  $D4F7 JR NC,$D4FF   ; If the syntax looks wrong, display an error
-*$D4F9 CALL $D520    ;
- $D4FC JR NC,$D50F   ;
+*$D4F9 CALL $D520    ; Syntax looks okay, so process it
+ $D4FC JR NC,$D50F   ; Jump forward if there was a problem with parsing the text
 ; All done with the command
-*$D4FE RET           ;
+*$D4FE RET           ; Command executed, move on
 ; The command generated a problem, so print a blocking message
 *$D4FF LD C,$0B      ; Use text table #N$0B
  $D501 LD A,($C8CA)  ; { Get the table entry
@@ -6733,112 +6765,130 @@ c$D4CC CALL $CF5D    ; Set up the buffers
  $D515 LD ($CD7B),A  ; }
  $D518 JP $D0D9      ; Check for blocking messages
 
-; Data block at D51B
-b$D51B DEFB $00,$00,$00,$00,$00
+; Number of players / rooms to run a command over
+; 
+; Used by the routine at #R$D520
+g$D51B DEFB $00
 
-; Routine at D520
+; Current player / room iterating over
+; 
+; Used by the routine at #R$D520
+g$D51C DEFB $00
+
+; Game status buffer entry at D51D
+g$D51D DEFB $00
+
+; Game status buffer entry at D51E
+g$D51E DEFB $00
+
+; Game status buffer entry at D51F
+g$D51E DEFB $00
+
+; Process a command, having checked the syntax
 ;
 ; Used by the routine at #R$D4CC.
-c$D520 LD A,($8114)  ;
- $D523 LD HL,$8113   ;
- $D526 SUB (HL)      ;
- $D527 LD ($D51B),A  ;
+c$D520 LD A,($8114)  ; Load #REGa with #N$F7
+ $D523 LD HL,$8113   ; { Subtract #N$E3 to get #N$14
+ $D526 SUB (HL)      ; }
+ $D527 LD ($D51B),A  ; Store this as the number of entries to look at
  $D52A LD B,$00      ;
- $D52C LD A,$00      ;
- $D52E LD ($D51C),A  ;
-*$D531 LD A,B        ;
- $D532 LD HL,$D757   ; Point #REGhl at the current player
- $D535 CP (HL)       ;
- $D536 JR Z,$D53D    ;
- $D538 LD C,$0E      ;
- $D53A CALL $D563    ;
-*$D53D LD HL,$D51C   ;
+ $D52C LD A,$00      ; { Set the character index to 0
+ $D52E LD ($D51C),A  ; }
+; Loop through the entries
+*$D531 LD A,B        ; Get the next character ID
+ $D532 LD HL,$D757   ; { Is it the current player? (#R$D757)
+ $D535 CP (HL)       ; }
+ $D536 JR Z,$D53D    ; Jump forward if it is
+ $D538 LD C,$0E      ; Set data table #N$0E - logic for characters
+ $D53A CALL $D563    ; Process the entry
+*$D53D LD HL,$D51C   ; { Increment the current character ID
  $D540 INC (HL)      ;
  $D541 LD A,(HL)     ;
- $D542 LD B,(HL)     ;
- $D543 LD HL,$D51B   ;
- $D546 CP (HL)       ;
- $D547 JR NZ,$D531   ;
- $D549 LD C,$0E      ; Set data table #N$0E
+ $D542 LD B,(HL)     ; }
+ $D543 LD HL,$D51B   ; { Have we reached the last entry?
+ $D546 CP (HL)       ; }
+ $D547 JR NZ,$D531   ; Loop back if there is more to look at
+ $D549 LD C,$0E      ; Set data table #N$0E - logic for characters
  $D54B LD A,($D757)  ; { Put the current player in #REGb
  $D54E LD B,A        ; }
- $D54F CALL $D563    ; Look for the entry
- $D552 LD C,$0C      ; Set data table #N$0C
- $D554 LD A,($D758)  ;
- $D557 LD B,A        ;
- $D558 CALL $D563    ; Look for the entry
+ $D54F CALL $D563    ; Process the entry
+ $D552 LD C,$0C      ; Set data table #N$0C - logic for rooms
+ $D554 LD A,($D758)  ; { Put the current room in #REGb
+ $D557 LD B,A        ; }
+ $D558 CALL $D563    ; Process the entry
  $D55B LD C,$0C      ;
  $D55D LD B,$00      ;
- $D55F CALL $D563    ; Look for the entry
+ $D55F CALL $D563    ; Process the entry
  $D562 RET           ;
 
-; Look up ??? in a text table
+; Run command logic in a data table
 ;
 ; Used by the routine at #R$D520.
 ;
+; B entry to look up
 ; C table type to use
-c$D563 LD A,$54      ; Search for an entry starting with #N$54
+c$D563 LD A,$54      ; Search for an entry starting with #N$54 ("T")
  $D565 CALL $CCD2    ; Do the search
  $D568 RET NC        ; Return if it wasn't found
-*$D569 CALL $D57C    ;
+*$D569 CALL $D57C    ; Does the command match what we're looking for?
  $D56C JR C,$D574    ;
 *$D56E CALL $CCF5    ;
  $D571 JR C,$D569    ;
  $D573 RET           ;
-*$D574 CALL $DA73    ;
- $D577 JR NC,$D56E   ;
+*$D574 CALL $DA73    ; Parse the command and run it if it is correct
+ $D577 JR NC,$D56E   ; Loop back round if the command failed
  $D579 POP DE        ;
  $D57A SCF           ;
  $D57B RET           ;
 
-; Routine at D57C
+; Look up a command entry and check it matches
 ;
 ; Used by the routine at #R$D520.
-c$D57C LD E,$02      ;
- $D57E LD D,$00      ;
+c$D57C LD E,$02      ; Set #REGe to command offset 2
+ $D57E LD D,$00      ; Set #REGd to 0
 *$D580 LD A,$00      ;
  $D582 LD ($D51D),A  ;
  $D585 LD ($D51E),A  ;
-*$D588 LD A,($C8CE)  ;
- $D58B CP $00        ;
- $D58D JR NZ,$D5D9   ;
- $D58F CALL $CB10    ;
- $D592 CP $05        ;
- $D594 JR C,$D5C8    ;
- $D596 LD C,A        ;
+*$D588 LD A,($C8CE)  ; { Has the end of the entry been reached? (#R$C8CE)
+ $D58B CP $00        ; }
+ $D58D JR NZ,$D5D9   ; Jump forward if it has
+ $D58F CALL $CB10    ; Get the next byte in the buffer
+ $D592 CP $05        ; Is it less than 5?
+ $D594 JR C,$D5C8    ; Jump forward if it is
+ $D596 LD C,A        ; Put the found byte in #REGc
  $D597 LD A,$FF      ;
  $D599 LD ($D51E),A  ;
- $D59C LD A,C        ;
+ $D59C LD A,C        ; Restore the found byte into #REGa
  $D59D LD B,$00      ;
- $D59F CP $00        ;
- $D5A1 JP P,$D5AD    ;
- $D5A4 LD HL,$CD54   ; Point #REGhl to the start of the command buffer
- $D5A7 ADD HL,DE     ;
+ $D59F CP $00        ; Is bit 7 set? (?)
+ $D5A1 JP P,$D5AD    ; Jump forward if it isn't
+ $D5A4 LD HL,$CD54   ; Point #REGhl to the start of the command buffer (#R$CD54)
+ $D5A7 ADD HL,DE     ; Add the command offset
  $D5A8 CP (HL)       ;
  $D5A9 JR NZ,$D588   ;
  $D5AB JR $D5C1      ;
-*$D5AD PUSH AF       ;
- $D5AE PUSH DE       ;
- $D5AF CALL $CB10    ;
- $D5B2 POP DE        ;
- $D5B3 LD C,A        ;
- $D5B4 POP AF        ;
- $D5B5 LD HL,$CD54   ; Point #REGhl to the start of the command buffer
- $D5B8 ADD HL,DE     ;
- $D5B9 CP (HL)       ;
- $D5BA JR NZ,$D588   ;
- $D5BC LD A,C        ;
+*$D5AD PUSH AF       ; Store the found byte
+ $D5AE PUSH DE       ; { Get the next byte in the buffer
+ $D5AF CALL $CB10    ; 
+ $D5B2 POP DE        ; }
+ $D5B3 LD C,A        ; Put the next byte in #REGc
+ $D5B4 POP AF        ; Restore the first byte
+ $D5B5 LD HL,$CD54   ; Point #REGhl to the start of the command buffer (#R$CD54)
+ $D5B8 ADD HL,DE     ; Add the command offset
+ $D5B9 CP (HL)       ; Is there a match on the first byte?
+ $D5BA JR NZ,$D588   ; Jump back if there isn't
+ $D5BC LD A,C        ; { Is there a match on the second byte?
  $D5BD INC HL        ;
- $D5BE CP (HL)       ;
- $D5BF JR NZ,$D588   ;
-*$D5C1 LD A,$FF      ;
- $D5C3 LD ($D51D),A  ;
- $D5C6 JR $D588      ;
-*$D5C8 SLA A         ;
- $D5CA LD E,A        ;
- $D5CB LD A,($D51D)  ;
+ $D5BE CP (HL)       ; }
+ $D5BF JR NZ,$D588   ; Jump back if there isn't
+*$D5C1 LD A,$FF      ; { Signal a match found
+ $D5C3 LD ($D51D),A  ; }
+ $D5C6 JR $D588      ; Loop back to check other bytes
+*$D5C8 SLA A         ; { Move the command offset forward two bytes 
+ $D5CA LD E,A        ; }
+ $D5CB LD A,($D51D)  ; { Loop back if a match wasn't found
  $D5CE CP $00        ;
- $D5D0 JR NZ,$D580   ;
+ $D5D0 JR NZ,$D580   ; }
  $D5D2 LD A,($D51E)  ;
  $D5D5 CP $00        ;
  $D5D7 JR Z,$D580    ;
@@ -7416,10 +7466,10 @@ c$D9A9 LD A,$00      ; Set #REGa to 0 to set some flags
  $D9BB CP $00        ;
  $D9BD JR NZ,$DA13   ;
  $D9BF CALL $CB10    ; Get the next character
- $D9C2 CP $2C        ;
- $D9C4 JR Z,$DA13    ;
- $D9C6 CP $2B        ;
- $D9C8 JR NZ,$D9D1   ;
+ $D9C2 CP $2C        ; Is it a comma? (#N$2C)
+ $D9C4 JR Z,$DA13    ; Jump forward if so
+ $D9C6 CP $2B        ; Is it a plus? (#N$2B)
+ $D9C8 JR NZ,$D9D1   ; Jump forward if not
  $D9CA LD A,$FF      ;
  $D9CC LD ($D51F),A  ;
  $D9CF JR $D9B8      ;
@@ -7465,7 +7515,11 @@ c$D9A9 LD A,$00      ; Set #REGa to 0 to set some flags
 *$DA28 POP DE        ;
 *$DA29 SCF           ;
  $DA2A RET           ;
-*$DA2B LD IX,$D780   ;
+
+; Routine at DA2B
+;
+; Used by the routine at #R$D9A9.
+c$DA2B LD IX,$D780   ;
  $DA2F RL (IX+$00)   ;
  $DA33 RL (IX+$01)   ;
  $DA37 RL (IX+$02)   ;
@@ -7476,7 +7530,11 @@ c$D9A9 LD A,$00      ; Set #REGa to 0 to set some flags
  $DA47 CP $20        ;
  $DA49 JR NC,$DA28   ;
  $DA4B RET           ;
-*$DA4C LD A,($D784)  ;
+
+; Routine at DA4C
+;
+; Used by the routine at #R$D9A9.
+c$DA4C LD A,($D784)  ;
  $DA4F SUB $01       ;
  $DA51 LD ($D784),A  ;
  $DA54 JP M,$DA28    ;
@@ -7497,9 +7555,9 @@ c$D9A9 LD A,$00      ; Set #REGa to 0 to set some flags
 ; At this point, #R$C8D0 points to the command text
 c$DA73 CALL $CB96    ;
  $DA76 CALL $CB10    ;
- $DA79 CP $2A        ;
- $DA7B JR NZ,$DAC2   ;
-*$DA7D CALL $D9A9    ;
+ $DA79 CP $2A        ; Is the next byte #N$2A (?)
+ $DA7B JR NZ,$DAC2   ; If not, jump forward to execute the command and return
+*$DA7D CALL $D9A9    ; Process logic
  $DA80 JR NC,$DA8E   ;
  $DA82 LD A,($D51F)  ;
  $DA85 PUSH AF       ; { Run the command
@@ -7549,7 +7607,7 @@ c$DAB0 LD IY,($C8D0) ; Point #REGiy at the command text to check
 ;
 ; A Command ID
 c$DAD3 AND $7F       ; Reset bit 7
- $DAD5 LD HL,$8107   ; { Subtract the relevant offset (#N$12?)
+ $DAD5 LD HL,$8107   ; { Subtract the relevant offset (#N$12) - see #R$8106
  $DAD8 SUB (HL)      ; }
  $DAD9 SLA A         ; Double this to get a word offset
  $DADB LD E,A        ; { Put the offset in #REGde
@@ -7561,35 +7619,37 @@ c$DAD3 AND $7F       ; Reset bit 7
  $DAEA JP (HL)       ; Run it
 
 ; Command jump tables
-b$DAEB DEFW $DBB6   ; Command 00
- $DAED DEFW $DBB6   ; Command 01
- $DAEF DEFW $DC07   ; Command 02
- $DAF1 DEFW $DC0F   ; Command 03
- $DAF3 DEFW $DC17   ; Command 04
- $DAF5 DEFW $DC24   ; Command 05
- $DAF7 DEFW $DC7E   ; Command 06
- $DAF9 DEFW $DC85   ; Command 07
- $DAFB DEFW $DCA0   ; Command 08
- $DAFD DEFW $DCC4   ; Command 09
- $DAFF DEFW $DCE0   ; Command 0A
- $DB01 DEFW $DD31   ; Command 0B
- $DB03 DEFW $DD56   ; Command 0C
- $DB05 DEFW $DD59   ; Command 0D
- $DB07 DEFW $DD5F   ; Command 0E
- $DB09 DEFW $DD65   ; Command 0F
- $DB0B DEFW $DD6B   ; Command 10
- $DB0D DEFW $DD9B   ; Command 11
- $DB0F DEFW $DDCD   ; Command 12
- $DB11 DEFW $DDD8   ; Command 13
- $DB13 DEFW $DE83   ; Command 14
- $DB15 DEFW $DED0   ; Command 15
- $DB17 DEFW $DED9   ; Command 16
- $DB19 DEFW $DEE2   ; Command 17
- $DB1B DEFW $DF1B   ; Command 18
- $DB1D DEFW $DF52   ; Command 19
- $DB1F DEFW $DF58   ; Command 1A
- $DB21 DEFW $DD71   ; Command 1B
- $DB23 DEFW $DD8E   ; Command 1C
+;
+; Used by the routine in #R$DAD3
+b$DAEB DEFW $DBB6   ; Command 00 (#N$92)
+ $DAED DEFW $DBB6   ; Command 01 (#N$93)
+ $DAEF DEFW $DC07   ; Command 02 (#N$94)
+ $DAF1 DEFW $DC0F   ; Command 03 (#N$95)
+ $DAF3 DEFW $DC17   ; Command 04 (#N$96)
+ $DAF5 DEFW $DC24   ; Command 05 (#N$97)
+ $DAF7 DEFW $DC7E   ; Command 06 (#N$98)
+ $DAF9 DEFW $DC85   ; Command 07 (#N$99)
+ $DAFB DEFW $DCA0   ; Command 08 (#N$9A)
+ $DAFD DEFW $DCC4   ; Command 09 (#N$9B)
+ $DAFF DEFW $DCE0   ; Command 0A (#N$9C)
+ $DB01 DEFW $DD31   ; Command 0B (#N$9D)
+ $DB03 DEFW $DD56   ; Command 0C (#N$9E)
+ $DB05 DEFW $DD59   ; Command 0D (#N$9F)
+ $DB07 DEFW $DD5F   ; Command 0E (#N$A0)
+ $DB09 DEFW $DD65   ; Command 0F (#N$A1)
+ $DB0B DEFW $DD6B   ; Command 10 (#N$A2)
+ $DB0D DEFW $DD9B   ; Command 11 (#N$A3)
+ $DB0F DEFW $DDCD   ; Command 12 (#N$A4)
+ $DB11 DEFW $DDD8   ; Command 13 (#N$A5)
+ $DB13 DEFW $DE83   ; Command 14 (#N$A6)
+ $DB15 DEFW $DED0   ; Command 15 (#N$A7)
+ $DB17 DEFW $DED9   ; Command 16 (#N$A8)
+ $DB19 DEFW $DEE2   ; Command 17 (#N$A9)
+ $DB1B DEFW $DF1B   ; Command 18 (#N$AA)
+ $DB1D DEFW $DF52   ; Command 19 (#N$AB)
+ $DB1F DEFW $DF58   ; Command 1A (#N$AC)
+ $DB21 DEFW $DD71   ; Command 1B (#N$AD)
+ $DB23 DEFW $DD8E   ; Command 1C (#N$AE)
 
 ; Data block at DB25
 b$DB25 DEFB $00,$00,$00,$00,$00,$00,$00,$00
@@ -7651,7 +7711,11 @@ c$DB34 PUSH IY       ; Preserve #REGiy
  $DBB3 POP IY        ; { Restore #REGiy and return
  $DBB5 RET           ; }
 
-; Command 00 / 01 - start game
+; Command 00 / 01 (#N$92 / #N$93) - Schedule timed character event
+;
+; Reads a character ID (#N$0E) and a 16-bit time delay, adds the delay to the
+; current game clock (#R$CD62), and stores the target wakeup time and current
+; script pointer (#R$C8D4) in the character's timer entry in table #N$13.
 ;
 ; Used by the routine at #R$E275.
 c$DBB6 LD A,$FF      ;
@@ -7695,7 +7759,7 @@ c$DC07 CALL $DF5E    ; Process the current line
  $DC0E RET           ; and return }
 
 ; Command 03 - Speech background
-c$DC0F CALL $DF5E    ;
+c$DC0F CALL $DF5E    ; Process the current line
  $DC12 RET NC        ;
  $DC13 CALL $F1A2    ;
  $DC16 RET           ;
@@ -7703,13 +7767,13 @@ c$DC0F CALL $DF5E    ;
 ; Command 04 - Restart game
 c$DC17 LD A,$FF      ; { Block input (#R$CD7B)
  $DC19 LD ($CD7B),A  ; }
- $DC1C CALL $DF5E    ;
+ $DC1C CALL $DF5E    ; Process the current line
  $DC1F RET NC        ;
  $DC20 CALL $DB34    ; Print a blocking message and beep
  $DC23 RET           ;
 
 ; Command 05 - Speech
-c$DC24 CALL $DF5E    ;
+c$DC24 CALL $DF5E    ; Process the current line
  $DC27 RET NC        ;
  $DC28 LD A,($D757)  ;
  $DC2B PUSH AF       ;
@@ -7745,7 +7809,7 @@ c$DC24 CALL $DF5E    ;
  $DC7B JP $CA3C      ;
 
 ; Command 06 - Big text panel
-c$DC7E CALL $DF5E    ;
+c$DC7E CALL $DF5E    ; Process the current line
  $DC81 RET NC        ;
  $DC82 JP $FCB4      ; Draw the panel
 
@@ -7900,7 +7964,7 @@ c$DD9B CALL $D5E6    ;
  $DDB5 LD A,$58      ;
  $DDB7 CALL $CCD2    ;
  $DDBA JR NC,$DDC9   ;
-*$DDBC CALL $DF5E    ;
+*$DDBC CALL $DF5E    ; Process the current line
  $DDBF JR NC,$DDC4   ;
  $DDC1 CALL $F1A2    ;
 *$DDC4 CALL $CCF5    ;
@@ -8106,13 +8170,15 @@ c$DF58 LD A,$00      ; { Set the flag (#R$BFDB) and return
 ;
 ; Used by the routines at #R$DC07, #R$DC0F, #R$DC17, #R$DC24, #R$DC7E, #R$DD9B
 ; and #R$DFBE.
+; .
+; Return with carry flag set if everything okay, otherwise reset
 c$DF5E LD IX,($C8D2) ; Point #REGix at the current data item being looked at (#R$C8D2)
  $DF62 LD A,(IX+$01) ; Get the second byte
  $DF65 CP $2A        ; Is it #N$2A (ie: asterisk)?
  $DF67 JR NZ,$DF71   ; If not, this is just text, no actions
  $DF69 CALL $CB10    ; Process next character
- $DF6C CALL $D9A9    ;
- $DF6F JR NC,$DF76   ;
+ $DF6C CALL $D9A9    ; Process logic
+ $DF6F JR NC,$DF76   ; Bail out if there was an error
 *$DF71 CALL $D2E5    ; Expand any macros
  $DF74 SCF           ; { Set the carry flag and return 
  $DF75 RET           ; }
@@ -8164,7 +8230,7 @@ c$DF9C CALL $CB10    ;
 c$DFBE LD A,$44      ;
  $DFC0 CALL $CCD2    ;
  $DFC3 RET NC        ;
-*$DFC4 CALL $DF5E    ;
+*$DFC4 CALL $DF5E    ; Process the current line
  $DFC7 JR NC,$DFCC   ;
  $DFC9 CALL $E08B    ;
 *$DFCC CALL $CCF5    ;
@@ -8193,7 +8259,7 @@ c$DFD2 LD IY,($C8D2) ;
 ; Routine at DFF3
 ;
 ; Used by the routine at #R$DFD2.
-c$DFF3 LD IX,$C277   ;
+c$DFF3 LD IX,$C277   ; Point #REGix at the start of the input buffer
  $DFF7 LD DE,($CD70) ;
  $DFFB LD D,$00      ;
  $DFFD ADD IX,DE     ;
@@ -8318,11 +8384,11 @@ c$E08B LD A,$00      ;
  $E0FF CP $00        ;
  $E101 JR NZ,$E110   ;
  $E103 DEC C         ;
- $E104 CALL $C78C    ;
+ $E104 CALL $C78C    ; Convert the co-ordinates to screen co-ordinates
  $E107 LD A,$2D      ;
  $E109 CALL $C75B    ; Draw the character
  $E10C LD BC,($E088) ;
-*$E110 CALL $C78C    ;
+*$E110 CALL $C78C    ; Convert the co-ordinates to screen co-ordinates
  $E113 CALL $F52B    ; Print the string
  $E116 LD A,($F3C2)  ;
  $E119 CP $00        ;
@@ -8378,8 +8444,8 @@ c$E15A LD IX,$5DB7   ; { Put the stack somewhere safe
  $E167 LD A,$FF      ;
  $E169 SCF           ;
  $E16A CALL $0556    ; }
- $E16D LD A,$00      ;
- $E16F LD ($E151),A  ;
+ $E16D LD A,$00      ; { Reset the "game loading" flag
+ $E16F LD ($E151),A  ; }
  $E172 CALL $FD93    ; Draw the playing area
  $E175 CALL $E186    ; Initialize game data
  $E178 CALL $CA65    ; Set up the command buffers
@@ -8416,13 +8482,13 @@ c$E186 CALL $C906    ; Initialize game flags
 ;
 ; Used by the routine at #R$E1D7.
 c$E1B6 CALL $E186    ; Initialize game data
- $E1B9 LD HL,$E151   ;
- $E1BC SRL (HL)      ;
- $E1BE JR NC,$E1D2   ;
- $E1C0 CALL $C945    ;
- $E1C3 LD HL,$E151   ;
+ $E1B9 LD HL,$E151   ; Point #REGhl at the "game loading" flag
+ $E1BC SRL (HL)      ; { Jump forward if it is not set
+ $E1BE JR NC,$E1D2   ; }
+ $E1C0 CALL $C945    ; Read game flags as this is queued up
+ $E1C3 LD HL,$E151   ; { Jump forward if the flag is now not set
  $E1C6 SRL (HL)      ;
- $E1C8 JR NC,$E1D2   ;
+ $E1C8 JR NC,$E1D2   ; }
  $E1CA CALL $CA2E    ; Load a game from tape
  $E1CD JR NC,$E1D7   ; Jump to the main loop if loading failed
  $E1CF CALL $C945    ; Read game flags from what's loaded
@@ -8524,20 +8590,19 @@ c$E265 LD C,$08      ; Use data table 8 (user flags)
 
 ; Add or update a panel if required
 ;
-; Used by the routines at #R$E1D7 and #R$E304.
-c$E275 CALL $E30D    ;
- $E278 JR C,$E280    ;
+; Used by the routine at #R$E1D7.
+c$E275 CALL $E30D    ; Look for a timed event in the currently pointed to data
+ $E278 JR C,$E280    ; Skip the next bit if one was found
 *$E27A LD HL,$FFFF   ; { Set "no timestamp found" in data
  $E27D LD ($E149),HL ; }
-*$E280 CALL $E3CC    ;
- $E283 JR NC,$E2FB   ;
+*$E280 CALL $E3CC    ; Check for events
+ $E283 JR NC,$E2FB   ; Jump forward if one was not found
  $E285 LD HL,($E14D) ;
  $E288 LD DE,($E149) ;
- $E28C SCF           ;
- $E28D CCF           ;
+ $E28C SCF           ; { Clear the carry flag
+ $E28D CCF           ; }
  $E28E SBC HL,DE     ;
  $E290 JR C,$E2A4    ;
-; This entry point is used by the routine at #R$E2FB.
 *$E292 LD A,($E14B)  ;
  $E295 LD BC,($E146) ;
  $E299 CALL $E2E2    ;
@@ -8568,34 +8633,22 @@ c$E275 CALL $E30D    ;
  $E2D8 INC HL        ;
  $E2D9 LD ($C8D2),HL ;
  $E2DC CALL $DBB6    ;
- $E2DF JP $E275      ;
-
-; Routine at E2E2
-;
-; Used by the routine at #R$E275.
-c$E2E2 LD ($C8D2),BC ;
+ $E2DF JP $E275      ; Loop back to look at more panels
+*$E2E2 LD ($C8D2),BC ;
  $E2E6 LD IX,($C8D2) ;
  $E2EA LD E,(IX+$00) ;
  $E2ED LD D,$00      ;
  $E2EF ADD IX,DE     ;
  $E2F1 LD ($C8D0),IX ;
- $E2F5 CALL $CA3C    ;
+ $E2F5 CALL $CA3C    ; Set up data for character
  $E2F8 JP $DA73      ;
-
-; Routine at E2FB
-;
-; Used by the routine at #R$E275.
-c$E2FB LD A,($E149)  ;
+*$E2FB LD A,($E149)  ;
  $E2FE CP $00        ;
  $E300 JP P,$E292    ;
  $E303 RET           ;
-
-; Routine at E304
-;
-; Used by the routine at #R$E275.
-c$E304 LD A,($E14F)  ;
+*$E304 LD A,($E14F)  ;
  $E307 CALL $E448    ;
- $E30A JP $E275      ;
+ $E30A JP $E275      ; Loop back to look at more panels
 
 ; Check for timed event information
 ;
@@ -8637,11 +8690,11 @@ c$E30D CALL $E398    ;
 ; The event has all the information and should be fired now
  $E35B LD A,($E14B)  ; Get the stored data ID
  $E35E CALL $CA3C    ; Store this
- $E361 CALL $D9A9    ;
- $E364 JR C,$E36D    ;
+ $E361 CALL $D9A9    ; Process logic
+ $E364 JR C,$E36D    ; Jump forward if this was successful
 *$E366 CALL $E38A    ;
  $E369 JR NC,$E36F   ;
- $E36B JR $E312      ;
+ $E36B JR $E312      ; Loop back for the next event
 *$E36D SCF           ; { Set the carry flag indicating success
  $E36E RET           ; }
 *$E36F SCF           ; { Clear the carry flag indicating data not found
@@ -8675,17 +8728,19 @@ c$E38A CALL $CCF5    ;
  $E396 SCF           ;
 *$E397 RET           ;
 
-; Routine at E398
+; Search for a timed event in the current data
 ;
 ; Used by the routine at #R$E30D.
-c$E398 LD HL,($E146) ;
- $E39B LD ($C8D2),HL ;
- $E39E LD IX,($C8D2) ;
- $E3A2 INC IX        ;
- $E3A4 LD ($C8D2),IX ;
- $E3A8 LD A,(IX+$00) ;
- $E3AB CP $45        ;
- $E3AD JR NZ,$E3C9   ;
+;
+; F On return, sets the carry flag 
+c$E398 LD HL,($E146) ; Get the cached pointer to text (#R$E146)
+ $E39B LD ($C8D2),HL ; Set it as the current text substitution pointer (#R$C8D2)
+ $E39E LD IX,($C8D2) ; Set #REGix to the start of this
+ $E3A2 INC IX        ; { Move to the next part of text
+ $E3A4 LD ($C8D2),IX ; }
+ $E3A8 LD A,(IX+$00) ; Get the byte at this position
+ $E3AB CP $45        ; Is it #N$45? (Timed event)
+ $E3AD JR NZ,$E3C9   ; Jump forward if not
  $E3AF LD ($C8F1),A  ;
  $E3B2 LD ($C8F0),A  ;
  $E3B5 LD A,$00      ;
@@ -8695,11 +8750,13 @@ c$E398 LD HL,($E146) ;
  $E3BF LD ($C8CF),A  ;
  $E3C2 LD A,$46      ;
  $E3C4 LD ($C8F2),A  ;
- $E3C7 SCF           ;
- $E3C8 RET           ;
-*$E3C9 SCF           ;
+; Event was found
+ $E3C7 SCF           ; { Set the carry flag and return
+ $E3C8 RET           ; }
+; Event was not found
+*$E3C9 SCF           ; { Clear the carry flag and return
  $E3CA CCF           ;
- $E3CB RET           ;
+ $E3CB RET           ; }
 
 ; Check for timed events
 ;
@@ -8707,8 +8764,8 @@ c$E398 LD HL,($E146) ;
 c$E3CC LD A,($C8C8)  ;
  $E3CF SUB $01       ;
  $E3D1 LD ($E14C),A  ;
- $E3D4 LD HL,$FFFF   ;
- $E3D7 LD ($E14D),HL ;
+ $E3D4 LD HL,$FFFF   ; { Set no data for timed event (#R$E14D)
+ $E3D7 LD ($E14D),HL ; }
 *$E3DA LD C,$13      ; Select data table #N$13
  $E3DC LD A,($E14C)  ;
  $E3DF LD B,A        ;
@@ -8730,16 +8787,16 @@ c$E3CC LD A,($C8C8)  ;
  $E406 JR Z,$E40A    ; { Skip the code if the event hasn't occured yet
  $E408 JR NC,$E430   ; }
 ; An event should occur now
-*$E40A LD IX,$E14D   ;
+*$E40A LD IX,$E14D   ; Point #REGix at the previous data
  $E40E LD IY,$C8BE   ; Point #REGiy at the extracted data
- $E412 LD H,(IX+$00) ;
- $E415 LD L,(IX+$01) ;
- $E418 LD D,(IY+$00) ;
- $E41B LD E,(IY+$01) ;
- $E41E SCF           ;
+ $E412 LD H,(IX+$00) ; { Get the previous data items
+ $E415 LD L,(IX+$01) ; }
+ $E418 LD D,(IY+$00) ; { Get the new data items
+ $E41B LD E,(IY+$01) ; }
+ $E41E SCF           ; { Calculate the elapsed length
  $E41F CCF           ;
- $E420 SBC HL,DE     ;
- $E422 JR C,$E430    ;
+ $E420 SBC HL,DE     ; }
+ $E422 JR C,$E430    ; 
  $E424 LD HL,($C8BE) ;
  $E427 LD ($E14D),HL ;
  $E42A LD A,($E14C)  ;
@@ -9777,8 +9834,8 @@ c$ECD4 LD A,($C2CD)  ; Get the wait time (#R$C2CD)
 ; Used by the routine at #R$ECD4.
 ;
 ; BC Co-ordinates of panel
-c$ED00 PUSH BC       ;
- $ED01 CALL $C78C    ;
+c$ED00 PUSH BC       ; Store the co-ordinates
+ $ED01 CALL $C78C    ; Convert the co-ordinates to screen co-ordinates
  $ED04 LD HL,($BF6A) ;
  $ED07 LD DE,$000A   ;
  $ED0A SBC HL,DE     ;
@@ -10522,23 +10579,23 @@ c$F241 LD A,$00      ; { Disable interrupts
 c$F275 LD BC,$0008   ; 8 lines to shift
  $F278 LD HL,$4077   ; Set starting screen address
  $F27B LD DE,$4076   ; Set destination screen address
- $F27E LD A,$08      ;
- $F280 LD ($EBFA),A  ;
-*$F283 PUSH BC       ;
+ $F27E LD A,$08      ; Set 8 rows to shift
+ $F280 LD ($EBFA),A  ; Store this
+*$F283 PUSH BC       ; { Store the main registers
  $F284 PUSH HL       ;
- $F285 PUSH DE       ;
- $F286 LDIR          ;
- $F288 POP DE        ;
+ $F285 PUSH DE       ; }
+ $F286 LDIR          ; Copy the 8 lines
+ $F288 POP DE        ; { Restore the original position
  $F289 POP HL        ;
- $F28A POP BC        ;
- $F28B INC H         ;
- $F28C INC D         ;
- $F28D LD A,($EBFA)  ;
+ $F28A POP BC        ; }
+ $F28B INC H         ; { Move down one line for source and destination
+ $F28C INC D         ; }
+ $F28D LD A,($EBFA)  ; { Decrement the row count
  $F290 SUB $01       ;
- $F292 LD ($EBFA),A  ;
- $F295 CP $00        ;
- $F297 JR NZ,$F283   ;
- $F299 RET           ;
+ $F292 LD ($EBFA),A  ; }
+ $F295 CP $00        ; Are all rows shifted?
+ $F297 JR NZ,$F283   ; Jump back if not.
+ $F299 RET           ; Otherwise all done.
 
 ; Pause
 ;
@@ -10554,7 +10611,7 @@ c$F29A LD C,$FF      ; Initialize first counter
 
 ; Speech bubble graphic bottom
 ;
-; #CALL:print_udg(#PC,speech_2,9,1,40)
+; #CALL(print_udg(#PC,speech_2,9,1,40))
 b$F2A7 DEFB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
  $F2AF DEFB $FF,$80,$00,$00,$00,$00,$00,$00
  $F2B7 DEFB $00,$01,$80,$00,$00,$00,$00,$00
@@ -10565,7 +10622,7 @@ b$F2A7 DEFB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; Speech bubble graphic top
 ;
-; #CALL:print_udg(#PC,speech_1,9,1,40)
+; #CALL(print_udg(#PC,speech_1,9,1,40))
 b$F2DD DEFB $00,$FF,$FF,$FF,$FF,$FF,$FF,$FF
  $F2E5 DEFB $E0,$3F,$00,$00,$00,$00,$00,$00
  $F2ED DEFB $00,$1C,$C0,$00,$00,$00,$00,$00
@@ -10573,7 +10630,7 @@ b$F2DD DEFB $00,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; Speech bubble graphic tip
 ;
-; #CALL:print_udg(#PC,speech_3,1,1,40)
+; #CALL(print_udg(#PC,speech_3,1,1,40))
 b$F2F8 DEFB $00,$00,$81,$82,$44,$48,$30,$20
  $F300 DEFB $00,$00,$00,$01,$83,$87,$8F,$9F
 
@@ -10674,10 +10731,10 @@ c$F32C LD HL,$4056   ; { Clear 8 characters starting at #N$4056
  $F3AE ADD A,E       ;
  $F3AF ADD A,$B0     ;
  $F3B1 LD ($FAC8),A  ;
- $F3B4 LD HL,$F300   ;
+ $F3B4 LD HL,$F300   ; { Copy this to the working graphic buffer
  $F3B7 LD DE,$F93B   ;
  $F3BA LD BC,$0008   ;
- $F3BD LDIR          ;
+ $F3BD LDIR          ; }
  $F3BF JP $FAF7      ;
 
 ; Data block at F3C2
@@ -10770,7 +10827,7 @@ c$F3C5 CALL $F83F    ; Put the sprites in the panel
  $F486 PUSH BC       ;
  $F487 LD DE,$0901   ;
  $F48A LD A,($F3C4)  ;
- $F48D CALL $EBC8    ;
+ $F48D CALL $EBC8    ; Fill the background
  $F490 LD HL,($D3AA) ;
  $F493 LD DE,($F529) ;
  $F497 LD D,$00      ;
@@ -10795,7 +10852,7 @@ c$F3C5 CALL $F83F    ; Put the sprites in the panel
  $F4BD POP BC        ;
  $F4BE LD DE,$0901   ;
  $F4C1 LD A,($F3C4)  ;
- $F4C4 CALL $EBC8    ;
+ $F4C4 CALL $EBC8    ; Fill the attribute
  $F4C7 LD A,($F3C3)  ;
  $F4CA CP $0B        ;
  $F4CC JR Z,$F4D3    ;
@@ -10820,7 +10877,7 @@ c$F3C5 CALL $F83F    ; Put the sprites in the panel
  $F4FB POP BC        ;
  $F4FC LD DE,$0901   ;
  $F4FF LD A,($F3C4)  ;
- $F502 CALL $EBC8    ;
+ $F502 CALL $EBC8    ; Fill in the attribute
  $F505 LD A,($F3C3)  ;
  $F508 CP $0B        ;
  $F50A JR Z,$F511    ;
@@ -10832,7 +10889,7 @@ c$F3C5 CALL $F83F    ; Put the sprites in the panel
  $F516 LD A,H        ;
  $F517 ADD A,$48     ;
  $F519 LD H,A        ;
- $F51A CALL $F51E    ;
+ $F51A CALL $F51E    ; Draw the box
  $F51D RET           ;
 
 ; Draw a box
@@ -10985,24 +11042,28 @@ b$F5CC DEFB $00,$0D,$01,$06,$01,$06,$02,$00
  $F664 DEFB $00,$0D,$01,$06,$01,$06,$02,$00
  $F66C DEFB $00,$00
 
-; Data block at F66E
-b$F66E DEFW $002C,$90BC
- $F672 DEFW $0008,$909C
- $F676 DEFW $1808,$8850
- $F67A DEFW $2850,$9098
- $F67E DEFW $2874,$90BC
- $F682 DEFW $182C,$8874
+; Positions and data for sprites in a panel
+;
+; Used by the routine in #R$F68A
+b$F66E DEFB $2C,$2C,$BC,$90
+ $F672 DEFB $08,$00,$9C,$90
+ $F676 DEFB $08,$18,$50,$88
+ $F67A DEFB $50,$28,$98,$90
+ $F67E DEFB $74,$28,$BC,$90
+ $F682 DEFB $2C,$18,$74,$88
 
-; Game status buffer entry at F686
+; Current sprite index in a panel
+;
+; Used by the routine in #R$F68A
 g$F686 DEFB $05
 
-; Game status buffer entry at F687
+; Count of sprites in the panel
 g$F687 DEFB $00
 
 ; Set to 1 to draw a sprite for speaking something
 g$F688 DEFB $00
 
-; Game status buffer entry at F689
+; Set to 0 to draw the player speaking close up
 g$F689 DEFB $01
 
 ; Draw sprites and backgrounds in a panel
@@ -11015,9 +11076,9 @@ c$F68A LD IX,$F5C2   ; Point #REGix at the sprite data (#R$F5C2)
  $F695 LD A,($F688)  ; { Is the sprite speaking something?
  $F698 CP $00        ; }
  $F69A JR Z,$F6D8    ; Jump forward if not
- $F69C LD A,($F689)  ;
- $F69F CP $01        ;
- $F6A1 JR NZ,$F6D8   ;
+ $F69C LD A,($F689)  ; { Is this a large sprite?
+ $F69F CP $01        ; }
+ $F6A1 JR NZ,$F6D8   ; Jump forward if not
 ; Draw the player close up.
  $F6A3 LD HL,$68B7   ; Set #REGhl to large Kevin (#R$68B7)
  $F6A6 LD A,($D757)  ; Get current character (#R$D757)
@@ -11093,7 +11154,7 @@ c$F68A LD IX,$F5C2   ; Point #REGix at the sprite data (#R$F5C2)
  $F74E LD ($F686),A  ;
  $F751 LD A,$03      ;
  $F753 LD ($F689),A  ;
-*$F756 LD A,($F686)  ; Get lookup flag (??) (#R$F686)
+*$F756 LD A,($F686)  ; Get the current sprite index (#R$F686)
  $F759 SLA A         ; { Multiply by 4 to get the right offset
  $F75B SLA A         ; }
  $F75D LD E,A        ; { Store this in #REGde
@@ -11137,7 +11198,7 @@ c$F68A LD IX,$F5C2   ; Point #REGix at the sprite data (#R$F5C2)
  $F7B0 LD ($F687),A  ;
  $F7B3 LD A,$C0      ;
  $F7B5 LD ($F8B9),A  ;
- $F7B8 LD A,($F5C2)  ; {Put the count of sprites in #REGb
+ $F7B8 LD A,($F5C2)  ; { Put the count of sprites in #REGb
  $F7BB LD B,A        ; }
  $F7BC LD HL,$D757   ;
  $F7BF LD A,$01      ; { Set one sprite in the room
@@ -11149,11 +11210,11 @@ c$F68A LD IX,$F5C2   ; Point #REGix at the sprite data (#R$F5C2)
  $F7CB INC DE        ;
  $F7CC DJNZ $F7C7    ;
 *$F7CE LD DE,$F5C2   ; Set #REGde to just before the sprite buffer (#R$F5C3)
- $F7D1 LD A,($F5C2)  ;
- $F7D4 LD ($F687),A  ;
-*$F7D7 INC DE        ;
+ $F7D1 LD A,($F5C2)  ; { Put the count of sprites in #R$F687 
+ $F7D4 LD ($F687),A  ; }
+*$F7D7 INC DE        ; Move to the next entry in the sprite buffer
  $F7D8 LD IX,($80EE) ; Point #REGix at the flags table (#R$81FC)
- $F7DC LD A,(IX+$0D) ;
+ $F7DC LD A,(IX+$0D) ; Put the current spite flags (#R$8209) in #REGa
  $F7DF CP $00        ;
  $F7E1 JR Z,$F7E8    ;
  $F7E3 LD A,$06      ;
@@ -11619,17 +11680,17 @@ c$FBD1 LD HL,($FAC3) ;
 ; H x co-ordinate
 ; L y co-ordinate
 ; DE On return, holds the screen address to draw at
-c$FC96 LD A,L        ;
- $FC97 AND $C0       ;
- $FC99 RRA           ;
+c$FC96 LD A,L        ; Put the y co-ordinate in #REGa
+ $FC97 AND $C0       ; Take the top two bits
+ $FC99 RRA           ; 
  $FC9A SCF           ;
  $FC9B RRA           ;
- $FC9C RRCA          ;
- $FC9D XOR L         ;
- $FC9E AND $F8       ;
- $FCA0 XOR L         ;
- $FCA1 LD D,A        ;
- $FCA2 LD A,H        ;
+ $FC9C RRCA          ; 
+ $FC9D XOR L         ; 
+ $FC9E AND $F8       ; 
+ $FCA0 XOR L         ; 
+ $FCA1 LD D,A        ; Store the high byte
+ $FCA2 LD A,H        ; Put the x co-ordinate in #REGa
  $FCA3 RLCA          ;
  $FCA4 RLCA          ;
  $FCA5 RLCA          ;
@@ -11638,8 +11699,8 @@ c$FC96 LD A,L        ;
  $FCA9 XOR L         ;
  $FCAA RLCA          ;
  $FCAB RLCA          ;
- $FCAC LD E,A        ;
- $FCAD RET           ;
+ $FCAC LD E,A        ; Store the low byte
+ $FCAD RET           ; All done
 
 ; Attributes to use for big text panel
 b$FCAE DEFB $28,$30,$18,$20
@@ -11684,34 +11745,34 @@ c$FCB4 PUSH IY       ;
  $FD00 LD ($FCB2),HL ;
 *$FD03 LD HL,($FCB2) ;
  $FD06 LD A,(HL)     ;
- $FD07 LD BC,$0216   ;
+ $FD07 LD BC,$0216   ; { Fill the background
  $FD0A LD DE,$090B   ;
- $FD0D CALL $EBC8    ;
+ $FD0D CALL $EBC8    ; }
  $FD10 POP IX        ;
  $FD12 POP IY        ;
  $FD14 RET           ;
 
-; Draw a block stripes across the screen
+; Draw a block of stripes across the screen
 ;
 ; Used by the routines at #R$DB34 and #R$FD93.
 ;
 ; HL Start address
 ; BC Length
-c$FD15 PUSH HL       ;
- $FD16 POP DE        ;
- $FD17 INC DE        ;
- $FD18 LD A,$04      ;
- $FD1A LD ($F308),A  ;
-*$FD1D LD A,$00      ;
- $FD1F CALL $FD34    ;
- $FD22 LD A,$FF      ;
- $FD24 CALL $FD34    ;
- $FD27 LD A,($F308)  ;
- $FD2A SUB $01       ;
- $FD2C LD ($F308),A  ;
- $FD2F CP $00        ;
- $FD31 JR NZ,$FD1D   ;
- $FD33 RET           ;
+c$FD15 PUSH HL       ; { Copy the start address to #REGde
+ $FD16 POP DE        ; }
+ $FD17 INC DE        ; Move forward one character
+ $FD18 LD A,$04      ; { Set four sets of rows to draw
+ $FD1A LD ($F308),A  ; }
+*$FD1D LD A,$00      ; { Draw empty pixels
+ $FD1F CALL $FD34    ; }
+ $FD22 LD A,$FF      ; { Draw full pixels
+ $FD24 CALL $FD34    ; }
+ $FD27 LD A,($F308)  ; { Decrement count left by 1
+ $FD2A SUB $01       ; 
+ $FD2C LD ($F308),A  ; }
+ $FD2F CP $00        ; { Loop until everything has been drawn
+ $FD31 JR NZ,$FD1D   ; }
+ $FD33 RET           ; All done
 
 ; Fill a line on screen with a byte
 ;
@@ -11721,19 +11782,21 @@ c$FD15 PUSH HL       ;
 ; DE Start address + 1. On exit, points to the next line
 ; BC Length
 ; A Byte to fill with
-c$FD34 LD (HL),A     ;
- $FD35 PUSH BC       ;
+c$FD34 LD (HL),A     ; Write the byte
+ $FD35 PUSH BC       ; { Copy this
  $FD36 PUSH HL       ;
  $FD37 PUSH DE       ;
  $FD38 LDIR          ;
  $FD3A POP DE        ;
  $FD3B POP HL        ;
- $FD3C POP BC        ;
- $FD3D INC H         ;
- $FD3E INC D         ;
- $FD3F RET           ;
+ $FD3C POP BC        ; }
+ $FD3D INC H         ; { Move forward a row in source and destination
+ $FD3E INC D         ; }
+ $FD3F RET           ; All done
 
 ; Data for clearing the input area
+;
+; Used by the routine in #R$FD93
 b$FD40 DEFB $49,$59,$0F,$0F,$49,$59,$0F,$5F
  $FD48 DEFB $49,$59,$0F,$AF,$41,$0A,$77,$17
  $FD50 DEFB $49,$08,$77,$7F,$49,$08,$7F,$7F
@@ -11742,6 +11805,8 @@ b$FD40 DEFB $49,$59,$0F,$0F,$49,$59,$0F,$5F
 ; Data for clearing the panels
 ;
 ; Format is Y, X, length
+;
+; Used by the routine in #R$FD93
 b$FD60 DEFB $0F,$03,$07
  $FD63 DEFB $0F,$10,$08
  $FD66 DEFB $10,$10,$08
@@ -11752,7 +11817,11 @@ b$FD60 DEFB $0F,$03,$07
  $FD75 DEFB $14,$02,$1C
  $FD78 DEFB $15,$02,$1C
 
-; Buffer at FD7B
+; Data for copying panels
+;
+; Format is Y, X, Y1, X1, Y2, X2
+;
+; Used by the routine in #R$FD93
 b$FD7B DEFB $B2,$12,$B2,$F9,$93,$F9
  $FD81 DEFB $8A,$E1,$8A,$F1,$79,$F1
  $FD87 DEFB $88,$81,$88,$C9,$79,$C9
@@ -11829,21 +11898,21 @@ c$FD93 LD HL,$4000   ; { Clear the screen
  $FE37 LD H,(IX+$01) ;
  $FE3A LD C,(IX+$02) ;
  $FE3D LD B,(IX+$03) ;
- $FE40 PUSH IX       ;
- $FE42 CALL $E472    ;
- $FE45 POP IX        ;
+ $FE40 PUSH IX       ; {
+ $FE42 CALL $E472    ; Draw the graphic data
+ $FE45 POP IX        ; }
  $FE47 LD C,(IX+$04) ;
  $FE4A LD B,(IX+$05) ;
- $FE4D PUSH IX       ;
- $FE4F CALL $E472    ;
- $FE52 POP IX        ;
+ $FE4D PUSH IX       ; {
+ $FE4F CALL $E472    ; Draw the graphic data
+ $FE52 POP IX        ; }
  $FE54 LD C,(IX+$02) ;
  $FE57 LD B,(IX+$03) ;
  $FE5A INC B         ;
  $FE5B INC H         ;
- $FE5C PUSH IX       ;
- $FE5E CALL $E472    ;
- $FE61 POP IX        ;
+ $FE5C PUSH IX       ; {
+ $FE5E CALL $E472    ; Draw the graphic data
+ $FE61 POP IX        ; }
  $FE63 LD DE,$0006   ;
  $FE66 ADD IX,DE     ;
  $FE68 LD A,($F308)  ;
@@ -11890,9 +11959,9 @@ c$FD93 LD HL,$4000   ; { Clear the screen
  $FECD LD ($FAC6),A  ;
  $FED0 CALL $FADD    ; Draw it
  $FED3 LD BC,$0001   ;
- $FED6 LD DE,$1F18   ;ß
+ $FED6 LD DE,$1F18   ;
  $FED9 LD A,$38      ;
- $FEDB CALL $EBC8    ;
+ $FEDB CALL $EBC8    ; Fill in the background
  $FEDE LD A,$B0      ;
  $FEE0 LD ($E461),A  ;
  $FEE3 LD A,$10      ;
