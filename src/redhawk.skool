@@ -90,50 +90,50 @@ u$5C00 DEFB $FF,$00,$00,$00,$FF,$00,$23,$0D
  $5DB0 DEFB $05,$CD,$05,$93,$00,$6D,$E1,$00
 
 ; Room graphics table
-b$5DB8 DEFW $5E0C ; Room 00 - The hospital grounds
- $5DBA DEFW $5E8A ; Room 01 - The hospital
- $5DBC DEFW $5EC2 ; Room 02
- $5DBE DEFW $5EF5 ; Room 03
- $5DC0 DEFW $5F2D ; Room 04
- $5DC2 DEFW $5F59 ; Room 05
- $5DC4 DEFW $5F8C ; Room 06
- $5DC6 DEFW $6005 ; Room 07
- $5DC8 DEFW $603E ; Room 08
- $5DCA DEFW $6093 ; Room 09
- $5DCC DEFW $60B0 ; Room 0A
- $5DCE DEFW $610D ; Room 0B
- $5DD0 DEFW $616A ; Room 0C
- $5DD2 DEFW $61D7 ; Room 0D
- $5DD4 DEFW $627B ; Room 0E
- $5DD6 DEFW $62BF ; Room 0F
- $5DD8 DEFW $62ED ; Room 10
- $5DDA DEFW $6307 ; Room 11
- $5DDC DEFW $6322 ; Room 12
- $5DDE DEFW $6344 ; Room 13
- $5DE0 DEFW $63B8 ; Room 14
- $5DE2 DEFW $642E ; Room 15
- $5DE4 DEFW $6467 ; Room 16
- $5DE6 DEFW $6498 ; Room 17
- $5DE8 DEFW $64AE ; Room 18
- $5DEA DEFW $64F1 ; Room 19
- $5DEC DEFW $6552 ; Room 1A
- $5DEE DEFW $6552 ; Room 1B
- $5DF0 DEFW $6552 ; Room 1C
- $5DF2 DEFW $6552 ; Room 1D
- $5DF4 DEFW $65BA ; Room 1E
- $5DF6 DEFW $65F6 ; Room 1F
- $5DF8 DEFW $667D ; Room 20
- $5DFA DEFW $66A6 ; Room 21
- $5DFC DEFW $66DD ; Room 22
- $5DFE DEFW $6703 ; Room 23
- $5E00 DEFW $6741 ; Room 24
- $5E02 DEFW $6781 ; Room 25
- $5E04 DEFW $6801 ; Room 26
- $5E06 DEFW $6820 ; Room 27
- $5E08 DEFW $6856 ; Room 28
- $5E0A DEFW $686F ; Room 29
+b$5DB8 DEFW $5E0C ; Room 00 - the hospital grounds
+ $5DBA DEFW $5E8A ; Room 01 - the hospital
+ $5DBC DEFW $5EC2 ; Room 02 - the park
+ $5DBE DEFW $5EF5 ; Room 03 - city station
+ $5DC0 DEFW $5F2D ; Room 04 - feet street
+ $5DC2 DEFW $5F59 ; Room 05 - the trumpet offices
+ $5DC4 DEFW $5F8C ; Room 06 - town square
+ $5DC6 DEFW $6005 ; Room 07 - the library steps
+ $5DC8 DEFW $603E ; Room 08 - the library
+ $5DCA DEFW $6093 ; Room 09 - bow street
+ $5DCC DEFW $60B0 ; Room 0A - the police station
+ $5DCE DEFW $610D ; Room 0B - the cells
+ $5DD0 DEFW $616A ; Room 0C - the gallery entrance
+ $5DD2 DEFW $61D7 ; Room 0D - the gallery
+ $5DD4 DEFW $627B ; Room 0E - central station
+ $5DD6 DEFW $62BF ; Room 0F - the jewellers
+ $5DD8 DEFW $62ED ; Room 10 - front street
+ $5DDA DEFW $6307 ; Room 11 - the bank
+ $5DDC DEFW $6322 ; Room 12 - side street
+ $5DDE DEFW $6344 ; Room 13 - the museum
+ $5DE0 DEFW $63B8 ; Room 14 - back street
+ $5DE2 DEFW $642E ; Room 15 - heath station
+ $5DE4 DEFW $6467 ; Room 16 - blackheath lane
+ $5DE6 DEFW $6498 ; Room 17 - the reactor complex
+ $5DE8 DEFW $64AE ; Room 18 - the power station
+ $5DEA DEFW $64F1 ; Room 19 - the power lab
+ $5DEC DEFW $6552 ; Room 1A - the sewer
+ $5DEE DEFW $6552 ; Room 1B - the sewer
+ $5DF0 DEFW $6552 ; Room 1C - the sewer
+ $5DF2 DEFW $6552 ; Room 1D - the sewer
+ $5DF4 DEFW $65BA ; Room 1E - district station
+ $5DF6 DEFW $65F6 ; Room 1F - the health lab
+ $5DF8 DEFW $667D ; Room 20 - the warehouse
+ $5DFA DEFW $66A6 ; Room 21 - the docks
+ $5DFC DEFW $66DD ; Room 22 - oxford gardens
+ $5DFE DEFW $6703 ; Room 23 - the director's
+ $5E00 DEFW $6741 ; Room 24 - brook court
+ $5E02 DEFW $6781 ; Room 25 - the editor's
+ $5E04 DEFW $6801 ; Room 26 - smallman street
+ $5E06 DEFW $6820 ; Room 27 - the professor's
+ $5E08 DEFW $6856 ; Room 28 - the taxi
+ $5E0A DEFW $686F ; Room 29 - the train
 
-; Room graphics 00 - Hospital grounds
+; Room graphics 00 - the hospital grounds
 ;
 ; #CALL(print_room(#PC,room_00))
 b$5E0C DEFB $28,$12,$80,$00,$80,$48,$50,$58
@@ -153,7 +153,7 @@ b$5E0C DEFB $28,$12,$80,$00,$80,$48,$50,$58
  $5E7C DEFB $4C,$00,$12,$29,$7C,$29,$30,$FF
  $5E84 DEFB $10,$24,$B0,$08,$04,$00
 
-; Room graphics 01 - Hospital
+; Room graphics 01 - the hospital
 ;
 ; #CALL(print_room(#PC,room_01))
 b$5E8A DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
@@ -164,7 +164,7 @@ b$5E8A DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $5EB2 DEFB $B8,$70,$D7,$FF,$06,$20,$00,$50
  $5EBA DEFB $10,$4F,$4C,$4F,$47,$59,$00,$00
 
-; Room graphics 02 - The Park
+; Room graphics 02 - the park
 ;
 ; #CALL(print_room(#PC,room_02))
 b$5EC2 DEFB $28,$0A,$80,$5C,$12,$70,$00,$70
@@ -175,7 +175,7 @@ b$5EC2 DEFB $28,$0A,$80,$5C,$12,$70,$00,$70
  $5EEA DEFB $40,$D7,$40,$57,$FE,$40,$17,$40
  $5EF2 DEFB $00,$FF,$00
 
-; Room graphics 03
+; Room graphics 03 - city station
 ;
 ; #CALL(print_room(#PC,room_03))
 b$5EF5 DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
@@ -186,7 +186,7 @@ b$5EF5 DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
  $5F1D DEFB $54,$41,$54,$49,$4F,$4E,$00,$08
  $5F25 DEFB $40,$00,$01,$08,$48,$98,$00,$00
 
-; Room graphics 04
+; Room graphics 04 - feet street
 ;
 ; #CALL(print_room(#PC,room_04))
 b$5F2D DEFB $28,$0A,$80,$5C,$02,$40,$10,$28
@@ -196,7 +196,7 @@ b$5F2D DEFB $28,$0A,$80,$5C,$02,$40,$10,$28
  $5F4D DEFB $08,$68,$B8,$03,$04,$40,$50,$30
  $5F55 DEFB $20,$A0,$00,$00
 
-; Room graphics 05
+; Room graphics 05 - the trumpet offices
 ;
 ; #CALL(print_room(#PC,room_05))
 b$5F59 DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
@@ -207,7 +207,7 @@ b$5F59 DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $5F81 DEFB $42,$A4,$42,$B2,$FE,$45,$B2,$45
  $5F89 DEFB $AD,$FF,$00
 
-; Room graphics 06
+; Room graphics 06 - town square
 ;
 ; #CALL(print_room(#PC,room_06))
 b$5F8C DEFB $28,$0A,$80,$5C,$10,$30,$00,$D8
@@ -227,7 +227,7 @@ b$5F8C DEFB $28,$0A,$80,$5C,$10,$30,$00,$D8
  $5FFC DEFB $23,$04,$04,$10,$38,$0B,$04,$04
  $6004 DEFB $00
 
-; Room graphics 07
+; Room graphics 07 - the library steps
 ;
 ; #CALL(print_room(#PC,room_07))
 b$6005 DEFB $28,$0A,$80,$5C,$02,$30,$08,$30
@@ -239,7 +239,7 @@ b$6005 DEFB $28,$0A,$80,$5C,$02,$30,$08,$30
  $6035 DEFB $6E,$A2,$FE,$68,$B2,$68,$B9,$FF
  $603D DEFB $00
 
-; Room graphics 08
+; Room graphics 08 - the library
 ;
 ; #CALL(print_room(#PC,room_08))
 b$603E DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
@@ -254,7 +254,7 @@ b$603E DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $6086 DEFB $22,$11,$70,$10,$53,$49,$4C,$45
  $608E DEFB $4E,$43,$45,$00,$00
 
-; Room graphics 09
+; Room graphics 09 - bow street
 ;
 ; #CALL(print_room(#PC,room_09))
 b$6093 DEFB $28,$14,$80,$A0,$06,$10,$28,$60
@@ -262,7 +262,7 @@ b$6093 DEFB $28,$14,$80,$A0,$06,$10,$28,$60
  $60A3 DEFB $08,$50,$57,$00,$08,$28,$07,$03
  $60AB DEFB $08,$30,$88,$02,$00
 
-; Room graphics 0A
+; Room graphics 0A - the police station
 ;
 ; #CALL(print_room(#PC,room_0A))
 b$60B0 DEFB $28,$02,$40,$60,$28,$40,$10,$04
@@ -278,7 +278,7 @@ b$60B0 DEFB $28,$02,$40,$60,$28,$40,$10,$04
  $6100 DEFB $BB,$FE,$61,$BB,$61,$B2,$FF,$10
  $6108 DEFB $45,$B3,$0C,$08,$00
 
-; Room graphics 0B
+; Room graphics 0B - the cells
 ;
 ; #CALL(print_room(#PC,room_0B))
 b$610D DEFB $28,$12,$58,$00,$58,$98,$88,$D7
@@ -294,7 +294,7 @@ b$610D DEFB $28,$12,$58,$00,$58,$98,$88,$D7
  $615D DEFB $00,$FE,$7C,$00,$7C,$C8,$FE,$90
  $6165 DEFB $D7,$90,$00,$FF,$00
 
-; Room graphics 0C
+; Room graphics 0C - the gallery entrance
 ;
 ; #CALL(print_room(#PC,room_0C))
 b$616A DEFB $28,$12,$78,$00,$78,$D7,$FE,$7C
@@ -312,7 +312,7 @@ b$616A DEFB $28,$12,$78,$00,$78,$D7,$FE,$7C
  $61CA DEFB $10,$12,$30,$5E,$69,$5E,$FE,$69
  $61D2 DEFB $5F,$31,$5F,$FF,$00
 
-; Room graphics 0D
+; Room graphics 0D - the gallery
 ;
 ; #CALL(print_room(#PC,room_0D))
 b$61D7 DEFB $28,$12,$70,$D7,$70,$34,$00,$34
@@ -337,7 +337,7 @@ b$61D7 DEFB $28,$12,$70,$D7,$70,$34,$00,$34
  $626F DEFB $36,$20,$38,$20,$32,$23,$3B,$23
  $6277 DEFB $3B,$1D,$FF,$00
 
-; Room graphics 0E
+; Room graphics 0E - central station
 ;
 ; #CALL(print_room(#PC,room_0E))
 b$627B DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
@@ -350,7 +350,7 @@ b$627B DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
  $62B3 DEFB $A4,$01,$10,$3C,$2B,$5A,$44,$08
  $62BB DEFB $67,$9A,$00,$00
 
-; Room graphics 0F
+; Room graphics 0F - the jewellers
 ;
 ; #CALL(print_room(#PC,room_0F))
 b$62BF DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
@@ -360,7 +360,7 @@ b$62BF DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $62DF DEFB $12,$18,$00,$18,$A8,$04,$D8,$FE
  $62E7 DEFB $18,$A8,$58,$A8,$FF,$00
 
-; Room graphics 10
+; Room graphics 10 - front street
 ;
 ; #CALL(print_room(#PC,room_10))
 b$62ED DEFB $28,$04,$30,$30,$48,$30,$6B,$00
@@ -368,7 +368,7 @@ b$62ED DEFB $28,$04,$30,$30,$48,$30,$6B,$00
  $62FD DEFB $01,$08,$18,$90,$01,$08,$48,$08
  $6305 DEFB $02,$00
 
-; Room graphics 11
+; Room graphics 11 - the bank
 ;
 ; #CALL(print_room(#PC,room_11))
 b$6307 DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
@@ -376,7 +376,7 @@ b$6307 DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $6317 DEFB $5C,$D7,$FF,$04,$10,$00,$D8,$48
  $631F DEFB $77,$00,$00
 
-; Room graphics 12
+; Room graphics 12 - side street
 ;
 ; #CALL(print_room(#PC,room_12))
 b$6322 DEFB $28,$0A,$80,$5C,$06,$20,$48,$B0
@@ -385,7 +385,7 @@ b$6322 DEFB $28,$0A,$80,$5C,$06,$20,$48,$B0
  $633A DEFB $01,$08,$68,$81,$00,$08,$40,$C1
  $6342 DEFB $02,$00
 
-; Room graphics 13
+; Room graphics 13 - the museum
 ;
 ; #CALL(print_room(#PC,room_13))
 b$6344 DEFB $28,$10,$30,$30,$40,$50,$12,$30
@@ -404,7 +404,7 @@ b$6344 DEFB $28,$10,$30,$30,$40,$50,$12,$30
  $63AC DEFB $45,$6A,$00,$6A,$00,$FE,$6A,$C0
  $63B4 DEFB $00,$C0,$FF,$00
 
-; Room graphics 14
+; Room graphics 14 - back street
 ;
 ; #CALL(print_room(#PC,room_14))
 b$63B8 DEFB $28,$12,$78,$00,$78,$D7,$FE,$7C
@@ -423,7 +423,7 @@ b$63B8 DEFB $28,$12,$78,$00,$78,$D7,$FE,$7C
  $6420 DEFB $31,$5F,$FF,$06,$08,$40,$40,$10
  $6428 DEFB $43,$49,$54,$59,$00,$00
 
-; Room graphics 15
+; Room graphics 15 - heath station
 ;
 ; #CALL(print_room(#PC,room_15))
 b$642E DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
@@ -435,7 +435,7 @@ b$642E DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
  $645E DEFB $08,$49,$04,$01,$08,$54,$94,$00
  $6466 DEFB $00
 
-; Room graphics 16
+; Room graphics 16 - blackheath lane
 ;
 ; #CALL(print_room(#PC,room_16))
 b$6467 DEFB $28,$0A,$80,$5C,$10,$38,$00,$D8
@@ -446,14 +446,14 @@ b$6467 DEFB $28,$0A,$80,$5C,$10,$38,$00,$D8
  $648F DEFB $48,$80,$FE,$68,$80,$80,$80,$FF
  $6497 DEFB $00
 
-; Room graphics 17
+; Room graphics 17 - the reactor complex
 ;
 ; #CALL(print_room(#PC,room_17))
 b$6498 DEFB $28,$12,$70,$D7,$70,$34,$00,$34
  $64A0 DEFB $FE,$70,$34,$A5,$08,$FF,$04,$24
  $64A8 DEFB $48,$90,$20,$10,$00,$00
 
-; Room graphics 18
+; Room graphics 18 - the power station
 ;
 ; #CALL(print_room(#PC,room_18))
 b$64AE DEFB $28,$06,$30,$00,$B0,$10,$52,$41
@@ -466,7 +466,7 @@ b$64AE DEFB $28,$06,$30,$00,$B0,$10,$52,$41
  $64E6 DEFB $4F,$FF,$12,$70,$4F,$70,$41,$70
  $64EE DEFB $41,$FF,$00
 
-; Room graphics 19
+; Room graphics 19 - the power lab
 ;
 ; #CALL(print_room(#PC,room_19))
 b$64F1 DEFB $28,$10,$60,$00,$68,$20,$10,$60
@@ -483,7 +483,7 @@ b$64F1 DEFB $28,$10,$60,$00,$68,$20,$10,$60
  $6549 DEFB $23,$27,$23,$24,$26,$20,$21,$FF
  $6551 DEFB $00
 
-; Room graphics 1A
+; Room graphics 1A / 1B / 1C / 1D - the sewer
 ;
 ; #CALL(print_room(#PC,room_1A))
 b$6552 DEFB $28,$12,$80,$00,$80,$28,$38,$28
@@ -500,9 +500,9 @@ b$6552 DEFB $28,$12,$80,$00,$80,$28,$38,$28
  $65AA DEFB $28,$28,$12,$30,$8C,$20,$6C,$08
  $65B2 DEFB $6C,$FE,$20,$6C,$20,$64,$FF,$00
 
-; Room graphics 1B
+; Room graphics 1E - district station
 ;
-; #CALL(print_room(#PC,room_1B))
+; #CALL(print_room(#PC,room_1E))
 b$65BA DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
  $65C2 DEFB $40,$10,$44,$34,$20,$38,$10,$40
  $65CA DEFB $58,$28,$40,$10,$44,$5C,$20,$38
@@ -512,9 +512,9 @@ b$65BA DEFB $28,$0A,$80,$5C,$10,$40,$30,$28
  $65EA DEFB $4F,$4E,$00,$08,$49,$04,$01,$08
  $65F2 DEFB $54,$94,$00,$00
 
-; Room graphics 1C
+; Room graphics 1F - the health lab
 ;
-; #CALL(print_room(#PC,room_1C))
+; #CALL(print_room(#PC,room_1F))
 b$65F6 DEFB $28,$10,$60,$00,$68,$20,$10,$60
  $65FE DEFB $80,$68,$20,$12,$58,$60,$58,$00
  $6606 DEFB $58,$00,$FE,$58,$60,$60,$68,$FE
@@ -533,9 +533,9 @@ b$65F6 DEFB $28,$10,$60,$00,$68,$20,$10,$60
  $666E DEFB $24,$93,$02,$0C,$10,$29,$96,$03
  $6676 DEFB $07,$10,$21,$9A,$05,$0F,$00
 
-; Room graphics 1D
+; Room graphics 20 - the warehouse
 ;
-; #CALL(print_room(#PC,room_1D))
+; #CALL(print_room(#PC,room_20))
 b$667D DEFB $28,$06,$10,$00,$E0,$10,$54,$52
  $6685 DEFB $41,$4E,$53,$20,$47,$4C,$4F,$42
  $668D DEFB $41,$4C,$20,$53,$00,$12,$80,$00
@@ -543,9 +543,9 @@ b$667D DEFB $28,$06,$10,$00,$E0,$10,$54,$52
  $669D DEFB $2A,$00,$02,$30,$37,$38,$50,$11
  $66A5 DEFB $00
 
-; Room graphics 1E
+; Room graphics 21 - the docks
 ;
-; #CALL(print_room(#PC,room_1E))
+; #CALL(print_room(#PC,room_21))
 b$66A6 DEFB $28,$0A,$80,$5C,$10,$38,$00,$D8
  $66AE DEFB $48,$08,$50,$20,$02,$10,$38,$58
  $66B6 DEFB $40,$48,$12,$38,$78,$80,$78,$FF
@@ -554,18 +554,18 @@ b$66A6 DEFB $28,$0A,$80,$5C,$10,$38,$00,$D8
  $66CE DEFB $10,$48,$90,$10,$57,$41,$52,$45
  $66D6 DEFB $48,$4F,$55,$53,$45,$00,$00
 
-; Room graphics 1F
+; Room graphics 22 - oxford gardens
 ;
-; #CALL(print_room(#PC,room_1F))
+; #CALL(print_room(#PC,room_22))
 b$66DD DEFB $28,$14,$80,$80,$02,$38,$18,$20
  $66E5 DEFB $48,$10,$04,$38,$50,$20,$20,$2A
  $66ED DEFB $00,$04,$08,$50,$20,$20,$2A,$00
  $66F5 DEFB $04,$08,$00,$20,$20,$2A,$00,$12
  $66FD DEFB $90,$C0,$38,$80,$FF,$00
 
-; Room graphics 20
+; Room graphics 23 - the director's
 ;
-; #CALL(print_room(#PC,room_20))
+; #CALL(print_room(#PC,room_23))
 b$6703 DEFB $28,$04,$20,$48,$20,$20,$2B,$00
  $670B DEFB $10,$28,$10,$20,$04,$10,$20,$10
  $6713 DEFB $02,$08,$10,$1D,$13,$04,$0B,$10
@@ -575,9 +575,9 @@ b$6703 DEFB $28,$04,$20,$48,$20,$20,$2B,$00
  $6733 DEFB $FF,$12,$70,$00,$70,$D7,$FF,$02
  $673B DEFB $20,$7F,$30,$50,$10,$00
 
-; Room graphics 21
+; Room graphics 24 - brook court
 ;
-; #CALL(print_room(#PC,room_21))
+; #CALL(print_room(#PC,room_24))
 b$6741 DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $6749 DEFB $40,$48,$20,$40,$60,$18,$18,$18
  $6751 DEFB $18,$02,$40,$68,$20,$40,$60,$18
@@ -587,9 +587,9 @@ b$6741 DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $6771 DEFB $06,$3C,$98,$50,$10,$43,$4F,$55
  $6779 DEFB $52,$54,$00,$08,$68,$C0,$02,$00
 
-; Room graphics 22
+; Room graphics 25 - the editor's
 ;
-; #CALL(print_room(#PC,room_22))
+; #CALL(print_room(#PC,room_25))
 b$6781 DEFB $28,$10,$28,$10,$20,$04,$10,$20
  $6789 DEFB $10,$02,$08,$10,$1D,$13,$04,$0B
  $6791 DEFB $10,$21,$17,$03,$07,$10,$1E,$1A
@@ -607,17 +607,17 @@ b$6781 DEFB $28,$10,$28,$10,$20,$04,$10,$20
  $67F1 DEFB $12,$50,$39,$52,$38,$52,$39,$52
  $67F9 DEFB $39,$FF,$10,$1C,$3B,$38,$34,$00
 
-; Room graphics 23
+; Room graphics 26 - smallman street
 ;
-; #CALL(print_room(#PC,room_23))
+; #CALL(print_room(#PC,room_26))
 b$6801 DEFB $28,$0A,$80,$5C,$06,$1C,$78,$80
  $6809 DEFB $10,$53,$4D,$41,$4C,$4C,$4D,$41
  $6811 DEFB $4E,$00,$08,$48,$A0,$01,$08,$28
  $6819 DEFB $30,$00,$08,$60,$58,$03,$00
 
-; Room graphics 24
+; Room graphics 27 - the professor's
 ;
-; #CALL(print_room(#PC,room_24))
+; #CALL(print_room(#PC,room_27))
 b$6820 DEFB $28,$12,$78,$00,$78,$D7,$78,$D7
  $6828 DEFB $FF,$04,$38,$3F,$20,$40,$2B,$00
  $6830 DEFB $04,$38,$5F,$20,$40,$2B,$00,$10
@@ -626,17 +626,17 @@ b$6820 DEFB $28,$12,$78,$00,$78,$D7,$78,$D7
  $6848 DEFB $3C,$08,$18,$18,$10,$00,$04,$3C
  $6850 DEFB $9B,$18,$18,$10,$00,$00
 
-; Room graphics 25
+; Room graphics 28 - the taxi
 ;
-; #CALL(print_room(#PC,room_25))
+; #CALL(print_room(#PC,room_28))
 b$6856 DEFB $28,$02,$54,$00,$58,$36,$01,$12
  $685E DEFB $64,$08,$64,$58,$FF,$10,$34,$00
  $6866 DEFB $58,$20,$12,$30,$08,$30,$58,$FF
  $686E DEFB $00
 
-; Room graphics 26
+; Room graphics 29 - the train
 ;
-; #CALL(print_room(#PC,room_26))
+; #CALL(print_room(#PC,room_29))
 b$686F DEFB $28,$02,$54,$00,$58,$36,$01,$12
  $6877 DEFB $64,$08,$64,$58,$FF,$10,$34,$00
  $687F DEFB $18,$20,$12,$30,$08,$30,$58,$FF
