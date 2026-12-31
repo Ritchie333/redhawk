@@ -133,7 +133,7 @@ b$5DB8 DEFW $5E0C ; Room 00
  $5E08 DEFW $6856 ; Room 28
  $5E0A DEFW $686F ; Room 29
 
-; Room graphics 00 - Hospital
+; Room graphics 00 - Hospital grounds
 ;
 ; #CALL(print_room(#PC,room_00))
 b$5E0C DEFB $28,$12,$80,$00,$80,$48,$50,$58
@@ -153,7 +153,7 @@ b$5E0C DEFB $28,$12,$80,$00,$80,$48,$50,$58
  $5E7C DEFB $4C,$00,$12,$29,$7C,$29,$30,$FF
  $5E84 DEFB $10,$24,$B0,$08,$04,$00
 
-; Room graphics 01
+; Room graphics 01 - Hospital
 ;
 ; #CALL(print_room(#PC,room_01))
 b$5E8A DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
@@ -164,7 +164,7 @@ b$5E8A DEFB $28,$12,$80,$00,$80,$D7,$FF,$02
  $5EB2 DEFB $B8,$70,$D7,$FF,$06,$20,$00,$50
  $5EBA DEFB $10,$4F,$4C,$4F,$47,$59,$00,$00
 
-; Room graphics 02
+; Room graphics 02 - The Park
 ;
 ; #CALL(print_room(#PC,room_02))
 b$5EC2 DEFB $28,$0A,$80,$5C,$12,$70,$00,$70

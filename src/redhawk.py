@@ -50,10 +50,10 @@ class RedhawkHtmlWriter(HtmlWriter):
 
         # Note: the original $EC9A-$ECA8 actually mirrors PAPER into INK
         # ((attr & 0x38) | ((attr & 0x38) >> 3)) rather than swapping paper/ink.
-        rows = 11
-        cols = 9
-        row_start = 2
-        col_start = 22
+        rows = 20
+        cols = 32
+        row_start = 0
+        col_start = 0
 
         udgs = []
         for row in range(row_start, row_start + rows):
