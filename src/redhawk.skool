@@ -9710,12 +9710,14 @@ c$DB34 PUSH IY       ; Preserve #REGiy
  $DBB3 POP IY        ; { Restore #REGiy and return
  $DBB5 RET           ; }
 
-; Command 00 / 01 (#N$92 / #N$93) - Schedule timed character event
+; Command 00 / 01 (#N$92 / #N$93) - SCHEDULE_EVENT(char,delay)
 ;
+; Schedule timed character event
+; .
 ; Reads a character ID (#N$0E) and a 16-bit time delay, adds the delay to the
 ; current game clock (#R$CD62), and stores the target wakeup time and current
 ; script pointer (#R$C8D4) in the character's timer entry in table #N$13.
-;
+; .
 ; Used by the routine at #R$E275.
 c$DBB6 LD A,$FF      ;
  $DBB8 LD ($E150),A  ;
@@ -9751,19 +9753,19 @@ c$DBB6 LD A,$FF      ;
  $DC05 RET           ;
 *$DC06 RET           ;
 
-; Command 02 - Update panel text
+; Command 02 - PRINT_PANEL_TEXT(msg)
 c$DC07 CALL $DF5E    ; Process the current line
  $DC0A RET NC        ; Return if there is more to process
  $DC0B CALL $F3C5    ; { Display the panel
  $DC0E RET           ; and return }
 
-; Command 03 - Speech background
+; Command 03 - PRINT_DIALOGUE(msg)
 c$DC0F CALL $DF5E    ; Process the current line
  $DC12 RET NC        ;
  $DC13 CALL $F1A2    ;
  $DC16 RET           ;
 
-; Command 04 - Restart game
+; Command 04 - BLOCKING_POPUP(msg)
 c$DC17 LD A,$FF      ; { Block input (#R$CD7B)
  $DC19 LD ($CD7B),A  ; }
  $DC1C CALL $DF5E    ; Process the current line
@@ -9771,7 +9773,7 @@ c$DC17 LD A,$FF      ; { Block input (#R$CD7B)
  $DC20 CALL $DB34    ; Print a blocking message and beep
  $DC23 RET           ;
 
-; Command 05 - Speech
+; Command 05 - SPEECH_BUBBLE(msg)
 c$DC24 CALL $DF5E    ; Process the current line
  $DC27 RET NC        ;
  $DC28 LD A,($D757)  ;
@@ -9799,20 +9801,20 @@ c$DC24 CALL $DF5E    ; Process the current line
  $DC63 LD A,$38      ;
  $DC65 LD ($F30A),A  ;
  $DC68 CALL $E265    ; Get the current character
- $DC6B LD ($F5C3),A  ;
- $DC6E LD A,$01      ;
- $DC70 LD ($F5C2),A  ;
+ $DC6B LD ($F5C3),A  ; Put it in the sprite buffer (#R$F5C3)
+ $DC6E LD A,$01      ; { Set 1 sprite in the room (#R$F5C2)
+ $DC70 LD ($F5C2),A  ; }
  $DC73 LD IX,$D1E3   ; Point #REGix at the text buffer (#R$D1E3)
  $DC77 CALL $F1CA    ; Print the speech bubble
 *$DC7A POP AF        ;
  $DC7B JP $CA3C      ;
 
-; Command 06 - Big text panel
+; Command 06 - PRINT_BIG_PANEL(msg)
 c$DC7E CALL $DF5E    ; Process the current line
  $DC81 RET NC        ;
  $DC82 JP $FCB4      ; Draw the panel
 
-; Command 07 - Update inventory (?)
+; Command 07 - SET_VAR(var,val)
 c$DC85 CALL $DF9C    ;
  $DC88 LD (IY+$00),A ;
  $DC8B DEC IY        ;
@@ -9825,7 +9827,7 @@ c$DC85 CALL $DF9C    ;
  $DC9C CALL $CA3C    ;
  $DC9F RET           ;
 
-; Command 08
+; Command 08 - ADD_VAR(var,val)
 c$DCA0 CALL $DF9C     ;
  $DCA3 ADD A,(IY+$00) ;
  $DCA6 LD (IY+$00),A  ;
@@ -9842,7 +9844,7 @@ c$DCA0 CALL $DF9C     ;
  $DCC0 LD (IY+$01),A  ;
  $DCC3 RET            ;
 
-; Command 09
+; Command 09 - SUB_VAR(var,val)
 c$DCC4 CALL $DF9C    ;
  $DCC7 LD HL,$C8BB   ;
  $DCCA LD A,(IY+$00) ;
@@ -9857,7 +9859,7 @@ c$DCC4 CALL $DF9C    ;
  $DCDD JR NZ,$DCB7   ;
  $DCDF RET           ;
 
-; Command 0A
+; Command 0A - MOVE_ENTITY(ent,dest)
 c$DCE0 CALL $D5E6    ;
  $DCE3 LD B,$10      ;
  $DCE5 LD A,($C8BC)  ;
@@ -9893,7 +9895,7 @@ c$DCE0 CALL $D5E6    ;
  $DD2D CALL $CA3C    ;
  $DD30 RET           ;
 
-; Command 0B
+; Command 0B - TELEPORT_PLAYER_HOME()
 c$DD31 LD C,$11      ; Use data table #N$11
  $DD33 LD A,($D757)  ;
  $DD36 LD B,A        ;
@@ -9909,28 +9911,30 @@ c$DD31 LD C,$11      ; Use data table #N$11
  $DD52 LD ($F689),A  ;
  $DD55 RET           ;
 
-; Command 0C - RESTART
+; Command 0C - RESTART_GAME()
 c$DD56 JP $C920      ;
 
-; Command 0D
+; Command 0D - SET_GAME_MODE_3
 c$DD59 LD A,$03      ;
  $DD5B LD ($E151),A  ;
  $DD5E RET           ;
 
-; Command 0E
+; Command 0E - SET_GAME_MODE_1
 c$DD5F LD A,$01      ;
  $DD61 LD ($E151),A  ;
  $DD64 RET           ;
 
-; Command 0F - SAVE
+; Command 0F - SAVE_GAME()
 c$DD65 CALL $C920    ;
  $DD68 JP $CA21      ;
 
-; Command 10
+; Command 10 - SET_GAME_MODE_7
 c$DD6B LD A,$07      ;
  $DD6D LD ($E151),A  ;
  $DD70 RET           ;
- $DD71 CALL $D711    ; Push local variables onto the stack
+
+; Command 1B - SWITCH_PLAYER(char)
+c$DD71 CALL $D711    ; Push local variables onto the stack
  $DD74 CALL $D5E6    ;
  $DD77 LD A,($C8BC)  ;
  $DD7A CP $0E        ;
@@ -9941,13 +9945,15 @@ c$DD6B LD A,$07      ;
  $DD87 CALL $CA3C    ;
 *$DD8A CALL $D734    ; Pop working variables off the stack
  $DD8D RET           ;
- $DD8E CALL $D711    ; Push local variables onto the stack
+
+; Command 1C - RESTORE_PREV_PLAYER()
+c$DD8E CALL $D711    ; Push local variables onto the stack
  $DD91 LD A,($DB33)  ;
  $DD94 CALL $CA3C    ;
  $DD97 CALL $D734    ; Pop working variables off the stack
  $DD9A RET           ;
 
-; Command 11
+; Command 11 - EXAMINE_ENTITY(ent)
 c$DD9B CALL $D5E6    ;
  $DD9E CALL $D711    ; Push local variables onto the stack
  $DDA1 LD A,($C8BC)  ;
@@ -9971,15 +9977,18 @@ c$DD9B CALL $D5E6    ;
 *$DDC9 CALL $D734    ; Pop working variables off the stack
  $DDCC RET           ;
 
-; Command 12 - RESET
+; Command 12 - HARD_RESET()
 c$DDCD CALL $0000    ;
  $DDD0 RET           ;
-; This entry point is used by the routines at #R$D927 and #R$DDD8.
-*$DDD1 LD A,$FF      ;
+
+; Routine at DDD1
+;
+; Used by the routines at #R$D927 and #R$DDD8.
+c$DDD1 LD A,$FF      ;
  $DDD3 LD ($DB29),A  ;
  $DDD6 JR $DDED      ;
 
-; Command 13
+; Command 13 - LIST_CONTENTS(ent)
 c$DDD8 CALL $D5E6    ;
  $DDDB CALL $DDD1    ;
  $DDDE JR C,$DDE1    ;
@@ -9988,8 +9997,8 @@ c$DDD8 CALL $D5E6    ;
  $DDE3 LD ($DB29),A  ;
  $DDE6 LD BC,$0417   ;
  $DDE9 LD ($E088),BC ;
-; This entry point is used by the routine at #R$DDCD.
-*$DDED CALL $D711    ; Push local variables onto the stack
+; This entry point is used by the routine at #R$DDD1.
+ß*$DDED CALL $D711    ; Push local variables onto the stack
  $DDF0 LD A,($C8BC)  ;
  $DDF3 LD ($DB26),A  ;
  $DDF6 LD C,A        ;
@@ -10055,7 +10064,7 @@ c$DDD8 CALL $D5E6    ;
  $DE81 SCF           ;
  $DE82 RET           ;
 
-; Command 14
+; Command 14 - TRIGGER_EVENT_K(char)
 c$DE83 CALL $D711    ; Push local variables onto the stack
  $DE86 CALL $D5E6    ;
  $DE89 LD A,($C8BC)  ;
@@ -10092,19 +10101,19 @@ c$DE83 CALL $D711    ; Push local variables onto the stack
  $DECD JR C,$DEC2    ;
 *$DECF RET           ;
 
-; Command 15
+; Command 15 - CLEAR_FLAG_BIT6(var)
 c$DED0 CALL $DF79    ;
  $DED3 AND $BF       ;
  $DED5 LD (IY+$00),A ;
  $DED8 RET           ;
 
-; Command 16
+; Command 16 - SET_FLAG_BIT6(var)
 c$DED9 CALL $DF79    ;
  $DEDC OR $40        ;
  $DEDE LD (IY+$00),A ;
  $DEE1 RET           ;
 
-; Command 17
+; Command 17 - GET_CHAR_STAT(char,flag)
 c$DEE2 CALL $D711    ; Push local variables onto the stack
  $DEE5 CALL $D5E6    ;
  $DEE8 LD A,($C8BC)  ;
@@ -10131,7 +10140,7 @@ c$DEE2 CALL $D711    ; Push local variables onto the stack
 *$DF17 CALL $D734    ; Pop working variables off the stack
  $DF1A RET           ;
 
-; Command 18
+; Command 18 SET_CHAR_STAT(char,val)
 c$DF1B CALL $D711    ; Push local variables onto the stack
  $DF1E CALL $D5E6    ;
  $DF21 LD A,($C8BC)  ;
@@ -10155,12 +10164,12 @@ c$DF1B CALL $D711    ; Push local variables onto the stack
  $DF4D LD (IY+$01),H ;
  $DF50 JR $DF17      ;
 
-; Command 19 - Fast time
+; Command 19 - SET_FAST_TIME()
 c$DF52 LD A,$01      ; { Set the flag (#R$BFDB) and return 
  $DF54 LD ($BFDB),A  ;
  $DF57 RET           ; }
 
-; Command 1A - Normal time
+; Command 1A - SET_NORMAL_TMIE()
 c$DF58 LD A,$00      ; { Set the flag (#R$BFDB) and return 
  $DF5A LD ($BFDB),A  ;
  $DF5D RET           ; }
@@ -13274,20 +13283,20 @@ c$F68A LD IX,$F5C2   ; Point #REGix at the sprite data (#R$F5C2)
  $F7E9 SLA A         ; { Multiply by 8
  $F7EB SLA A         ;
  $F7ED SLA A         ; }
- $F7EF LD BC,$F5CC   ; Set #REGbc to the base offset of the sprite definition table
+ $F7EF LD BC,$F5CC   ; Set #REGbc to the base offset of the sprite definition table (#R$F5CC)
  $F7F2 LD L,A        ; { Put the offset in #REGhl
  $F7F3 LD H,$00      ; }
- $F7F5 ADD HL,BC     ; Add them
+ $F7F5 ADD HL,BC     ; Add together a proper reference
  $F7F6 LD A,($F686)  ;
- $F7F9 AND $FE       ;
- $F7FB LD C,A        ;
+ $F7F9 AND $FE       ; Keep bit 1
+ $F7FB LD C,A        ; { Add this as a frame offset
  $F7FC LD B,$00      ;
- $F7FE ADD HL,BC     ;
+ $F7FE ADD HL,BC     ; }
  $F7FF LD A,(HL)     ;
- $F800 LD ($FAC3),A  ;
+ $F800 LD ($FAC3),A  ; Set the sprite ID (#R$FAC3)
  $F803 INC HL        ;
  $F804 LD A,(HL)     ;
- $F805 LD ($FAC4),A  ;
+ $F805 LD ($FAC4),A  ; Set the sprite flags
  $F808 PUSH DE       ; { Draw the sprite
  $F809 CALL $F8BA    ;
  $F80C POP DE        ; }
