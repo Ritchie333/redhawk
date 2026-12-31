@@ -13370,6 +13370,8 @@ c$F83F CALL $E265    ; Get the current character
  $F8B2 RET           ;
 
 ; Pointers to sprite positions
+;
+; Used by the routine at #R$F8BA
 b$F8B3 DEFW $6BC7
  $F8B5 DEFW $725A
  $F8B7 DEFW $779C
