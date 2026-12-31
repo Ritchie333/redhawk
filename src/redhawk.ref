@@ -9,9 +9,11 @@ Reference
 
 [Index:Reference:Reference]
 Logic
+Graphics
 
 [Links]
 Logic=Logic
+Graphics=Graphics
 
 [Page:Logic]
 SectionPrefix=Logic
@@ -156,4 +158,76 @@ Strings processed by #R$D2E5 and #R$D30E support inline token expansion:
 { #N$91 | Capitalised noun name (#N$4E) of active player (#R$D757) via #R$D3B3. }
 { #N$FE <b>xx</b> | Recursive substitution of entry <b>xx</b> from table #N$09 (#R$8248) via #R$D352. }
 { #N$FF <b>xx</b> | Decimal formatted value of user flag <b>xx</b> from table #N$08 (#R$81FC) via #R$D412. }
+TABLE#
+
+[Page:Graphics]
+SectionPrefix=Graphics
+SectionType=BulletPoints
+
+[Graphics:Intro:Introduction]
+The game renders its comic-strip visuals inside three 11x9 character panels
+(88x72 pixels each) across the top half of the screen. Rather than storing
+fixed bitmaps for every location, room backgrounds and sound-effect banners
+are compiled into compact vector bytecode streams.
+
+Whenever a new scene or effect is drawn, #R$ECD4 shifts the middle panel
+(#N$020C) to the left panel (#N$0202), shifts the right panel (#N$0216) to the
+middle panel, and clears the right-hand panel (#N$0216, columns 22-32, rows
+2-10) as the active drawing canvas.
+
+[Graphics:Pipeline:Drawing Pipeline & Clipping]
+Room graphics are indexed by the 42-entry pointer table at #R$5DB8 and
+rendered by #R$EC97:
+
+1. #R$ECD4 shifts existing panels left and initialises the right-hand panel via
+#R$ED4C, setting the Cohen-Sutherland pixel clipping window at #R$E45C-#R$E45F
+(<b>Y_min</b>, <b>X_min</b>, <b>Y_max</b>, <b>X_max</b>).
+
+2. #R$EC97 wipes the panel interior (#N$0216, size #N$090B) via #R$EBC8 using
+the previous room's swapped PAPER/INK colours, then loads byte 0 of the room
+record into #R$E459 as the new room's default attribute byte.
+
+3. #R$ECBA reads even opcode offsets from the bytecode stream and dispatches
+them through the jump table at #R$EC7F until opcode #N$00 (#R$ECD3) returns.
+
+4. All line primitives call #R$E472, which clips segments from <code>HL</code> to
+<code>BC</code> against #R$E45C-#R$E45F using 4-bit Cohen-Sutherland outcodes before
+plotting pixels and updating <code>HL</code> to the new pen position.
+
+[Graphics:Opcodes:Room Vector Opcodes ($EC7F)]
+Each instruction in a room graphic block begins with an even opcode byte
+dispatched via #R$EC7F:
+#TABLE(default,centre,centre,centre)
+{ =h Opcode | =h Routine | =h Size | =h Instruction | =h Description }
+{ #N$00 | #R$ECD3 | 1 | END | Terminates room drawing (<code>RET</code>). }
+{ #N$02 | #R$ED5E | 6+ | STYLED_BOX(x, y, w, h, flags, ...) | Draws rectangle via #R$EC00 and applies bit-flagged decorators (bits 0, 1, 4, 5, 6). }
+{ #N$04 | #R$EE95 | 6 | SHADED_PANEL(x, y, w, h, style) | Draws rectangle via #R$EC00 plus 1 or 2 bevelled/shaded sub-panels (#R$EF1F). }
+{ #N$06 | #R$EF86 | 6+len | TEXT_BOX(x, y, w, h, str, $00) | Renders null-terminated text via #R$EB20 inside a bordered box (#R$EC00). }
+{ #N$08 | #R$EFEC | 4 | WINDOW_CLUSTER(x, y, id) | Stamps #N$0A x #N$06 rectangles at #N$FF-terminated coordinate offsets from #R$EFE4. }
+{ #N$0A | #R$F043 | 3 | REPEAT_BIG_CHAR(y, char_id) | Tiles large UDG #b(char_id) (#R$EB67) horizontally across the panel width. }
+{ #N$10 | #R$EC34 | 5 | BOX(x, y, w, h) | Draws a plain outlined rectangle using four #R$E472 segments (#R$EC00). }
+{ #N$12 | #R$F06F | var | POLYLINE(x0, y0, ..., $FF) | Draws connected segments; #N$FE lifts pen to move to next pair, #N$FF ends path. }
+{ #N$14 | #R$F0A8 | 3 | CORNER_PERSPECTIVE(x, y) | Draws four 3D room corner lines radiating from #b(x, y) to the panel edges. }
+TABLE#
+
+[Graphics:StyledBox:STYLED_BOX ($02) Flag Bits]
+Byte 5 of #R$ED5E selects optional post-processing decorators on the base
+rectangle (each consuming any extra parameter bytes via <code>IY</code>):
+#TABLE(default,centre)
+{ =h Bit | =h Handler | =h Purpose }
+{ 0 | #R$EDA6 | Decorator / fill pattern 0 }
+{ 1 | #R$F0EE | Decorator / shading pattern 1 }
+{ 4 | #R$EDD9 | Decorator / pattern 4 }
+{ 5 | #R$EE07 | Decorator / pattern 5 }
+{ 6 | #R$EE49 | Decorator / pattern 6 }
+TABLE#
+
+[Graphics:ShadedPanel:SHADED_PANEL ($04) Style Byte]
+Byte 5 of #R$EE95 packs four parameters into a single byte:
+#TABLE(default,centre)
+{ =h Bits | =h Variable | =h Meaning }
+{ 7 | #N$EE94 (bit 0) | Orientation / flip flag (invokes #R$F0EE shading when set) }
+{ 6-4 | #N$EE92 | Pattern / repetition count (0-7) }
+{ 3 | - | Double-panel flag (0 = single panel, 1 = recessed/stepped two-part panel) }
+{ 2-0 | #N$EE93 | Bevel / depth offset (0-7) }
 TABLE#

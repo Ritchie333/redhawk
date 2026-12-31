@@ -1,1 +1,5 @@
 redhawk/
+.DS_Store
+src/logic_tables.ctl
+src/logic_tables.skool
+src/__pycache__/redhawk.cpython-311.pyc
