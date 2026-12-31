@@ -10,10 +10,12 @@ Reference
 [Index:Reference:Reference]
 Logic
 Graphics
+Rooms
 
 [Links]
 Logic=Logic
 Graphics=Graphics
+Rooms=Rooms
 
 [Page:Logic]
 SectionPrefix=Logic
@@ -180,7 +182,7 @@ Room graphics are indexed by the 42-entry pointer table at #R$5DB8 and
 rendered by #R$EC97:
 
 1. #R$ECD4 shifts existing panels left and initialises the right-hand panel via
-#R$ED4C, setting the Cohen-Sutherland pixel clipping window at #R$E45C-#R$E45F
+#R$ED4C, setting the Cohen-Sutherland pixel clipping window at #R$E45C-#N$E45F
 (<b>Y_min</b>, <b>X_min</b>, <b>Y_max</b>, <b>X_max</b>).
 
 2. #R$EC97 wipes the panel interior (#N$0216, size #N$090B) via #R$EBC8 using
@@ -191,7 +193,7 @@ record into #R$E459 as the new room's default attribute byte.
 them through the jump table at #R$EC7F until opcode #N$00 (#R$ECD3) returns.
 
 4. All line primitives call #R$E472, which clips segments from <code>HL</code> to
-<code>BC</code> against #R$E45C-#R$E45F using 4-bit Cohen-Sutherland outcodes before
+<code>BC</code> against #R$E45C-#N$E45F using 4-bit Cohen-Sutherland outcodes before
 plotting pixels and updating <code>HL</code> to the new pen position.
 
 [Graphics:Opcodes:Room Vector Opcodes ($EC7F)]
@@ -231,3 +233,34 @@ Byte 5 of #R$EE95 packs four parameters into a single byte:
 { 3 | - | Double-panel flag (0 = single panel, 1 = recessed/stepped two-part panel) }
 { 2-0 | #N$EE93 | Bevel / depth offset (0-7) }
 TABLE#
+
+[Page:Rooms]
+SectionPrefix=Rooms
+SectionType=BulletPoints
+
+[Rooms:Intro:Introduction]
+Each room graphic is stored in a table starting at #R$5DB8 and accessed via the routine at #R$F68A
+
+[Rooms:Intro:Introduction]
+Each room graphic is stored in a table starting at #R$5DB8 and accessed via the routine at #R$F68A
+
+[Rooms:RenderingPipeline:Rendering pipeline]
+Room logic uses a 0-based wildcard room (`ID 0`) and 1-based room indices, with graphic pointers at #N$5DB6 / #R$5DB8 aligned to the logic rooms.
+Panel setup and comic-strip framing load 4-byte window/coordinate entries from #R$F66E (indexed by #R$F686) into #R$E45C–#N$E45F before drawing.
+#R$EC97 updates panels via #R$ECD4, swaps PAPER/INK from #R$E459, fills a 9×11 panel (`BC=$0216`, `DE=$090B`) via #R$EBC8, stores the new attribute from `(IX+$00)` into #R$E459, and enters the dispatch loop at #R$ECBA.
+#R$ECBA indexes the jump table at #R$EC7F by `(IX+$00)` and jumps via `JP (HL)`. Active primitives jump back to #R$ECBA (or `RET` at #R$ECD3), leaving #R$ECCB–#R$ECD0 (`ADD IX,$0005`) as legacy/unused in normal execution.
+Both vector streams and large-letter strings feed into #R$E472, where scaling, origin offsets, and window clipping produce the cropped comic-panel views of a single room.
+
+[Rooms:Primitives:Drawing primitives]
+#TABLE(default,centre)
+{ =h Routine | =h Meaning }
+{ #N$00 (#R$ECD3) | `RET` terminator exiting the #R$ECBA dispatch loop. }
+{ #N$02 (#R$ED5E) | Reads `(IX+$01..$02)` into `#R$EBFC`, `(IX+$03)` into `#R$EBFE`, `(IX+$04)` into `#R$EBFF`, calls `#R$EC00`, dispatches sub-routines from flags at `(IX+$05)` (bits 0, 1, 4, 5, 6), advances `IX` by 6 via `IY`, and jumps to `#R$ECBA`. }
+{ #N$06 (#R$EF86) | Reads `(IX+$01..$02)` into `#R$EBFC`, `(IX+$03)` into `#R$EBFE`, `(IX+$04)` into `#R$EBFF`, points `IY` at `IX+5`, copies `#R$EBFC` to `#R$EB2D`, calls `#R$EB20` to draw a null-terminated string, brackets `#R$EC00` with `(#R$E45B)=1/0`, advances `IX`, and jumps to `#R$ECBA`. }
+{ #N$12 (#R$F06F) | Reads a 16-bit base address into `HL`, loops over `(C,B)` pairs calling `#R$E472`, re-anchors `HL` on `$FE`, exits on `$FF`, and jumps to `#R$ECBA`. }
+TABLE#
+
+[Rooms:LargeTextAndExamples:Large text and room examples]
+#R$EB20 renders null-terminated strings by calling #R$EB67 per glyph (using table #R$EB2F and position state #R$EB2D). Alphabet glyphs fit a 5×15 crop (with optional per-entry overrides for non-letter entries such as Radio at #R$EB63 and Background at #R$EB65).
+Room definitions mix vector geometry and embedded ASCII strings: for example, #R$5E0C (Hospital) contains literal `"HOSPITAL"` (`$5E74`–`$5E7C`), and room 01 contains `"OLOGY"` (which can appear cropped across opening comic frames).
+Full unscaled/uncropped room dumps can be captured at origin `(0,0)` with a 16-row by 32-column frame[span_0](start_span)[span_0](end_span).
