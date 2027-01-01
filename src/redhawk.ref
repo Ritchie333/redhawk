@@ -320,3 +320,33 @@ TABLE#
 { #R$79F7 | Fusor | <img src="images/fusor_walking_r.png"/> }
 { #R$7A6F | Mugger | <img src="images/mugger_walking_r.png"/> }
 TABLE#
+
+[Sprites:Letters]
+#TABLE(default,centre)
+{ #R$E7D1 | <img src="images/letter_A.png"> }
+{ #R$E7F3 | <img src="images/letter_B.png"> }
+{ #R$E81E | <img src="images/letter_C.png"> }
+{ #R$E83D | <img src="images/letter_D.png"> }
+{ #R$E85B | <img src="images/letter_E.png"> }
+{ #R$E876 | <img src="images/letter_F.png"> }
+{ #R$E88D | <img src="images/letter_G.png"> }
+{ #R$E8B0 | <img src="images/letter_H.png"> }
+{ #R$E8CB | <img src="images/letter_I.png"> }
+{ #R$E8E6 | <img src="images/letter_J.png"> }
+{ #R$E8FF | <img src="images/letter_K.png"> }
+{ #R$E91C | <img src="images/letter_L.png"> }
+{ #R$E92B | <img src="images/letter_M.png"> }
+{ #R$E94A | <img src="images/letter_N.png"> }
+{ #R$E961 | <img src="images/letter_O.png"> }
+{ #R$E97F | <img src="images/letter_P.png"> }
+{ #R$E99D | <img src="images/letter_Q.png"> }
+{ #R$E9C3 | <img src="images/letter_R.png"> }
+{ #R$E9E7 | <img src="images/letter_S.png"> }
+{ #R$EA10 | <img src="images/letter_T.png"> }
+{ #R$EA23 | <img src="images/letter_U.png"> }
+{ #R$EA3A | <img src="images/letter_V.png"> }
+{ #R$EA55 | <img src="images/letter_W.png"> }
+{ #R$EA74 | <img src="images/letter_X.png"> }
+{ #R$EA97 | <img src="images/letter_Y.png"> }
+{ #R$EAAE | <img src="images/letter_Z.png"> }
+TABLE#
