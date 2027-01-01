@@ -6253,8 +6253,8 @@ c$C326 LD ($C2D0),A  ; Set the last printed character to this one
  $C345 CALL $C34A    ;
  $C348 RET           ;
 
-; Data block at C349
- $C349 DEFB $20
+; Most recent command character
+g$C349 DEFB $20
 
 ; Routine at C34A
 ;
@@ -6283,18 +6283,18 @@ c$C326 LD ($C2D0),A  ; Set the last printed character to this one
 ;
 ; Used by the routine at #R$C520.
 c$C379 CALL $C42B    ;
- $C37C LD HL,($C2C8) ;
+ $C37C LD HL,($C2C8) ; { Move the character position of the current command back by 1
  $C37F DEC L         ;
- $C380 LD ($C2C8),HL ;
+ $C380 LD ($C2C8),HL ; }
  $C383 LD BC,($C2CA) ;
  $C387 DEC C         ;
  $C388 LD ($C2CA),BC ;
  $C38C LD A,C        ;
  $C38D CP $01        ;
  $C38F JP NZ,$C448   ;
- $C392 LD HL,($C2C8) ;
+ $C392 LD HL,($C2C8) ; { Set the current command's character positon to #N$1C
  $C395 LD L,$1C      ;
- $C397 LD ($C2C8),HL ;
+ $C397 LD ($C2C8),HL ; }
  $C39A LD BC,($C2CA) ;
  $C39E LD C,$1E      ;
  $C3A0 LD ($C2CA),BC ;
@@ -6306,12 +6306,12 @@ c$C379 CALL $C42B    ;
 ; Used by the routine at #R$C520.
 c$C3A8 CALL $C42B    ;
 ; This entry point is used by the routines at #R$C326 and #R$C5E0.
-*$C3AB LD HL,($C2C8) ;
- $C3AE LD A,H        ;
- $C3AF CP $09        ;
- $C3B1 JR Z,$C3D5    ;
-*$C3B3 INC H         ;
- $C3B4 LD ($C2C8),HL ;
+*$C3AB LD HL,($C2C8) ; Get the most recent command
+ $C3AE LD A,H        ; { Are there 9 commands?
+ $C3AF CP $09        ; }
+ $C3B1 JR Z,$C3D5    ; If so, jump foward
+*$C3B3 INC H         ; { Move the command to the next in the history
+ $C3B4 LD ($C2C8),HL ; }
  $C3B7 LD BC,($C2CA) ;
  $C3BB INC B         ;
  $C3BC LD ($C2CA),BC ;
@@ -6335,9 +6335,9 @@ c$C3A8 CALL $C42B    ;
  $C3EE LD BC,$001C   ;
  $C3F1 LD (HL),$20   ;
  $C3F3 LDIR          ;
- $C3F5 LD HL,($C2C8) ;
+ $C3F5 LD HL,($C2C8) ; { Set the most recent command to 8
  $C3F8 LD H,$08      ;
- $C3FA LD ($C2C8),HL ;
+ $C3FA LD ($C2C8),HL ; }
  $C3FD JR $C3B3      ;
 
 ; Routine at C3FF
@@ -6363,21 +6363,21 @@ c$C3FF CALL $C42B    ;
  $C426 CALL $C4D7    ; 
  $C429 JR $C448      ;
 
-; Routine at C42B
+; Print the current command
 ;
 ; Used by the routines at #R$C379, #R$C3A8, #R$C3FF, #R$C520 and #R$C5E0.
-c$C42B LD A,($C349)  ;
- $C42E CP $2B        ;
- $C430 RET Z         ;
+c$C42B LD A,($C349)  ; { Has the command been printed?
+ $C42E CP $2B        ; }
+ $C430 RET Z         ; Return if so
  $C431 LD BC,($C2CA) ; Get the cursor position
  $C435 CALL $C78C    ; Convert co-ordinates to a screen address
- $C438 LD HL,($C2C8) ;
- $C43B CALL $C475    ;
- $C43E LD A,(HL)     ;
- $C43F CALL $C75B    ;  Draw the character
- $C442 LD A,$2B      ;
+ $C438 LD HL,($C2C8) ; Get the most recent command
+ $C43B CALL $C475    ; Return with the command data in #REGhl
+ $C43E LD A,(HL)     ; Get the character ID from the data
+ $C43F CALL $C75B    ; Draw the character
+ $C442 LD A,$2B      ; { Set the command as printed
  $C444 LD ($C349),A  ;
- $C447 RET           ;
+ $C447 RET           ; }
 
 ; Routine at C448
 ;
@@ -6392,7 +6392,7 @@ c$C448 LD BC,($C2CA) ; Get the cursor position
  $C459 CP $2B        ;
  $C45B JR NZ,$C466   ;
  $C45D LD HL,($C2C8) ;
- $C460 CALL $C475    ;
+ $C460 CALL $C475    ; Return with the command data in #REGhl
  $C463 LD A,(HL)     ;
  $C464 JR $C468      ;
 *$C466 LD A,$2B      ;
@@ -6466,7 +6466,7 @@ c$C48D LD BC,$1302   ; { Set co-ordinate 02,#N$13}
 ; At this point, all screen data has been copied
 *$C4C2 LD HL,($C2C8) ;
  $C4C5 LD L,$00      ;
- $C4C7 CALL $C475    ;
+ $C4C7 CALL $C475    ; Return with the command data in #REGhl
  $C4CA PUSH HL       ;
  $C4CB POP IY        ;
  $C4CD LD BC,$1502   ; { Set co-ordinate 02, #N$15 }
@@ -6507,9 +6507,9 @@ c$C4D7 LD BC,$1402   ; { Set co-ordinate 02, #N$14 }
  $C509 JR $C4DA      ;
 *$C50B LD HL,($C2C8) ;
  $C50E LD L,$00      ;
- $C510 CALL $C475    ;
- $C513 PUSH HL       ;
- $C514 POP IY        ;
+ $C510 CALL $C475    ; Return with the command data in #REGhl
+ $C513 PUSH HL       ; { Put the command data in #REGiy
+ $C514 POP IY        ; }
  $C516 LD BC,$1202   ; { Set co-ordinate 02, #N$12 }
  $C519 CALL $C78C    ; Convert co-ordinates to a screen address
  $C51C CALL $C77D    ;
@@ -6540,7 +6540,7 @@ c$C520 LD A,$08      ;
  $C549 JP $C46B      ;
 *$C54C CALL $C379    ;
  $C54F LD HL,($C2C8) ;
- $C552 CALL $C475    ;
+ $C552 CALL $C475    ; Return with the command data in #REGhl
  $C555 LD A,(HL)     ;
  $C556 CP $3E        ;
  $C558 JR NZ,$C55F   ;
@@ -6557,11 +6557,11 @@ c$C520 LD A,$08      ;
  $C575 RET           ;
 *$C576 CALL $C42B    ;
  $C579 LD HL,($C2C8) ;
- $C57C CALL $C475    ;
+ $C57C CALL $C475    ; Return with the command data in #REGhl
  $C57F PUSH HL       ;
  $C580 LD HL,($C2C8) ;
  $C583 LD L,$1C      ;
- $C585 CALL $C475    ;
+ $C585 CALL $C475    ; Return with the command data in #REGhl
  $C588 POP BC        ;
  $C589 SBC HL,BC     ;
  $C58B LD A,L        ;
@@ -6570,7 +6570,7 @@ c$C520 LD A,$08      ;
  $C58F PUSH BC       ;
  $C590 LD HL,($C2C8) ;
  $C593 LD L,$1C      ;
- $C595 CALL $C475    ;
+ $C595 CALL $C475    ; Return with the command data in #REGhl
  $C598 PUSH HL       ;
  $C599 POP DE        ;
  $C59A DEC HL        ;
@@ -6578,7 +6578,7 @@ c$C520 LD A,$08      ;
  $C59C PUSH BC       ;
  $C59D LDDR          ;
  $C59F LD HL,($C2C8) ;
- $C5A2 CALL $C475    ;
+ $C5A2 CALL $C475    ; Return with the command data in #REGhl
  $C5A5 LD (HL),$20   ;
  $C5A7 LD BC,($C2CA) ; Get the cursor position
  $C5AB LD C,$1D      ;
@@ -6625,7 +6625,7 @@ c$C5E0 LD A,($C2C7)  ;
 *$C5ED LD A,$00      ;
  $C5EF LD ($C2CF),A  ;
  $C5F2 LD HL,($C2C8) ;
- $C5F5 CALL $C475    ;
+ $C5F5 CALL $C475    ; Return with the command data in #REGhl
 *$C5F8 DEC HL        ;
  $C5F9 LD A,(HL)     ;
  $C5FA CP $3E        ;
@@ -6633,7 +6633,7 @@ c$C5E0 LD A,($C2C7)  ;
  $C5FE INC HL        ;
  $C5FF PUSH HL       ;
  $C600 LD HL,($C2C8) ;
- $C603 CALL $C475    ;
+ $C603 CALL $C475    ; Return with the command data in #REGhl
  $C606 POP DE        ;
  $C607 SBC HL,DE     ;
  $C609 PUSH HL       ;
@@ -6651,7 +6651,7 @@ c$C5E0 LD A,($C2C7)  ;
  $C61F LD (DE),A     ; }
  $C620 CALL $C42B    ;
  $C623 LD HL,($C2C8) ;
- $C626 CALL $C475    ;
+ $C626 CALL $C475    ; Return with the command data in #REGhl
  $C629 LD A,$2E      ;
  $C62B LD (HL),A     ;
  $C62C LD BC,($C2CA) ; Get the cursor position
@@ -9134,20 +9134,20 @@ g$D758 DEFB $00
 ; Game status buffer entry at D759
 g$D759 DEFW $0000
 
-; Data block at D75B
-b$D75B DEFW $D7B5
- $D75D DEFW $D7F2
- $D75F DEFW $D7FA
- $D761 DEFW $D801
- $D763 DEFW $D80D
- $D765 DEFW $D825
- $D767 DEFW $D84C
- $D769 DEFW $D877
- $D76B DEFW $D880
- $D76D DEFW $D889
- $D76F DEFW $D8D2
- $D771 DEFW $D927
- $D773 DEFW $D92A
+; Map of condition predicates
+b$D75B DEFW $D7B5   ; IS_HERE(entity)
+ $D75D DEFW $D7F2   ; IS_CHARACTER(arg)
+ $D75F DEFW $D7FA   ; IS_OBJECT(arg)
+ $D761 DEFW $D801   ; IS_CARRIED(arg)
+ $D763 DEFW $D80D   ; EQUALS(a,b)
+ $D765 DEFW $D825   ; GREATER_THAN(a,b)
+ $D767 DEFW $D84C   ; HAS_STATUS_S(entity)
+ $D769 DEFW $D877   ; IS_DIRECTION(arg)
+ $D76B DEFW $D880   ; IS_ROOM(arg)
+ $D76D DEFW $D889   ; EXIT_MATCH(dir)
+ $D76F DEFW $D8D2   ; RANDOM_PCT(pct)
+ $D771 DEFW $D927   ; TEST_FLAG(flag)
+ $D773 DEFW $D92A   ; IS_CHAR_ACTIVE(char)
 
 ; Data block at D775
 b$D775 DEFB $00,$00,$00,$00,$03,$FA,$22,$78
@@ -9159,9 +9159,11 @@ b$D780 DEFB $00,$00,$00,$00
 ; Data block at D784
 b$D784 DEFB $00,$00
 
-; Routine at D786
+; IS_HERE(entity)
 ;
 ; Used by the routine at #R$D9A9.
+;
+; AF On return, sets the carry flag if the entity passed in is in the current room
 c$D786 CALL $D5E9    ;
  $D789 LD A,($C8BC)  ;
  $D78C CP $03        ;
@@ -9224,7 +9226,11 @@ c$D7B5 LD A,C        ;
 *$D7F0 SCF           ;
  $D7F1 RET           ;
 
-; Routine at D7F2
+; IS_CHARACTER(arg)
+;
+;
+;
+; AF On return, sets the carry flag if the argument is a valid character (in table 0E)
 c$D7F2 LD A,C        ;
  $D7F3 CP $0E        ;
  $D7F5 JR Z,$D7F0    ;
@@ -9235,13 +9241,21 @@ c$D7F2 LD A,C        ;
  $D7F8 CCF           ;
  $D7F9 RET           ;
 
-; Routine at D7FA
+; IS_OBJECT(arg)
+;
+;
+;
+; AF On return, sets the carry flag if the argument is a valid object (in table 0D)
 c$D7FA LD A,C        ;
  $D7FB CP $0D        ;
  $D7FD JR Z,$D7F0    ;
  $D7FF JR $D7F7      ;
 
-; Routine at D801
+; IS_CARRIED(obj)
+;
+; 
+;
+; AF On exit, sets the carry flag if the object is being carried
 c$D801 LD A,C        ;
  $D802 CP $0D        ;
  $D804 JR NZ,$D7F7   ;
@@ -9249,7 +9263,11 @@ c$D801 LD A,C        ;
  $D808 CALL $D6C0    ; 
  $D80B JR $D7E3      ;
 
-; Routine at D80D
+; EQUALS(a,b)
+;
+;
+;
+; AF On exit, sets the carry flag if the two arguments are equal
 c$D80D LD HL,($C8BA) ;
  $D810 LD ($D775),HL ;
  $D813 CALL $D5E6    ;
@@ -9262,7 +9280,7 @@ c$D80D LD HL,($C8BA) ;
  $D823 SCF           ;
  $D824 RET           ;
 
-; Routine at D825
+; GREATER_THAN(a,b)
 c$D825 LD A,C        ;
  $D826 CP $14        ;
  $D828 JR NZ,$D7F7   ;
@@ -9282,7 +9300,7 @@ c$D825 LD A,C        ;
  $D84A SCF           ;
  $D84B RET           ;
 
-; Routine at D84C
+; HAS_STATUS_S(entity)
 c$D84C LD A,C        ;
  $D84D CP $0E        ;
  $D84F JR Z,$D859    ;
@@ -9304,19 +9322,19 @@ c$D84C LD A,C        ;
  $D875 SCF           ;
  $D876 RET           ;
 
-; Routine at D877
+; IS_DIRECTION(arg)
 c$D877 LD A,C        ;
  $D878 CP $05        ;
  $D87A JP Z,$D7F0    ;
  $D87D JP $D7F7      ;
 
-; Routine at D880
+; IS_ROOM(arg)
 c$D880 LD A,C        ;
  $D881 CP $0C        ;
  $D883 JP Z,$D7F0    ;
  $D886 JP $D7F7      ;
 
-; Routine at D889
+; EXIT_MATCH(dir)
 c$D889 LD A,C        ;
  $D88A CP $04        ;
  $D88C JP NZ,$D7F7   ;
@@ -9350,7 +9368,7 @@ c$D889 LD A,C        ;
  $D8D0 SCF           ;
  $D8D1 RET           ;
 
-; Routine at D8D2
+; RANDOM_PCT(pct)
 c$D8D2 LD B,$08      ;
 *$D8D4 LD A,($D77C)  ;
  $D8D7 CP $00        ;
@@ -9383,10 +9401,10 @@ c$D8D2 LD B,$08      ;
  $D925 SCF           ;
  $D926 RET           ;
 
-; Routine at D927
+; TEST_FLAG(flag)
 c$D927 JP $DDD1      ;
 
-; Routine at D92A
+; IS_CHAR_ACTIVE(char)
 c$D92A LD A,C        ;
  $D92B CP $0E        ;
  $D92D JP NZ,$D7F7   ;
@@ -9652,7 +9670,10 @@ b$DAEB DEFW $DBB6   ; Command 00 (#N$92)
 
 ; Data block at DB25
 b$DB25 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $DB2D DEFB $00,$00,$00,$00,$00,$00,$00
+ $DB2D DEFB $00,$00,$00,$00,$00,$00
+
+; Cache of previously selected player ID
+g$DB33 DEFB $00
 
 ; Print a blocking message and wait for SPACE to be pressed
 ;
@@ -9948,10 +9969,10 @@ c$DD71 CALL $D711    ; Push local variables onto the stack
 
 ; Command 1C - RESTORE_PREV_PLAYER()
 c$DD8E CALL $D711    ; Push local variables onto the stack
- $DD91 LD A,($DB33)  ;
- $DD94 CALL $CA3C    ;
+ $DD91 LD A,($DB33)  ; { Set the previously cached value at #R$DB33
+ $DD94 CALL $CA3C    ; }
  $DD97 CALL $D734    ; Pop working variables off the stack
- $DD9A RET           ;
+ $DD9A RET           ; All done
 
 ; Command 11 - EXAMINE_ENTITY(ent)
 c$DD9B CALL $D5E6    ;
