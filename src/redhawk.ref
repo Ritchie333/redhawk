@@ -11,11 +11,13 @@ Reference
 Logic
 Graphics
 Rooms
+Sprites
 
 [Links]
 Logic=Logic
 Graphics=Graphics
 Rooms=Rooms
+Sprites=Sprites
 
 [Page:Logic]
 SectionPrefix=Logic
@@ -264,3 +266,57 @@ TABLE#
 #R$EB20 renders null-terminated strings by calling #R$EB67 per glyph (using table #R$EB2F and position state #R$EB2D). Alphabet glyphs fit a 5×15 crop (with optional per-entry overrides for non-letter entries such as Radio at #R$EB63 and Background at #R$EB65).
 Room definitions mix vector geometry and embedded ASCII strings: for example, #R$5E0C (Hospital) contains literal `"HOSPITAL"` (`$5E74`–`$5E7C`), and room 01 contains `"OLOGY"` (which can appear cropped across opening comic frames).
 Full unscaled/uncropped room dumps can be captured at origin `(0,0)` with a 16-row by 32-column frame[span_0](start_span)[span_0](end_span).
+
+[Page:Sprites]
+SectionPrefix=Sprites
+SectionType=BulletPoints
+
+[Sprites:Large]
+#TABLE(default,centre)
+{ =h Address | =h Description | =h Image }
+{ #R$68B7 | Kevin Large | <img src="images/kevin_large.png"/> }
+{ #R$6A3F | Redhawk Large | <img src="images/redhawk_large.png"/> }
+TABLE#
+
+[Sprites:Medium]
+#TABLE(default,centre)
+{ =h Address | =h Description | =h Image }
+{ #R$725D | Redhawk | <img src="images/redhawk_foreground.png"/> }
+{ #R$731D | Techno | <img src="images/techno_foreground.png"/> }
+{ #R$73DD | Merlin | <img src="images/merlin_foreground.png"/> }
+{ #R$749D | Fusor | <img src="images/fusor_foreground.png"/> }
+{ #R$755D | The Rat | <img src="images/rat_foreground.png"/> }
+{ #R$761D | Mugger | <img src="images/mugger_foreground.png"/> }
+{ #R$76DD | Kevin | <img src="images/kevin_foreground.png"/> }
+TABLE#
+
+[Sprites:Small]
+#TABLE(default,centre)
+{ =h Address | =h Description | =h Image }
+{ #R$6BCA | Redhawk | <img src="images/redhawk_background_r.png"/> }
+{ #R$6C42 | The Rat | <img src="images/rat_background.png"/> }
+{ #R$6CBA | Techno | <img src="images/techno_background.png"/> }
+{ #R$6D32 | Merlin | <img src="images/merlin_background.png"/> }
+{ #R$6DAA | Fusor | <img src="images/fusor_background.png"/> }
+{ #R$6E22 | Lesley | <img src="images/lesley_background.png"/> }
+{ #R$6E9A | Curator | <img src="images/curator_background.png"/> }
+{ #R$6F12 | Editor | <img src="images/editor_background.png"/> }
+{ #R$6F8A | Librarian | <img src="images/librarian_background.png"/> }
+{ #R$7002 | Director | <img src="images/director_background.png"/> }
+{ #R$707A | Professor | <img src="images/professor_background.png"/> }
+{ #R$70F2 | Policeman | <img src="images/cop_background.png"/> }
+{ #R$716A | Mugger | <img src="images/mugger_background.png"/> }
+{ #R$71E2 | Kevin | <img src="images/kevin_background_r.png"/> }
+TABLE#
+
+[Sprites:Interacting]
+#TABLE(default,centre)
+{ =h Address | =h Description | =h Image }
+{ #R$779F | Kevin | <img src="images/kevin_walking_l.png"/> }
+{ #R$7817 | Redhawk | <img src="images/redhawk_walking_l.png"/> }
+{ #R$788F | The Rat | <img src="images/rat_walking_r.png"/> }
+{ #R$7907 | Techno | <img src="images/tecno_walking_r.png"/> }
+{ #R$797F | Merlin | <img src="images/merlin_walking_r.png"/> }
+{ #R$79F7 | Fusor | <img src="images/fusor_walking_r.png"/> }
+{ #R$7A6F | Mugger | <img src="images/mugger_walking_r.png"/> }
+TABLE#

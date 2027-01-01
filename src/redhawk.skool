@@ -7613,9 +7613,9 @@ c$CBBF LD A,($C8CC)  ;
  $CBDF LD A,(IY+$00) ;
  $CBE2 CP $00        ;
  $CBE4 JP P,$CBF4    ;
- $CBE7 CALL $CB10    ;
+ $CBE7 CALL $CB10    ; Get the next buffer character
  $CBEA JR C,$CBF4    ;
- $CBEC CALL $CB10    ;
+ $CBEC CALL $CB10    ; Get the next buffer character
  $CBEF JR C,$CBF4    ;
  $CBF1 JP $CBD9      ;
 *$CBF4 LD A,($C8EC)  ;
@@ -7628,7 +7628,7 @@ c$CBBF LD A,($C8CC)  ;
 *$CC06 LD A,($C8CE)  ;
  $CC09 CP $00        ;
  $CC0B JR NZ,$CC72   ;
- $CC0D CALL $CB10    ;
+ $CC0D CALL $CB10    ; Get the next buffer character
  $CC10 CP (IY+$00)   ;
  $CC13 JR NZ,$CC35   ;
  $CC15 INC IY        ;
@@ -7636,7 +7636,7 @@ c$CBBF LD A,($C8CC)  ;
  $CC19 LD A,($C8CE)  ;
  $CC1C CP $00        ;
  $CC1E JR NZ,$CC63   ;
- $CC20 CALL $CB10    ;
+ $CC20 CALL $CB10    ; Get the next buffer character
  $CC23 CP $2C        ;
  $CC25 JR Z,$CC63    ;
  $CC27 CP $20        ;
@@ -7650,7 +7650,7 @@ c$CBBF LD A,($C8CC)  ;
 *$CC39 LD A,($C8CE)  ;
  $CC3C CP $00        ;
  $CC3E JR NZ,$CC72   ;
- $CC40 CALL $CB10    ;
+ $CC40 CALL $CB10    ; Get the next buffer character
  $CC43 CP $2C        ;
  $CC45 JR NZ,$CC39   ;
 *$CC47 POP AF        ;
@@ -8343,7 +8343,7 @@ c$D120 LD HL,($CDA7) ; Point #REGhl at the current place in the command buffer
 *$D136 LD A,($C8CE)  ;
  $D139 CP $00        ;
  $D13B JR NZ,$D185   ;
- $D13D CALL $CB10    ;
+ $D13D CALL $CB10    ; Get the next buffer character
  $D140 CP $2C        ;
  $D142 JR Z,$D185    ;
 *$D144 CP (IY+$00)   ;
@@ -8366,7 +8366,7 @@ c$D120 LD HL,($CDA7) ; Point #REGhl at the current place in the command buffer
 *$D167 LD A,($C8CE)  ;
  $D16A CP $00        ;
  $D16C JR NZ,$D175   ;
- $D16E CALL $CB10    ;
+ $D16E CALL $CB10    ; Get the next buffer character
  $D171 CP $2C        ;
  $D173 JR NZ,$D15F   ;
 *$D175 SCF           ;
@@ -8374,7 +8374,7 @@ c$D120 LD HL,($CDA7) ; Point #REGhl at the current place in the command buffer
 *$D177 LD A,($C8CE)  ;
  $D17A CP $00        ;
  $D17C JR NZ,$D185   ;
- $D17E CALL $CB10    ;
+ $D17E CALL $CB10    ; Get the next buffer character
  $D181 CP $2C        ;
  $D183 JR NZ,$D177   ;
 *$D185 RET NC        ;
@@ -8386,7 +8386,7 @@ c$D120 LD HL,($CDA7) ; Point #REGhl at the current place in the command buffer
  $D18F LD A,($C8CE)  ;
  $D192 CP $00        ;
  $D194 JR NZ,$D175   ;
- $D196 CALL $CB10    ;
+ $D196 CALL $CB10    ; Get the next buffer character
  $D199 CP $2C        ;
  $D19B JR Z,$D175    ;
  $D19D JP $D144      ;
@@ -8903,11 +8903,11 @@ c$D57C LD E,$02      ; Set #REGe to command offset 2
 ; Used by the routines at #R$D786, #R$D80D, #R$D825, #R$D889, #R$D93E, #R$D958,
 ; #R$DBB6, #R$DCE0, #R$DD6B, #R$DD9B, #R$DDD8, #R$DE83, #R$DEE2, #R$DF1B,
 ; #R$DF79 and #R$DF9C.
-c$D5E6 CALL $CB10    ;
+c$D5E6 CALL $CB10    ; Get the next buffer character
 ; This entry point is used by the routine at #R$D786.
 *$D5E9 CALL $D5F5    ;
  $D5EC JR C,$D5F4    ;
- $D5EE CALL $CB10    ;
+ $D5EE CALL $CB10    ; Get the next buffer character
  $D5F1 CALL $D62A    ;
 *$D5F4 RET           ;
 
@@ -10146,8 +10146,8 @@ c$DEE2 CALL $D711    ; Push local variables onto the stack
  $DEF5 CALL $D6C0    ; 
  $DEF8 LD HL,($C8BE) ;
  $DEFB PUSH HL       ;
- $DEFC CALL $CB10    ;
- $DEFF CALL $CB10    ;
+ $DEFC CALL $CB10    ; Get the next buffer character
+ $DEFF CALL $CB10    ; Get the next buffer character
  $DF02 LD HL,$810D   ;
  $DF05 SUB (HL)      ;
  $DF06 LD B,A        ;
@@ -10237,8 +10237,8 @@ c$DF79 CALL $D711    ; Push local variables onto the stack
 ; Routine at DF9C
 ;
 ; Used by the routines at #R$DC85, #R$DCA0 and #R$DCC4.
-c$DF9C CALL $CB10    ;
- $DF9F CALL $CB10    ;
+c$DF9C CALL $CB10    ; Get the next buffer character
+ $DF9F CALL $CB10    ; Get the next buffer character
  $DFA2 LD HL,$810D   ;
  $DFA5 SUB (HL)      ;
  $DFA6 LD ($DB32),A  ;
