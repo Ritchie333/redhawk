@@ -13,12 +13,14 @@ Logic
 Graphics
 Rooms
 Sprites
+Vectors
 
 [Links]
 Logic=Logic
 Graphics=Graphics
 Rooms=Rooms
 Sprites=Sprites
+Vectors=Vectors
 
 [Page:Logic]
 SectionPrefix=Logic
@@ -350,4 +352,54 @@ TABLE#
 { #R$EA74 | <img src="images/letter_X.png"> }
 { #R$EA97 | <img src="images/letter_Y.png"> }
 { #R$EAAE | <img src="images/letter_Z.png"> }
+TABLE#
+
+[Page:Vectors]
+SectionPrefix=Vectors
+SectionType=BulletPoints
+
+[Vectors:Rooms]
+#TABLE(default, centre)
+{ #R$5E0C | Room 00 - the hospital grounds | <img src="images/room_00.png"> }
+{ #R$5E8A | Room 01 - the hospital | <img src="images/room_01.png"> }
+{ #R$5EC2 | Room 02 - the park | <img src="images/room_02.png"> }
+{ #R$5EF5 | Room 03 - city station | <img src="images/room_03.png"> }
+{ #R$5F2D | Room 04 - feet street | <img src="images/room_04.png"> }
+{ #R$5F59 | Room 05 - the trumpet offices | <img src="images/room_05.png"> }
+{ #R$5F8C | Room 06 - town square | <img src="images/room_06.png"> }
+{ #R$6005 | Room 07 - the library steps | <img src="images/room_07.png"> }
+{ #R$603E | Room 08 - the library | <img src="images/room_08.png"> }
+{ #R$6093 | Room 09 - bow street | <img src="images/room_09.png"> }
+{ #R$60B0 | Room 0A - the police station | <img src="images/room_0A.png"> }
+{ #R$610D | Room 0B - the cells | <img src="images/room_0B.png"> }
+{ #R$616A | Room 0C - the gallery entrance | <img src="images/room_0C.png"> }
+{ #R$61D7 | Room 0D - the gallery | <img src="images/room_0D.png"> }
+{ #R$627B | Room 0E - central station | <img src="images/room_0E.png"> }
+{ #R$62BF | Room 0F - the jewellers | <img src="images/room_0F.png"> }
+{ #R$62ED | Room 10 - front street | <img src="images/room_10.png"> }
+{ #R$6307 | Room 11 - the bank | <img src="images/room_11.png"> }
+{ #R$6322 | Room 12 - side street | <img src="images/room_12.png"> }
+{ #R$6344 | Room 13 - the museum | <img src="images/room_13.png"> }
+{ #R$63B8 | Room 14 - back street | <img src="images/room_14.png"> }
+{ #R$642E | Room 15 - heath station | <img src="images/room_15.png"> }
+{ #R$6467 | Room 16 - blackheath lane | <img src="images/room_16.png"> }
+{ #R$6498 | Room 17 - the reactor complex | <img src="images/room_17.png"> }
+{ #R$64AE | Room 18 - the power station | <img src="images/room_18.png"> }
+{ #R$64F1 | Room 19 - the power lab | <img src="images/room_19.png"> }
+{ #R$6552 | Room 1A - the sewer | <img src="images/room_1A.png"> }
+{ #R$6552 | Room 1B - the sewer | <img src="images/room_1A.png"> }
+{ #R$6552 | Room 1C - the sewer | <img src="images/room_1A.png"> }
+{ #R$6552 | Room 1D - the sewer | <img src="images/room_1A.png"> }
+{ #R$65BA | Room 1E - district station | <img src="images/room_1E.png"> }
+{ #R$65F6 | Room 1F - the health lab | <img src="images/room_1F.png"> }
+{ #R$667D | Room 20 - the warehouse | <img src="images/room_20.png"> }
+{ #R$66A6 | Room 21 - the docks | <img src="images/room_21.png"> }
+{ #R$66DD | Room 22 - oxford gardens | <img src="images/room_22.png"> }
+{ #R$6703 | Room 23 - the director's | <img src="images/room_23.png"> }
+{ #R$6741 | Room 24 - brook court | <img src="images/room_24.png"> }
+{ #R$6781 | Room 25 - the editor's | <img src="images/room_25.png"> }
+{ #R$6801 | Room 26 - smallman street | <img src="images/room_26.png"> }
+{ #R$6820 | Room 27 - the professor's | <img src="images/room_27.png"> }
+{ #R$6856 | Room 28 - the taxi | <img src="images/room_28.png"> }
+{ #R$686F | Room 29 - the train | <img src="images/room_29.png"> }
 TABLE#

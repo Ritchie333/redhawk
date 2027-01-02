@@ -9785,17 +9785,17 @@ c$DC07 CALL $DF5E    ; Process the current line
 
 ; Command 03 - PRINT_DIALOGUE(msg)
 c$DC0F CALL $DF5E    ; Process the current line
- $DC12 RET NC        ;
- $DC13 CALL $F1A2    ;
- $DC16 RET           ;
+ $DC12 RET NC        ; Return if there is nothing to do
+ $DC13 CALL $F1A2    ; { Otherwise display the message
+ $DC16 RET           ; }
 
 ; Command 04 - BLOCKING_POPUP(msg)
 c$DC17 LD A,$FF      ; { Block input (#R$CD7B)
  $DC19 LD ($CD7B),A  ; }
  $DC1C CALL $DF5E    ; Process the current line
- $DC1F RET NC        ;
+ $DC1F RET NC        ; Return if there is nothing to do
  $DC20 CALL $DB34    ; Print a blocking message and beep
- $DC23 RET           ;
+ $DC23 RET           ; All done
 
 ; Command 05 - SPEECH_BUBBLE(msg)
 c$DC24 CALL $DF5E    ; Process the current line
@@ -10005,7 +10005,7 @@ c$DD9B CALL $D5E6    ; Get the parameters from the table
 c$DDCD CALL $0000    ;
  $DDD0 RET           ;
 
-; Routine at DDD1
+; TEST_FLAG(flag) main routine
 ;
 ; Used by the routines at #R$D927 and #R$DDD8.
 c$DDD1 LD A,$FF      ;
@@ -10022,7 +10022,7 @@ c$DDD8 CALL $D5E6    ; Get the parameters from the table
  $DDE6 LD BC,$0417   ;
  $DDE9 LD ($E088),BC ;
 ; This entry point is used by the routine at #R$DDD1.
-ß*$DDED CALL $D711    ; Push local variables onto the stack
+*$DDED CALL $D711    ; Push local variables onto the stack
  $DDF0 LD A,($C8BC)  ;
  $DDF3 LD ($DB26),A  ;
  $DDF6 LD C,A        ;
