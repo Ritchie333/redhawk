@@ -1787,8 +1787,25 @@ b$80FE DEFW $BD81   ; Table 10
  $8104 DEFW $BE6D   ; Table 13
 
 ; Offset difference table
-b$8106 DEFB $09,$12,$2F,$3C,$3E,$46,$48,$56
- $810E DEFB $69,$8D,$8D,$A5,$D0,$E3,$F7,$00
+;
+; This table is used to convert between global IDs (which are unique across the game)
+; into a local 0-based index specific for each type
+b$8106 DEFB $09
+ $8107 DEFB $12
+ $8108 DEFB $2F
+ $8109 DEFB $3C
+ $810A DEFB $3E ; Directions
+ $810B DEFB $46 ; Adverbs
+ $810C DEFB $48 ; Prepositions
+ $810D DEFB $56 ; User flags and variables
+ $810E DEFB $69 ; Response words and FE text macros
+ $810F DEFB $8D ; Alert / system error messages
+ $8110 DEFB $8D ; Verbs
+ $8111 DEFB $A5 ; Logic and descriptions for rooms
+ $8112 DEFB $D0 ; Logic and description for objects
+ $8113 DEFB $E3 ; Logic and descriptions for characters
+ $8114 DEFB $F7 ; Room-specific responses
+ $8115 DEFB $00
 
 ; Unused
 u$8116 DEFB $00,$00,$00,$00,$00,$00,$00
@@ -1829,56 +1846,25 @@ b$81AC DEFM $0D,"about,around"
 ; Accessed by pointing to (#R$80EE)
 ;.
 ; Accessed via the macro #N$FF, xx
-g$81FC DEFB $00
-
-; Current character (?)
-g$81FD DEFB $00
-
-; Game status buffer entry at 81FE
-g$81FE DEFB $68
-
-; Game status buffer entry at 81FF
-g$81FF DEFB $E3
-
-; Game status buffer entry at 8200
-g$8200 DEFB $00
-
-; Popularity
-g$8201 DEFB $00
-
-; Game status buffer entry at 8202
-g$8202 DEFB $00
-
-; Game status buffer entry at 8203
-g$8203 DEFB $0A
-
-; Game status buffer entry at 8204
-g$8204 DEFB $00
-
-; Energy
-g$8205 DEFB $00
-
-; Game status buffer entry at 8206
-g$8206 DEFB $00
-
-; Game status buffer entry at 8207
-g$8207 DEFB $21
-
-; Game status buffer entry at 8208
-g$8208 DEFB $00
-
-; Current sprite flags
-g$8209 DEFB $00
-
-; Game status buffer entry at 820A
-g$820A DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $8212 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $821A DEFB $00,$04,$00,$00,$00,$00,$00,$00
- $8222 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $822A DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $8232 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $823A DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $8242 DEFB $00,$00,$00,$00,$00,$00
+g$81FC DEFB $00,$00,$68,$E3             ; #N$56 : Current character 
+ $8200 DEFB $00,$00,$00,$0A             ; #N$57 : Popularity
+ $8204 DEFB $00,$00,$00,$21             ; #N$58 : Energy
+ $8208 DEFB $00,$00,$00,$00             ; #N$59 : Current sprite flags
+ $820C DEFB $00,$00,$00,$00             ; #N$5A
+ $8210 DEFB $00,$00,$00,$00             ; #N$5B
+ $8214 DEFB $00,$00,$00,$00             ; #N$5C
+ $8218 DEFB $00,$00,$00,$00             ; #N$5D
+ $821C DEFB $00,$00,$00,$00             ; #N$5E
+ $8220 DEFB $00,$00,$00,$00             ; #N$5F
+ $8224 DEFB $00,$00,$00,$00             ; #N$60 : Boolean - Player has the radio
+ $8228 DEFB $00,$00,$00,$00             ; #N$61 : Game flag - cycles between 1 and 3 (?)
+ $822C DEFB $00,$00,$00,$00             ; #N$62 : Text ID for what the mugger says next
+ $8230 DEFB $00,$00,$00,$00             ; #N$63
+ $8234 DEFB $00,$00,$00,$00             ; #N$64 : Boolean - Crime taking place
+ $8238 DEFB $00,$00,$00,$00             ; #N$65 : Next room for a character to appear in
+ $823C DEFB $00,$00,$00,$00             ; #N$66
+ $8240 DEFB $00,$00,$00,$00             ; #N$67
+ $8244 DEFB $00,$00,$00,$00             ; #N$68
 
 ; Data table 09 - Common words
 ;
@@ -5225,23 +5211,23 @@ b$B5FF DEFB $06,$45,$02,$73,$68,$F5
 ; Record tag $45 (E)
  $B890 DEFB $06,$45,$02,$78,$68,$F2
 ; SCHEDULE_EVENT( CHAR_0F, 27 )
- $B896 DEFB $06,$93,$68,$F2,$00,$1B
+ $B896 DEFB $06,$93,$68,$F2,$00,$1B     ; Make the mugger turn up about every 27 minutes
 ; IF ALWAYS THEN (continue)
  $B89C DEFB $03,$2A,$2B
-; MOVE_ENTITY( A_MUGGER!, ROOM_00 )
- $B89F DEFB $06,$9C,$68,$EF,$58,$A5
-; SET_VAR( TBL08_$64, 1 )
- $B8A5 DEFB $06,$99,$40,$64,$00,$01
-; SET_VAR( TBL08_$65, THE_PARK )
- $B8AB DEFB $06,$99,$40,$65,$58,$A8
-; IF RANDOM_PCT( 15 ) THEN (continue)
+; MOVE_ENTITY( A_MUGGER!, ROOM_00 )     
+ $B89F DEFB $06,$9C,$68,$EF,$58,$A5     ; Move the mugger into play
+; SET_VAR( TBL08_$64, 1 )               
+ $B8A5 DEFB $06,$99,$40,$64,$00,$01     ; Set the mugger as active
+; SET_VAR( TBL08_$65, THE_PARK )        
+ $B8AB DEFB $06,$99,$40,$65,$58,$A8     ; Put the mugger in the park
+; IF RANDOM_PCT( 15 ) THEN (continue)   
  $B8B1 DEFB $06,$2A,$2B,$B9,$00,$0F
-; SET_VAR( TBL08_$65, THE_HOSPITAL_GROUNDS,GROUNDS )
- $B8B7 DEFB $06,$99,$40,$65,$58,$A6
+; SET_VAR( TBL08_$65, THE_HOSPITAL_GROUNDS,GROUNDS )    
+ $B8B7 DEFB $06,$99,$40,$65,$58,$A6     ; But randomly put him in the hospital grounds.....
 ; IF RANDOM_PCT( 25 ) THEN (continue)
  $B8BD DEFB $06,$2A,$2B,$B9,$00,$19
-; SET_VAR( TBL08_$65, TOWN_SQUARE,SQUARE )
- $B8C3 DEFB $06,$99,$40,$65,$58,$AC
+; SET_VAR( TBL08_$65, TOWN_SQUARE,SQUARE )              
+ $B8C3 DEFB $06,$99,$40,$65,$58,$AC     ; .... or the town square.
 ; IF ALWAYS THEN (continue)
  $B8C9 DEFB $03,$2A,$2B
 ; MOVE_ENTITY( CUR_PLAYER, TBL08_$65 )
@@ -6917,7 +6903,7 @@ g$C7AA DEFW $0000
 ;
 ; First update the energy
 c$C7AC LD IX,($80EE) ; Point #REGix at the flags table (#R$81FC)
- $C7B0 LD A,(IX+$09) ; Put the energy (#R$8205) in #REGa
+ $C7B0 LD A,(IX+$09) ; Put the energy (N#$58) in #REGa
  $C7B3 LD BC,($C7A9) ; Get the last updated energy
  $C7B7 CP C          ; Is it the same?
  $C7B8 JR Z,$C7C8    ; If so, no work to do, so jump forward
@@ -6928,7 +6914,7 @@ c$C7AC LD IX,($80EE) ; Point #REGix at the flags table (#R$81FC)
  $C7C5 CALL $C7E4    ; Redraw the bar
 ; Now update the popularity
 *$C7C8 LD IX,($80EE) ; Point #REGix at the flags table (#R$81FC)
- $C7CC LD A,(IX+$05) ; Put the popularity (#R$8201) in #REGa
+ $C7CC LD A,(IX+$05) ; Put the popularity (#N$57) in #REGa
  $C7CF LD BC,($C7AA) ; Get the last updated popularity
  $C7D3 CP C          ; Is it the same?
  $C7D4 RET Z         ; If so, no work to do, so jump forward
@@ -7061,7 +7047,7 @@ b$C871 DEFB $5B,$5C,$5D,$5E
 
 ; Interrupt routine 3 - Update current character
 c$C875 LD IX,($80EE) ; Point #REGix at the flags (#R$80EE) = #R$81FC
- $C879 LD A,(IX+$01) ; Get the current character (#R$81FD)
+ $C879 LD A,(IX+$01) ; Get the current character (#N$56)
  $C87C LD HL,$C86C   ; { Does it match the last updated character? (#R$C86C)
  $C87F CP (HL)       ; }
  $C880 RET Z         ; Return if it does, doesn't need updating
@@ -7089,14 +7075,19 @@ c$C875 LD IX,($80EE) ; Point #REGix at the flags (#R$80EE) = #R$81FC
 ; Data block at C8B7
 b$C8B7 DEFB $00,$00,$00
 
-; Data block at C8BA
+; ID of the last table being scanned
 b$C8BA DEFB $00
 
-; ID of last text table entry found
+; ID of last table entry found
 b$C8BB DEFB $00
 
-; Data block at C8BC
-b$C8BC DEFB $00,$00
+; ID of the parameter type in a command
+;
+; Set by the routine in #R$D5F5
+g$C8BC DEFB $00
+
+; ID sub-type of the parameter type in a command (?)
+g$C8BC DEFB $00
 
 ; Data extracted from a table
 ;
@@ -8898,67 +8889,72 @@ c$D57C LD E,$02      ; Set #REGe to command offset 2
 *$D5E3 SRL A         ;
  $D5E5 RET           ;
 
-; Routine at D5E6
+; Extract data at a table
 ;
 ; Used by the routines at #R$D786, #R$D80D, #R$D825, #R$D889, #R$D93E, #R$D958,
 ; #R$DBB6, #R$DCE0, #R$DD6B, #R$DD9B, #R$DDD8, #R$DE83, #R$DEE2, #R$DF1B,
 ; #R$DF79 and #R$DF9C.
 c$D5E6 CALL $CB10    ; Get the next buffer character
-; This entry point is used by the routine at #R$D786.
-*$D5E9 CALL $D5F5    ;
+; This entry point is used by the routine at #R$D786, where the first byte is already held in #REGa.
+*$D5E9 CALL $D5F5    ; Get the parameter type
  $D5EC JR C,$D5F4    ;
  $D5EE CALL $CB10    ; Get the next buffer character
- $D5F1 CALL $D62A    ;
-*$D5F4 RET           ;
+ $D5F1 CALL $D62A    ; { Extract the value and return
+*$D5F4 RET           ; }
 
-; Routine at D5F5
+; Find a value or reference to a data table from a command parameter
 ;
-; Used by the routines at #R$D5E6, #R$D649 and #R$D6AA.
-c$D5F5 LD ($C8BA),A  ;
- $D5F8 CP $00        ;
- $D5FA JP M,$D649    ;
- $D5FD AND $40       ;
- $D5FF JR Z,$D61D    ;
- $D601 LD A,($C8BA)  ;
- $D604 AND $38       ;
- $D606 SRL A         ;
+; Used by the routines at #R$D5E6, #R$D649 and #R$D6AA. On exit, #R$C8BC holds the parameter type.
+;
+; A ID of the parameter to search for
+c$D5F5 LD ($C8BA),A  ; Set this as the currently active parameter
+ $D5F8 CP $00        ; Is bit 7 set; this is a dynamically changing parameter
+ $D5FA JP M,$D649    ; Jump forward if it is; this is a cross-reference to another table
+ $D5FD AND $40       ; Is bit 6 set?
+ $D5FF JR Z,$D61D    ; Jump forward if isn't
+ $D601 LD A,($C8BA)  ; Restore the parameter ID passed in
+ $D604 AND $38       ; Keep bits 3-5
+ $D606 SRL A         ; { Shift the bits to make a 3 bit number
  $D608 SRL A         ;
- $D60A SRL A         ;
- $D60C ADD A,$09     ;
- $D60E LD ($C8BC),A  ;
- $D611 CP $09        ;
+ $D60A SRL A         ; }
+ $D60C ADD A,$09     ; Add the base offset of 9 to give an index to the offset table (#R$8106)
+ $D60E LD ($C8BC),A  ; Set this as the found parameter type
+ $D611 CP $09        ; { Subtract 1 if the type is 9
  $D613 JR NZ,$D61A   ;
  $D615 SUB $01       ;
- $D617 LD ($C8BC),A  ;
-*$D61A RET NC        ;
+ $D617 LD ($C8BC),A  ; }
+*$D61A RET NC        ; { Clear the carry flag and return
  $D61B CCF           ;
- $D61C RET           ;
-*$D61D LD A,$14      ;
- $D61F LD ($C8BC),A  ;
+ $D61C RET           ; }
+; This is a simple value
+*$D61D LD A,$14      ; { Set parameter type to #N$14
+ $D61F LD ($C8BC),A  ; }
  $D622 LD A,$FF      ;
  $D624 LD ($C8BD),A  ;
- $D627 RET NC        ;
+ $D627 RET NC        ; { Clear the carry flag and return
  $D628 CCF           ;
- $D629 RET           ;
+ $D629 RET           ; }
 
-; Routine at D62A
+; Extract a parameter value from a command
 ;
 ; Used by the routines at #R$D5E6, #R$D649 and #R$D6AA.
-c$D62A LD ($C8BB),A  ;
- $D62D LD BC,($C8BC) ;
+;
+; A The parameter value to use
+c$D62A LD ($C8BB),A  ; Store this
+ $D62D LD BC,($C8BC) ; { Put the previously stored parameter type in #REGbc and #REGa
  $D631 LD B,$00      ;
- $D633 LD A,C        ;
- $D634 CP $14        ;
- $D636 JR Z,$D648    ;
- $D638 LD A,($C8BB)  ;
- $D63B LD HL,$8105   ;
- $D63E ADD HL,BC     ;
- $D63F SUB (HL)      ;
- $D640 LD ($C8BD),A  ;
+ $D633 LD A,C        ; }
+ $D634 CP $14        ; Is this a simple value to use?
+ $D636 JR Z,$D648    ; Jump forward if it is; nothing else to do here
+ $D638 LD A,($C8BB)  ; Get the parameter value
+ $D63B LD HL,$8105   ; { Add the base address of the offset difference table (#R$8106)
+ $D63E ADD HL,BC     ; }
+ $D63F SUB (HL)      ; Subtract the global value to get the real value
+ $D640 LD ($C8BD),A  ; Store this
  $D643 LD A,C        ;
  $D644 CP $08        ;
  $D646 JR Z,$D6AA    ;
-*$D648 RET           ;
+*$D648 RET           ; Otherwise all done
 
 ; Routine at D649
 ;
@@ -9159,11 +9155,9 @@ b$D780 DEFB $00,$00,$00,$00
 ; Data block at D784
 b$D784 DEFB $00,$00
 
-; IS_HERE(entity)
+; Routine at D786
 ;
 ; Used by the routine at #R$D9A9.
-;
-; AF On return, sets the carry flag if the entity passed in is in the current room
 c$D786 CALL $D5E9    ;
  $D789 LD A,($C8BC)  ;
  $D78C CP $03        ;
@@ -9176,9 +9170,9 @@ c$D786 CALL $D5E9    ;
  $D79C ADD IX,DE     ;
  $D79E LD H,(IX+$01) ;
  $D7A1 LD L,(IX+$00) ;
- $D7A4 PUSH HL       ;
+ $D7A4 PUSH HL       ; { Get the parameters from the table
  $D7A5 CALL $D5E6    ;
- $D7A8 POP HL        ;
+ $D7A8 POP HL        ; }
  $D7A9 LD A,($C8BD)  ;
  $D7AC LD B,A        ;
  $D7AD LD A,($C8BC)  ;
@@ -9188,9 +9182,11 @@ c$D786 CALL $D5E9    ;
  $D7B3 CCF           ;
  $D7B4 RET           ;
 
-; Routine at D7B5
+; IS_HERE(entity)
 ;
-; Used by the routine at #R$DC24.
+; Used by the routines at #R$D9A9 and #R$DC24.
+;
+; AF On return, sets the carry flag if the entity passed in is in the current room
 c$D7B5 LD A,C        ;
  $D7B6 CP $0C        ;
  $D7B8 JR NZ,$D7C4   ;
@@ -9270,7 +9266,7 @@ c$D801 LD A,C        ;
 ; AF On exit, sets the carry flag if the two arguments are equal
 c$D80D LD HL,($C8BA) ;
  $D810 LD ($D775),HL ;
- $D813 CALL $D5E6    ;
+ $D813 CALL $D5E6    ; Get the parameters from the table
  $D816 LD HL,($D775) ;
  $D819 LD DE,($C8BA) ;
  $D81D SCF           ;
@@ -9286,7 +9282,7 @@ c$D825 LD A,C        ;
  $D828 JR NZ,$D7F7   ;
  $D82A LD HL,($C8BA) ;
  $D82D LD ($D775),HL ;
- $D830 CALL $D5E6    ;
+ $D830 CALL $D5E6    ; Get the parameters from the table
  $D833 LD A,($C8BC)  ;
  $D836 CP $14        ;
  $D838 JR NZ,$D7F7   ;
@@ -9340,7 +9336,7 @@ c$D889 LD A,C        ;
  $D88C JP NZ,$D7F7   ;
  $D88F LD A,($C8BA)  ;
  $D892 LD ($D777),A  ;
- $D895 CALL $D5E6    ;
+ $D895 CALL $D5E6    ; Get the parameters from the table
  $D898 LD A,($C8BC)  ;
  $D89B LD C,A        ;
  $D89C CP $05        ;
@@ -9422,7 +9418,7 @@ c$D92A LD A,C        ;
 c$D93E LD A,($C8CE)  ;
  $D941 CP $00        ;
  $D943 JP NZ,$D7F7   ;
- $D946 CALL $D5E6    ;
+ $D946 CALL $D5E6    ; Get the parameters from the table
  $D949 LD HL,($C8BA) ;
  $D94C LD DE,($CD56) ;
  $D950 SCF           ;
@@ -9435,12 +9431,12 @@ c$D93E LD A,($C8CE)  ;
 ; Routine at D958
 ;
 ; Used by the routine at #R$D889.
-c$D958 CALL $D5E6    ;
+c$D958 CALL $D5E6    ; Get the parameters from the table
  $D95B LD A,($C8BA)  ;
  $D95E LD HL,$D777   ;
  $D961 CP (HL)       ;
  $D962 JP NZ,$D7F7   ;
- $D965 CALL $D5E6    ;
+ $D965 CALL $D5E6    ; Get the parameters from the table
  $D968 LD BC,($C8BA) ;
  $D96C LD A,($D778)  ;
  $D96F CP $05        ;
@@ -9453,7 +9449,7 @@ c$D958 CALL $D5E6    ;
  $D97A SBC HL,DE     ;
  $D97C JP NZ,$D7F7   ;
 *$D97F LD ($D759),BC ;
- $D983 CALL $D5E6    ;
+ $D983 CALL $D5E6    ; Get the parameters from the table
  $D986 LD HL,($C8BA) ;
  $D989 LD ($CD64),HL ;
  $D98C LD A,($D778)  ;
@@ -9462,7 +9458,7 @@ c$D958 CALL $D5E6    ;
 *$D993 LD A,($C8CE)  ;
  $D996 CP $00        ;
  $D998 JP NZ,$D7F7   ;
- $D99B CALL $D5E6    ;
+ $D99B CALL $D5E6    ; Get the parameters from the table
  $D99E LD A,($C8BA)  ;
  $D9A1 LD HL,$D775   ;
  $D9A4 CP (HL)       ;
@@ -9670,7 +9666,12 @@ b$DAEB DEFW $DBB6   ; Command 00 (#N$92)
 
 ; Data block at DB25
 b$DB25 DEFB $00,$00,$00,$00,$00,$00,$00,$00
- $DB2D DEFB $00,$00,$00,$00,$00,$00
+ $DB2D DEFB $00,$00,$00,$00,$00
+
+; Index of the variable to read or modify in the current function
+;
+; Set by the routine in #R$DF9C, used by the routine in #R$DC85
+g$DB32 DEFB $00
 
 ; Cache of previously selected player ID
 g$DB33 DEFB $00
@@ -9742,14 +9743,14 @@ c$DB34 PUSH IY       ; Preserve #REGiy
 ; Used by the routine at #R$E275.
 c$DBB6 LD A,$FF      ;
  $DBB8 LD ($E150),A  ;
- $DBBB CALL $D5E6    ;
+ $DBBB CALL $D5E6    ; Get the parameters from the table
  $DBBE LD A,($C8BC)  ;
  $DBC1 CP $0E        ;
  $DBC3 JR NZ,$DC06   ;
  $DBC5 LD A,($C8BD)  ;
- $DBC8 PUSH AF       ;
- $DBC9 CALL $D5E6    ;
- $DBCC POP AF        ;
+ $DBC8 PUSH AF       ; {
+ $DBC9 CALL $D5E6    ; Get the parameters from the table
+ $DBCC POP AF        ; }
  $DBCD LD B,A        ;
  $DBCE LD C,$13      ; Use data table #N$13
  $DBD0 CALL $D6C0    ; Look up the data
@@ -9836,7 +9837,7 @@ c$DC7E CALL $DF5E    ; Process the current line
  $DC82 JP $FCB4      ; Draw the panel
 
 ; Command 07 - SET_VAR(var,val)
-c$DC85 CALL $DF9C    ;
+c$DC85 CALL $DF9C    ; Extract the command parameter value
  $DC88 LD (IY+$00),A ;
  $DC8B DEC IY        ;
  $DC8D LD A,($C8BA)  ;
@@ -9881,7 +9882,7 @@ c$DCC4 CALL $DF9C    ;
  $DCDF RET           ;
 
 ; Command 0A - MOVE_ENTITY(ent,dest)
-c$DCE0 CALL $D5E6    ;
+c$DCE0 CALL $D5E6    ; Get the parameters from the table
  $DCE3 LD B,$10      ;
  $DCE5 LD A,($C8BC)  ;
  $DCE8 CP $0D        ;
@@ -9893,7 +9894,7 @@ c$DCE0 CALL $D5E6    ;
  $DCF2 LD ($D775),A  ;
  $DCF5 LD A,($C8BD)  ;
  $DCF8 LD ($D776),A  ;
- $DCFB CALL $D5E6    ;
+ $DCFB CALL $D5E6    ; Get the parameters from the table
  $DCFE LD A,($C8BC)  ;
  $DD01 CP $0C        ;
  $DD03 JR Z,$DD08    ;
@@ -9956,7 +9957,7 @@ c$DD6B LD A,$07      ;
 
 ; Command 1B - SWITCH_PLAYER(char)
 c$DD71 CALL $D711    ; Push local variables onto the stack
- $DD74 CALL $D5E6    ;
+ $DD74 CALL $D5E6    ; Get the parameters from the table
  $DD77 LD A,($C8BC)  ;
  $DD7A CP $0E        ;
  $DD7C JR NZ,$DD8A   ;
@@ -9975,7 +9976,7 @@ c$DD8E CALL $D711    ; Push local variables onto the stack
  $DD9A RET           ; All done
 
 ; Command 11 - EXAMINE_ENTITY(ent)
-c$DD9B CALL $D5E6    ;
+c$DD9B CALL $D5E6    ; Get the parameters from the table
  $DD9E CALL $D711    ; Push local variables onto the stack
  $DDA1 LD A,($C8BC)  ;
  $DDA4 LD C,A        ;
@@ -10010,7 +10011,7 @@ c$DDD1 LD A,$FF      ;
  $DDD6 JR $DDED      ;
 
 ; Command 13 - LIST_CONTENTS(ent)
-c$DDD8 CALL $D5E6    ;
+c$DDD8 CALL $D5E6    ; Get the parameters from the table
  $DDDB CALL $DDD1    ;
  $DDDE JR C,$DDE1    ;
  $DDE0 RET           ;
@@ -10087,7 +10088,7 @@ c$DDD8 CALL $D5E6    ;
 
 ; Command 14 - TRIGGER_EVENT_K(char)
 c$DE83 CALL $D711    ; Push local variables onto the stack
- $DE86 CALL $D5E6    ;
+ $DE86 CALL $D5E6    ; Get the parameters from the table
  $DE89 LD A,($C8BC)  ;
  $DE8C LD C,A        ;
  $DE8D CP $0E        ;
@@ -10136,7 +10137,7 @@ c$DED9 CALL $DF79    ;
 
 ; Command 17 - GET_CHAR_STAT(char,flag)
 c$DEE2 CALL $D711    ; Push local variables onto the stack
- $DEE5 CALL $D5E6    ;
+ $DEE5 CALL $D5E6    ; Get the parameters from the table
  $DEE8 LD A,($C8BC)  ;
  $DEEB CP $0E        ;
  $DEED JR NZ,$DF17   ;
@@ -10163,7 +10164,7 @@ c$DEE2 CALL $D711    ; Push local variables onto the stack
 
 ; Command 18 SET_CHAR_STAT(char,val)
 c$DF1B CALL $D711    ; Push local variables onto the stack
- $DF1E CALL $D5E6    ;
+ $DF1E CALL $D5E6    ; Get the parameters from the table
  $DF21 LD A,($C8BC)  ;
  $DF24 CP $0E        ;
  $DF26 JR NZ,$DF17   ;
@@ -10173,7 +10174,7 @@ c$DF1B CALL $D711    ; Push local variables onto the stack
  $DF2E CALL $D6C0    ; 
  $DF31 LD HL,($C8C2) ;
  $DF34 PUSH HL       ;
- $DF35 CALL $D5E6    ;
+ $DF35 CALL $D5E6    ; Get the parameters from the table
  $DF38 POP HL        ;
  $DF39 LD ($C8C2),HL ;
  $DF3C LD A,($C8BC)  ;
@@ -10219,7 +10220,7 @@ c$DF5E LD IX,($C8D2) ; Point #REGix at the current data item being looked at (#R
 ;
 ; Used by the routines at #R$DED0 and #R$DED9.
 c$DF79 CALL $D711    ; Push local variables onto the stack
- $DF7C CALL $D5E6    ;
+ $DF7C CALL $D5E6    ; Get the parameters from the table
  $DF7F CALL $D734    ; Pop working variables off the stack
  $DF82 LD A,($C8BC)  ;
  $DF85 CP $0E        ;
@@ -10234,24 +10235,26 @@ c$DF79 CALL $D711    ; Push local variables onto the stack
 *$DF9A POP HL        ;
  $DF9B RET           ;
 
-; Routine at DF9C
+; Extract parameters for a command
 ;
 ; Used by the routines at #R$DC85, #R$DCA0 and #R$DCC4.
-c$DF9C CALL $CB10    ; Get the next buffer character
+;
+; A On exit, holds the value found
+c$DF9C CALL $CB10    ; Skip the next buffer character
  $DF9F CALL $CB10    ; Get the next buffer character
- $DFA2 LD HL,$810D   ;
- $DFA5 SUB (HL)      ;
- $DFA6 LD ($DB32),A  ;
- $DFA9 LD B,A        ;
- $DFAA LD C,$08      ;
- $DFAC PUSH BC       ;
- $DFAD CALL $D5E6    ;
- $DFB0 POP BC        ;
- $DFB1 CALL $D6C0    ; 
- $DFB4 LD IY,($C8C2) ;
- $DFB8 INC IY        ;
- $DFBA LD A,($C8BB)  ;
- $DFBD RET           ;
+ $DFA2 LD HL,$810D   ; { Subtract #N$56
+ $DFA5 SUB (HL)      ; }
+ $DFA6 LD ($DB32),A  ; Set this as the next variable to use
+ $DFA9 LD B,A        ; { Set this to table 8 (variables) and use the value found
+ $DFAA LD C,$08      ; }
+ $DFAC PUSH BC       ; { 
+ $DFAD CALL $D5E6    ; Look up the value
+ $DFB0 POP BC        ; }
+ $DFB1 CALL $D6C0    ; Having found the value, extract it
+ $DFB4 LD IY,($C8C2) ; { Increment the buffer pointer
+ $DFB8 INC IY        ; }
+ $DFBA LD A,($C8BB)  ; Set #REGa to the value found
+ $DFBD RET           ; All done
 
 ; Routine at DFBE
 ;
@@ -13295,7 +13298,7 @@ c$F68A LD IX,$F5C2   ; Point #REGix at the sprite data (#R$F5C2)
  $F7D4 LD ($F687),A  ; }
 *$F7D7 INC DE        ; Move to the next entry in the sprite buffer
  $F7D8 LD IX,($80EE) ; Point #REGix at the flags table (#R$81FC)
- $F7DC LD A,(IX+$0D) ; Put the current spite flags (#R$8209) in #REGa
+ $F7DC LD A,(IX+$0D) ; Put the current spite flags (#N$59) in #REGa
  $F7DF CP $00        ;
  $F7E1 JR Z,$F7E8    ;
  $F7E3 LD A,$06      ;
